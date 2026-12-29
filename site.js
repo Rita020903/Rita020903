@@ -22,21 +22,21 @@ const icons = {
 };
 const icon = (id='up') => `<svg class="icon" aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="${icons[id]}" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const protocol=github+'Rita020903/blob/main/EVALUATIONS.md';
+const radarDocs=github+'Paper-Radar/blob/main/docs/';
+const modelReport=radarDocs+'model-evaluation.md';
+const radarDigest=()=>base+'Paper-Radar/'+t('?lang=en','?lang=zh')+'&tour=1&mission=digest';
 const readerKeys=['collector','processor','buyer'];
-let pickedReader=false;
 function demo(p,tour=false,role=false){
-  let query=t('?lang=en','?lang=zh')+(tour?'&tour=1':'');
+  const language=t('?lang=en','?lang=zh');
+  if(p.id==='paper-radar' && !role) return base+p.repo+'/'+language+'&mission=live';
+  let query=language+(tour?'&tour=1':'');
   if (p.id==='ai-qa-lab' && tour && stageByProject[0]) query+='&scenario=es-retry';
-  if (p.id==='paper-radar'){
-    if(role || pickedReader) query+='&topic=embodied&reader='+readerKeys[reader];
-    else if(tour) query+='&mission=digest';
-  }
+  if(p.id==='paper-radar' && role) query+='&topic=embodied&reader='+readerKeys[reader];
   return base+p.repo+'/'+query;
 }
 const freshDemo=p=>base+p.repo+'/'+t('?lang=en','?lang=zh');
 function tourVerb(p){
   if(p.id==='ai-qa-lab' && stageByProject[0]) return t('Review results','查看补跑结果');
-  if(p.id==='paper-radar' && pickedReader) return t('Continue reading','继续阅读');
   return say(p.action);
 }
 function updateDemoLinks(p){
@@ -159,7 +159,7 @@ const contributions=[
   ['I checked delivery across 11 languages.','我核对了 11 个语种的交付量。'],
   ['I built both delivery dashboards.','我独立开发了采集和标注看板。'],
   ['I built versions 0 through 2.','我独立开发了成本看板 v0 至 v2。'],
-  ['I built the daily research agent.','我搭建了论文日报 Agent。'],
+  ['I built a personalized research agent.','我开发了个性化论文推荐 Agent。'],
   ['I built the textbook workflow in Coze.','我在 Coze 搭建了教材处理流程。'],
   ['I helped recruiters match résumés.','我协助招聘人员做简历匹配。']
 ];
@@ -260,9 +260,9 @@ const workFacts=[
   ['Team result · Manual share fell by about 20 percentage points','团队人工处理占比下降约 20 个百分点'],
   ['Two suppliers · About 300 annotators','两家供应商 · 约 300 名标注人员'],
   ['20 projects · 35 control totals checked','覆盖 20 个项目 · 核对 35 组汇总数'],
-  ['Daily digest · Three reader perspectives','每日论文推送 · 三种阅读视角']
+  ['Local Qwen evaluation · 5/8 passed','本机评测 Qwen · 8 题通过 5 题']
 ];
-// Flagship placement is editorial. The impact figures refer only to the original internships.
+// Paper Radar reports a public prototype test, separately from internship figures.
 function projectCard(p){
   const i=work.indexOf(p);
   return `<article class="card" data-card="${i}">
@@ -272,7 +272,7 @@ function projectCard(p){
       <h3>${p.title} ${icon('next')}</h3>
     </a>
     <p>${say(p.highlight)}</p>
-    ${p.flagship?`<div class="cardFact">${say(workFacts[i])}</div>`:''}
+    ${p.flagship?`<div class="cardFact">${p.id==='paper-radar'?arrow(say(workFacts[i]),'#evaluations/paper-radar'):say(workFacts[i])}</div>`:''}
     <div class="cardlinks"><a href="#${p.id}" aria-label="${p.title} · ${t('Case study','案例详解')}">${t('Case study','案例详解')}</a>
       ${demoLink(p,'','tour')}
     </div></article>`;
@@ -290,7 +290,7 @@ function projects(route='work') {
     <div class="gallery">${items.map(projectCard).join('')}</div></section>`;
   const picker=`<div class="pathPicker" role="group" aria-label="${t('Choose projects','按方向浏览')}">${paths.map(row=>`<a href="#${row[0]}" ${row===selected?'aria-current="true"':''}>${t(row[1],row[2])}</a>`).join('')}</div>`;
   const intro=route==='ai-products'
-    ? t('Check how the research agent filters a shortlist, then decide whether a model is ready for six languages.','先看研究 Agent 怎样筛选论文，再决定一个模型能否在六个语种上线。')
+    ? t('Rerank an arXiv shortlist and follow a claim back to its source. Then decide whether a model is ready for six languages.','用反馈调整论文推荐，追问到摘要原句。再判断一个模型能否在六个语种上线。')
     : t('Start with an unexpected cost, then use delivery rates to decide where to add capacity.','先还原一笔超支，再根据交付速率判断哪个环节需要补充产能。');
   const title=track?t(selected[1],selected[2]):t('Flagship projects','旗舰项目');
   const featured=track?track.map(i=>work[i]):work.filter(p=>p.flagship);
@@ -305,6 +305,23 @@ function projects(route='work') {
     <p class="note">${note()}</p></div>`;
 }
 
+let selectedTrial='abstention';
+function paperResults(onCase=false){
+  const total=paperTrial.reduce((n,row)=>n+row.score,0);
+  const title=t('When should a research agent say “I don’t know”?','研究助手什么时候该说「不知道」？');
+  return `<div class="modelResults">
+    <div class="trialTop"><span class="eyebrow">${t('Paper Radar · Local model evaluation','Paper Radar · 真实模型本机评测')}</span>
+      <span class="trialCount">${total}/${paperTrial.length*2} ${t('fixed cases passed','项固定测试通过')}</span></div>
+    ${onCase?`<h2>${title}</h2>`:`<h3>${title}</h3>`}
+    <p>${t('I ran Qwen2.5-1.5B-Instruct (4-bit) locally. Select a category to see how the model handled each pair of questions.','我在本机上用 Qwen2.5-1.5B-Instruct（4 位量化）做了一轮测试。选择一类，查看两道题各自考了什么。')}</p>
+    <div class="modelScores" role="group" aria-label="${t('Model evaluation categories','模型评测类别')}">
+      ${paperTrial.map(row=>`<button type="button" data-trial="${row.id}" aria-controls="trialEvidence" aria-pressed="${row.id===selectedTrial}">${say(row.label)} <b>${row.score}/2</b></button>`).join('')}
+    </div>
+    <p id="trialEvidence" aria-live="polite" aria-atomic="true">${say(paperTrial.find(row=>row.id===selectedTrial).detail)}</p>
+    <p class="trialNote">${t('These eight cases only describe this run. The online demo retrieves sentences from abstracts in the browser without calling Qwen.','8 道题只反映本轮表现。在线版在浏览器里检索摘要原句，不调用 Qwen。')}</p>
+    <div class="cases">${arrow(t('Model report','模型评测报告'),modelReport)}${arrow(t('All eight results','逐题记录'),radarDocs+'qwen-local.json')}${arrow(t('Questions & scoring','题目与评分逻辑'),github+'Paper-Radar/blob/main/evaluate_model.py')}</div>
+  </div>`;
+}
 function evaluationPanel(){
   const list=(window.EVALUATIONS || []).filter(entry=>work.some(p=>p.id===entry.id));
   const requested=location.hash.split('/')[1];
@@ -316,6 +333,13 @@ function evaluationPanel(){
     return `<a href="#evaluations/${entry.id}" ${entry===trial?'aria-current="true"':''}>${project.title} ${icon('next')}</a>`;
   }).join('');
   const result=Array.isArray(trial.count)?`<span class="trialCount">${trial.count[0]} / ${trial.count[1]} ${t('checks passed','项检查通过')}</span>`:'';
+  const paper=item.id==='paper-radar';
+  const replay=`<div class="trialTop"><span class="eyebrow">${paper?t('Sample library · App checks','示例库 · 应用回归测试'):item.title}</span>${result}</div>
+    <h3>${say(trial.title)}</h3>
+    <dl><div><dt>${t('Before','原先表现')}</dt><dd>${say(trial.before)}</dd></div>
+    <div><dt>${t('Now','当前表现')}</dt><dd>${say(trial.after)}</dd></div>
+    <div><dt>${t('How to test','复测方法')}</dt><dd>${say(trial.method)}</dd></div></dl>
+    <div class="cases">${paper?arrow(t('Open sample library','打开示例库'),freshDemo(item)):demoLink(item,t('Try the demo','在线验证'))}${arrow(t('Check the tests','查看测试'),trial.url||protocol)}</div>`;
   return `<section id="evaluations" class="wrap block" aria-labelledby="evaluationTitle">
     <div class="sectionTitle"><h2 id="evaluationTitle">${t('Evaluations & experiments','评测与实验')}</h2>
       ${arrow(t('Methods & results','方法与结果'),protocol,'blue')}</div>
@@ -323,12 +347,7 @@ function evaluationPanel(){
     <div class="lab">
       <div class="trialPicker" role="group" aria-label="${t('Select an experiment','选择实验')}">${pick}</div>
       <article class="experiment" data-case="${work.indexOf(item)}">
-        <div class="trialTop"><span class="eyebrow">${item.title}</span>${result}</div>
-        <h3>${say(trial.title)}</h3>
-        <dl><div><dt>${t('Before','原先表现')}</dt><dd>${say(trial.before)}</dd></div>
-        <div><dt>${t('Now','当前表现')}</dt><dd>${say(trial.after)}</dd></div>
-        <div><dt>${t('How to test','复测方法')}</dt><dd>${say(trial.method)}</dd></div></dl>
-        <div class="cases">${item.id==='paper-radar'?arrow(t('Try the demo','在线验证'),freshDemo(item)):demoLink(item,t('Try the demo','在线验证'))}${arrow(t('Check the tests','查看测试'),trial.url||protocol)}</div>
+        ${paper?paperResults()+`<details class="regression" ${location.hash==='#evaluations/paper-radar/checks'?'open':''}><summary>${t('Separate app checks · Date filters and missing evidence','单独查看应用回归测试 · 年份筛选与缺失证据')}</summary>${replay}</details>`:replay}
       </article>
     </div>
   </section>`;
@@ -370,7 +389,7 @@ function walkthrough(p) {
       <img src="${path}" alt="${say(p.alt)}" loading="lazy" decoding="async">
     </a>
     <p>${say(p.proof)}</p>
-    <div class="cases">${demoLink(p,'','blue')}<a href="#evaluations/${p.id}">${t('See the experiment','查看实验')} ${icon('next')}</a>${arrow(t('View tests','查看测试'),github+p.repo+'/blob/main/tests/'+p.test+'.py','blue')}</div>
+    <div class="cases">${demoLink(p,'','blue')}${p.id==='paper-radar'?arrow(t('Two-day digest','两天模拟日报'),radarDigest()):''}<a href="#evaluations/${p.id}">${t('See the experiment','查看实验')} ${icon('next')}</a>${arrow(t('View tests','查看测试'),github+p.repo+'/blob/main/tests/'+p.test+'.py','blue')}</div>
     </section>`;
 }
 const fields=[
@@ -408,11 +427,12 @@ function casePage(p) {
   const i=work.indexOf(p), next=work[(i+1)%work.length];
   return `<article class="wrap narrow story" data-case="${i}"><div class="bar tools"><a href="#work">${icon('back')} ${t('All projects','全部作品')}</a><span>${p.flagship?t('Flagship project','旗舰项目'):t('More projects','更多作品')} · 0${i+1} / 06</span></div>
     <div class="caseIntro" data-world="${i}"><div><div class="kicker">${say(sectors[i])} · ${say(p.field)}</div><h1>${p.title}</h1><p class="lead">${say(work[i].practice)}</p>
-    <div class="buttons">${demoLink(p,'','primary')}${arrow(t('Start fresh','从头体验'),freshDemo(p),'secondary')}${arrow(t('Source code','源码与说明'),source(p),'plain')}</div>
+    <div class="buttons">${demoLink(p,'','primary')}${p.id==='paper-radar'?arrow(t('Model report','评测报告'),modelReport,'secondary'):arrow(t('Start fresh','从头体验'),freshDemo(p),'secondary')}${arrow(t('Source code','源码与说明'),source(p),'plain')}</div>
     </div>${projectScene(i,true)}</div>
-    ${p.id==='paper-radar'?researchExample():caseImpact(i)}
+    ${p.id==='paper-radar'?`<section class="modelStudy">${paperResults(true)}</section>`:caseImpact(i)}
     <section class="chapter"><h2>${t('My contribution','我负责的工作')}</h2><p>${say(p.role)}</p></section>
     <section class="chapter"><h2>${t('Product decision','产品取舍')}</h2><p>${say(p.decision)}</p></section>
+    ${p.id==='paper-radar'?researchExample():''}
     <section class="chapter"><h2>${t('How it evolved','迭代过程')}</h2><ol>${p.steps.map(s=>`<li><h3>${say(s)}</h3><p>${t(s[2],s[3])}</p></li>`).join('')}</ol></section>
     ${i===0?qcDiagram():''}
     ${walkthrough(p)}
@@ -457,8 +477,15 @@ document.addEventListener('click',e=>{
     }
     return;
   }
+  if(el.hasAttribute('data-trial')){
+    const example=paperTrial.find(row=>row.id===el.dataset.trial);
+    if(!example) return;
+    selectedTrial=example.id;
+    document.querySelectorAll('[data-trial]').forEach(b=>b.setAttribute('aria-pressed',String(b===el)));
+    $('trialEvidence').textContent=say(example.detail);
+    return;
+  }
   if(el.hasAttribute('data-reader')){
-    pickedReader=true;
     reader=Number(el.dataset.reader);
     updateDemoLinks(work[3]);
     document.querySelectorAll('[data-reader]').forEach(b=>b.setAttribute('aria-pressed',String(b===el)));
