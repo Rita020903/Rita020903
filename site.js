@@ -21,7 +21,37 @@ const icons = {
   top:'M10 17V3M4 9L10 3L16 9'
 };
 const icon = (id='up') => `<svg class="icon" aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="${icons[id]}" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-const demo = (p,tour=false) => base+p.repo+'/'+ (tour?t('?lang=en&tour=1','?lang=zh&tour=1'):t('?lang=en','?lang=zh'));
+const protocol=github+'Rita020903/blob/main/EVALUATIONS.md';
+const readerKeys=['collector','processor','buyer'];
+let pickedReader=false;
+function demo(p,tour=false,role=false){
+  let query=t('?lang=en','?lang=zh')+(tour?'&tour=1':'');
+  if (p.id==='ai-qa-lab' && tour && stageByProject[0]) query+='&scenario=es-retry';
+  if (p.id==='paper-radar'){
+    if(role || pickedReader) query+='&topic=embodied&reader='+readerKeys[reader];
+    else if(tour) query+='&mission=digest';
+  }
+  return base+p.repo+'/'+query;
+}
+const freshDemo=p=>base+p.repo+'/'+t('?lang=en','?lang=zh');
+function tourVerb(p){
+  if(p.id==='ai-qa-lab' && stageByProject[0]) return t('Review results','查看补跑结果');
+  if(p.id==='paper-radar' && pickedReader) return t('Continue reading','继续阅读');
+  return say(p.action);
+}
+function updateDemoLinks(p){
+  for(const link of document.querySelectorAll('a[data-demo="'+p.id+'"]')){
+    link.href=demo(p,link.dataset.tour==='yes',link.hasAttribute('data-role-link'));
+    if(link.hasAttribute('data-action-label')){
+      link.innerHTML=tourVerb(p)+' '+icon();
+      link.setAttribute('aria-label',p.title+' · '+tourVerb(p));
+    }
+  }
+}
+function demoLink(p,text,cls='',tour=true,role=false){
+  const verb=text || tourVerb(p);
+  return `<a href="${demo(p,tour,role)}" class="${cls}" data-demo="${p.id}" data-tour="${tour?'yes':'no'}" ${role?'data-role-link':''} ${text?'':'data-action-label'} aria-label="${p.title} · ${verb}">${verb} ${icon()}</a>`;
+}
 const source = p => github+p.repo+t('','/blob/main/README.zh-CN.md');
 const arrow = (text,href,cls='') => `<a class="${cls}" href="${href}">${text} ${icon()}</a>`;
 const note = () => t('I rebuilt all six demos with fictional data or public research. Figures from my internships are anonymized and labeled separately.', '六个演示均由我用模拟数据或公开研究独立重建。实习中的真实数据已匿名汇总，在案例中单独标注。');
@@ -30,8 +60,8 @@ function layout() {
   $('head').innerHTML = `<div class="wrap nav">
     <a class="brand" href="#home"><img src="mark.svg" alt="" width="32" height="32">Rita Guo</a>
     <nav aria-label="${t('Main navigation','主导航')}">
-      <a href="#work">${t('Work','作品')}</a><a href="#experience">${t('Experience','经历')}</a>
-      <a href="#resume">${t('Résumé','简历')}</a>
+      <a href="#work">${t('Work','作品')}</a><a href="#evaluations">${t('Evaluations','评测')}</a>
+      <a href="#experience">${t('Experience','经历')}</a><a href="#resume">${t('Summary','概览')}</a>
     </nav>
     <div class="lang" role="group" aria-label="Language / 语言"><button type="button" data-l="en" aria-pressed="${!zh}">EN</button><button type="button" data-l="zh" aria-pressed="${zh}">中文</button></div></div>`;
   $('foot').innerHTML = `<div class="wrap bar"><span>Rita Guo · ${t('Data Science, Xi’an Jiaotong-Liverpool University','西交利物浦大学 · 数据科学')}</span>${arrow(t('Portfolio README','作品集 README'),github+'Rita020903'+t('#readme','/blob/main/README.zh-CN.md'))}<a href="#home" aria-label="${t('Home','首页')}">${t('Home','首页')} ${icon('top')}</a></div>`;
@@ -125,6 +155,17 @@ const sectors=[
   ['Language education','语言教育'],
   ['Home robotics','家用机器人']
 ];
+const contributions=[
+  ['I checked delivery across 11 languages.','我核对了 11 个语种的交付量。'],
+  ['I built both delivery dashboards.','我独立开发了采集和标注看板。'],
+  ['I built versions 0 through 2.','我独立开发了成本看板 v0 至 v2。'],
+  ['I built the daily research agent.','我搭建了论文日报 Agent。'],
+  ['I built the textbook workflow in Coze.','我在 Coze 搭建了教材处理流程。'],
+  ['I helped recruiters match résumés.','我协助招聘人员做简历匹配。']
+];
+function sceneFooter(i){
+  return `<span>${say(contributions[i])}</span>${demoLink(work[i],t('Try ','体验 ')+work[i].title)}`;
+}
 function motionButton() {
   return pausedMotion
     ? '<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M6 3L17 10L6 17Z"/></svg>'
@@ -137,8 +178,8 @@ function hero() {
   return `<section class="hero" data-world="${activeStudy}"><div class="wrap inner">
     <div class="intro"><div class="kicker">${t('AI & Data Products','AI 与数据产品')}</div>
     <h1>Rita Guo<span>.</span></h1>
-    <p id="projectBackground">${say(work[activeStudy].practice)}</p>
-    <div class="buttons"><a href="#work" class="primary">${t('Explore work','浏览作品')} ${icon('down')}</a><a id="currentDemo" href="${demo(work[activeStudy],true)}" class="secondary">${t('Guided demo','在线导览')} ${icon()}</a></div>
+    <p>${t('I build research agents and data products, from defining the problem to writing the code. I test what happens when evidence is missing or the numbers disagree.', '我做研究 Agent 和数据产品，从梳理业务问题到独立开发应用。证据不足时该怎么回答？数字对不上时该从哪查起？我把这些问题做成可复测的案例。')}</p>
+    <div class="buttons"><a href="#ai-products" class="primary">${t('AI products','AI 产品')} ${icon('down')}</a><a href="#data-products" class="secondary">${t('Data products','数据产品')} ${icon('down')}</a></div>
     </div>
     ${projectScene(activeStudy)}
   </div></section>`;
@@ -153,7 +194,7 @@ function caseImpact(i) {
 function qcDiagram() {
   return `<section class="reviewDiagram">
     <div class="miniText"><h2>${t('What counts as a pair?','哪些结果能配对？')}</h2>
-    <p>${t('Switch models to see which of the 48 simulated signs have a valid human comparison. Each tile represents one sign.','切换模型，查看 48 张模拟图稿中有多少可与独立人审进行比较。每格代表一张图。')}</p>
+    <p>${t('Before the retry, which of the 48 simulated signs had a valid human comparison? Switch models to check. Each tile represents one sign.','切换模型，查看西语补跑前的 48 张模拟图稿中有多少能与独立人审配对。每格代表一张图。')}</p>
     <div class="seg">${['A','B'].map(m=>`<button type="button" aria-pressed="${m===model}" data-model="${m}">${t('Model','模型')} ${m}</button>`).join('')}</div></div>
     <div id="sculpture" aria-live="polite">${drawing(model)}</div>
   </section>`;
@@ -180,6 +221,7 @@ function projectScene(i,detail=false){
       </div>
       <button type="button" id="investigate"><span>${cta}</span>${icon('next')}</button>
     </div>
+    ${detail?'':`<div class="sceneLink" id="currentDemo">${sceneFooter(i)}</div>`}
   </figure>`;
 }
 function handleScene(el) {
@@ -192,14 +234,14 @@ function handleScene(el) {
       $('studyLabel').innerHTML=studyControl(i);
       scene.dataset.study=i;
       scene.closest('.hero').dataset.world=i;
-      $('projectBackground').textContent=say(work[i].practice);
-      $('currentDemo').href=demo(work[i],true);
+      $('currentDemo').innerHTML=sceneFooter(i);
       $('object3d').setAttribute('aria-label',sceneAlt(i));
     }else stageByProject[i]=(stageByProject[i]+1)%exercises[i].steps.length;
     const {line,cta}=sceneText(i);
     $('ref').textContent=exercises[i].ref;
     $('challenge').textContent=line;
     el.closest('figure').querySelector('#investigate span').textContent=cta;
+    updateDemoLinks(work[i]);
     modelView.switchTo(i,stageByProject[i]);
     return true;
   }
@@ -232,19 +274,65 @@ function projectCard(p){
     <p>${say(p.highlight)}</p>
     ${p.flagship?`<div class="cardFact">${say(workFacts[i])}</div>`:''}
     <div class="cardlinks"><a href="#${p.id}" aria-label="${p.title} · ${t('Case study','案例详解')}">${t('Case study','案例详解')}</a>
-      <a class="tour" href="${demo(p,true)}" aria-label="${p.title} · ${say(p.action)} · ${t('Guided demo','在线导览')}">${say(p.action)} ${icon()}</a>
+      ${demoLink(p,'','tour')}
     </div></article>`;
 }
-function projects() {
+const paths=[
+  ['work','All six','全部作品'],
+  ['ai-products','AI products','AI 产品', [3,0]],
+  ['data-products','Data products','数据产品', [2,1]]
+];
+function projects(route='work') {
+  const selected=paths.find(row=>row[0]===route) || paths[0];
+  const track=selected[3];
   const group=(key,title,items)=>`<section aria-labelledby="${key}" class="${key}">
     <div class="sectionTitle"><h2 id="${key}">${title}</h2></div>
     <div class="gallery">${items.map(projectCard).join('')}</div></section>`;
-  return `<div id="work" class="wrap block">
-    ${group('flagships',t('Flagship projects','旗舰项目'),work.filter(p=>p.flagship))}
-    ${group('moreWork',t('More projects','更多作品'),work.filter(p=>!p.flagship))}
+  const picker=`<div class="pathPicker" role="group" aria-label="${t('Choose projects','按方向浏览')}">${paths.map(row=>`<a href="#${row[0]}" ${row===selected?'aria-current="true"':''}>${t(row[1],row[2])}</a>`).join('')}</div>`;
+  const intro=route==='ai-products'
+    ? t('Check how the research agent filters a shortlist, then decide whether a model is ready for six languages.','先看研究 Agent 怎样筛选论文，再决定一个模型能否在六个语种上线。')
+    : t('Start with an unexpected cost, then use delivery rates to decide where to add capacity.','先还原一笔超支，再根据交付速率判断哪个环节需要补充产能。');
+  const title=track?t(selected[1],selected[2]):t('Flagship projects','旗舰项目');
+  const featured=track?track.map(i=>work[i]):work.filter(p=>p.flagship);
+  const rest=track?work.filter(p=>!featured.includes(p)):work.filter(p=>!p.flagship);
+  return `<div id="work" class="wrap block ${track?'focusedPath':''}">
+    <section aria-labelledby="flagships" class="flagships">
+      <div class="sectionTitle"><h2 id="flagships">${title}</h2>${picker}</div>
+      ${track?`<p class="pathIntro"><b>${t('90-second overview','90 秒速览')}</b> ${intro}</p>`:''}
+      <div class="gallery">${featured.map(projectCard).join('')}</div>
+    </section>
+    ${group('moreWork',t('More projects','更多作品'),rest)}
     <p class="note">${note()}</p></div>`;
 }
 
+function evaluationPanel(){
+  const list=(window.EVALUATIONS || []).filter(entry=>work.some(p=>p.id===entry.id));
+  const requested=location.hash.split('/')[1];
+  const trial=list.find(entry=>entry.id===requested) || list.find(entry=>entry.id==='paper-radar') || list[0];
+  if(!trial) return `<div id="evaluations" class="wrap block">${arrow(t('Read the evaluation protocol','查看评测方法'),protocol,'blue')}</div>`;
+  const item=work.find(p=>p.id===trial.id);
+  const pick=list.map(entry=>{
+    const project=work.find(p=>p.id===entry.id);
+    return `<a href="#evaluations/${entry.id}" ${entry===trial?'aria-current="true"':''}>${project.title} ${icon('next')}</a>`;
+  }).join('');
+  const result=Array.isArray(trial.count)?`<span class="trialCount">${trial.count[0]} / ${trial.count[1]} ${t('checks passed','项检查通过')}</span>`:'';
+  return `<section id="evaluations" class="wrap block" aria-labelledby="evaluationTitle">
+    <div class="sectionTitle"><h2 id="evaluationTitle">${t('Evaluations & experiments','评测与实验')}</h2>
+      ${arrow(t('Methods & results','方法与结果'),protocol,'blue')}</div>
+    <p class="evalIntro">${t('Try an edge case in each public rebuild. These checks cover specific examples only. They do not measure accuracy in production.', '查看公开版如何处理边界情况。这里的结果仅适用于指定样例，不能用来推算实际业务准确率。')}</p>
+    <div class="lab">
+      <div class="trialPicker" role="group" aria-label="${t('Select an experiment','选择实验')}">${pick}</div>
+      <article class="experiment" data-case="${work.indexOf(item)}">
+        <div class="trialTop"><span class="eyebrow">${item.title}</span>${result}</div>
+        <h3>${say(trial.title)}</h3>
+        <dl><div><dt>${t('Before','原先表现')}</dt><dd>${say(trial.before)}</dd></div>
+        <div><dt>${t('Now','当前表现')}</dt><dd>${say(trial.after)}</dd></div>
+        <div><dt>${t('How to test','复测方法')}</dt><dd>${say(trial.method)}</dd></div></dl>
+        <div class="cases">${item.id==='paper-radar'?arrow(t('Try the demo','在线验证'),freshDemo(item)):demoLink(item,t('Try the demo','在线验证'))}${arrow(t('Check the tests','查看测试'),trial.url||protocol)}</div>
+      </article>
+    </div>
+  </section>`;
+}
 // Only the editorial guidance changes. The paper, measurement and source stay in place.
 const readers=[
   ['Data collector','数据采集方','Record what happens just before the action. Could a viewer locate the moment from a spoken request?', '多保留一段动作发生前的画面。只听口头描述，能否定位到对应片段？'],
@@ -269,6 +357,7 @@ function researchExample(){
       </div>
       <p id="readerAdvice" aria-live="polite">${readerAdvice()}</p>
       <small>${t('My suggested next step for this reader.','以上是我为该角色拟定的行动建议。')}</small>
+      ${demoLink(work[3],t('Continue with this reader','用这个视角继续阅读'),'readerLink',true,true)}
     </div>
   </section>`;
 }
@@ -277,21 +366,27 @@ function walkthrough(p) {
   return `<section class="walkthrough">
     <div class="eyebrow">${t('Inside the demo','公开演示')} &nbsp; / &nbsp; ${say(p.focus)}</div>
     <h2>${say(p.question)}</h2>
-    <a class="productShot" href="${demo(p)}" aria-label="${p.title} · ${t('Live demo','在线体验')}">
+    <a class="productShot" data-demo="${p.id}" data-tour="yes" href="${demo(p,true)}" aria-label="${p.title} · ${t('Live demo','在线体验')}">
       <img src="${path}" alt="${say(p.alt)}" loading="lazy" decoding="async">
     </a>
     <p>${say(p.proof)}</p>
-    <div class="cases">${arrow(say(p.action),demo(p,true),'blue')}${arrow(t('View tests','查看测试'),github+p.repo+'/blob/main/tests/'+p.test+'.py','blue')}</div>
+    <div class="cases">${demoLink(p,'','blue')}<a href="#evaluations/${p.id}">${t('See the experiment','查看实验')} ${icon('next')}</a>${arrow(t('View tests','查看测试'),github+p.repo+'/blob/main/tests/'+p.test+'.py','blue')}</div>
     </section>`;
 }
+const fields=[
+  ['Global operations · Evaluation and development','国际化业务 · 模型评测与开发'],
+  ['Embodied AI · Full-stack development','具身智能 · 独立全栈开发'],
+  ['Education · Coze workflow design','教育科技 · Coze 工作流设计'],
+  ['Home robotics · Recruiting support','家用机器人 · 职能招聘支持']
+];
 function historyList() {
-  return `<div class="expList">${experience.map(row=>`<article><h3>${say(row)}</h3><div><p>${t(row[2],row[3])}</p><div class="cases">${joined(row[4].map(i=>`<a href="#${work[i].id}">${work[i].title} ${icon('next')}</a>`))}</div></div></article>`).join('')}</div>`;
+  return `<div class="expList">${experience.map((row,i)=>`<article><div><h3>${say(row)}</h3><span class="activity">${say(fields[i])}</span></div><div><p>${t(row[2],row[3])}</p><div class="cases">${joined(row[4].map(i=>`<a href="#${work[i].id}">${work[i].title} ${icon('next')}</a>`))}</div></div></article>`).join('')}</div>`;
 }
 function resumePage() {
   return `<div class="wrap narrow">
     <div class="bar tools"><a href="#home">${icon('back')}${t('Portfolio','作品集')}</a><button type="button" class="primary" id="print">${t('Print / Save PDF','打印 / 另存为 PDF')}</button></div>
     <article class="cv">
-      <div class="kicker">${t('AI & Data Products','AI 与数据产品')}</div>
+      <div class="kicker">${t('AI & Data Products · Project summary','AI 与数据产品 · 项目概览')}</div>
       <h1>Rita Guo</h1>
       <p class="education">${t('Data Science · Xi’an Jiaotong-Liverpool University','西交利物浦大学 · 数据科学')}</p>
       <a class="blue" href="${portfolio}${t('','?lang=zh')}">${portfolio}${t('','?lang=zh')}</a>
@@ -306,14 +401,14 @@ function teamRow() {
 }
 function experiencePage() {
   return `<section class="wrap block" id="experience">
-    <div class="sectionTitle"><h2>${t('Experience','实践经历')}</h2><a class="blue" href="#resume">${t('View résumé','查看简历')} ${icon('next')}</a></div>
+    <div class="sectionTitle"><h2>${t('Experience','实践经历')}</h2><a class="blue" href="#resume">${t('Printable summary','可打印概览')} ${icon('next')}</a></div>
     ${historyList()}<div class="team"><h3>${t('Team project','团队项目')}</h3>${teamRow()}</div></section>`;
 }
 function casePage(p) {
   const i=work.indexOf(p), next=work[(i+1)%work.length];
   return `<article class="wrap narrow story" data-case="${i}"><div class="bar tools"><a href="#work">${icon('back')} ${t('All projects','全部作品')}</a><span>${p.flagship?t('Flagship project','旗舰项目'):t('More projects','更多作品')} · 0${i+1} / 06</span></div>
     <div class="caseIntro" data-world="${i}"><div><div class="kicker">${say(sectors[i])} · ${say(p.field)}</div><h1>${p.title}</h1><p class="lead">${say(work[i].practice)}</p>
-    <div class="buttons">${arrow(t('60-second tour','一分钟导览'),demo(p,true),'primary')}${arrow(t('Live demo','在线体验'),demo(p),'secondary')}${arrow(t('Source code','源码与说明'),source(p),'plain')}</div>
+    <div class="buttons">${demoLink(p,'','primary')}${arrow(t('Start fresh','从头体验'),freshDemo(p),'secondary')}${arrow(t('Source code','源码与说明'),source(p),'plain')}</div>
     </div>${projectScene(i,true)}</div>
     ${p.id==='paper-radar'?researchExample():caseImpact(i)}
     <section class="chapter"><h2>${t('My contribution','我负责的工作')}</h2><p>${say(p.role)}</p></section>
@@ -328,13 +423,13 @@ function render(preserve=false) {
   document.documentElement.lang=t('en','zh-CN');
   let page=location.hash.slice(1);
   const project=work.find(p=>p.id===page);
-  document.title=(project?project.title+' · ':page==='resume'?t('Résumé · ','简历 · '):'')+'Rita Guo · '+t('AI & Data Products','AI 与数据产品');
+  document.title=(project?project.title+' · ':page==='resume'?t('Project summary · ','项目概览 · '):'')+'Rita Guo · '+t('AI & Data Products','AI 与数据产品');
   if(project)activeStudy=work.indexOf(project);
   if(releasePosters){releasePosters();releasePosters=null}
   if(modelView){modelView.dispose();modelView=null}
   layout();
   const current=$('main');
-  current.innerHTML=project?casePage(project):page==='resume'?resumePage():hero()+projects()+experiencePage();
+  current.innerHTML=project?casePage(project):page==='resume'?resumePage():hero()+projects(page)+evaluationPanel()+experiencePage();
   const shot=current.querySelector('.productShot img');
   if(shot)shot.addEventListener('error',()=>{shot.parentElement.hidden=true},{once:true});
   if($('object3d')){
@@ -345,19 +440,27 @@ function render(preserve=false) {
       document.querySelector('.scene').innerHTML=preview(activeStudy);
     }
   }
-  if(!preserve)current.focus({preventScroll:true});
-  if(['work','experience'].includes(page)) $(page).scrollIntoView();
+  const section=paths.some(row=>row[0]===page)?'work':page.split('/')[0];
+  const selected=section==='evaluations'?'.trialPicker [aria-current]':section==='work'?'.pathPicker [aria-current]':null;
+  if(!preserve)(selected&&current.querySelector(selected)||current).focus({preventScroll:true});
+  if(['work','experience','evaluations'].includes(section)) $(section).scrollIntoView();
   else if(!preserve)window.scrollTo(0,0);
 }
 document.addEventListener('click',e=>{
   const el=e.target.closest('button');
   if (!el) {
     const link=e.target.closest('a');
-    if (link && link.hash && link.href===location.href && link.hash==='#home') window.scrollTo(0,0);
+    if (link && link.hash && link.href===location.href){
+      if(link.hash==='#home') window.scrollTo(0,0);
+      else if(paths.some(([key])=>link.hash==='#'+key)) $('work')?.scrollIntoView();
+      else if(link.hash.startsWith('#evaluations')) $('evaluations')?.scrollIntoView();
+    }
     return;
   }
   if(el.hasAttribute('data-reader')){
+    pickedReader=true;
     reader=Number(el.dataset.reader);
+    updateDemoLinks(work[3]);
     document.querySelectorAll('[data-reader]').forEach(b=>b.setAttribute('aria-pressed',String(b===el)));
     $('readerAdvice').textContent=readerAdvice();
     return;

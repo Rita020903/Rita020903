@@ -623,3 +623,89 @@ footer span{margin-right:auto}
   .readerChoice{padding:12px}
   .tools{flex-wrap:wrap;gap:10px}
 }
+
+/* Two reading paths share the same six projects and their sample workspaces. */
+.hero .intro p{min-height:0}
+.hero .inner{padding-bottom:16px}
+.hero .stage{height:clamp(282px,26vw,355px)}
+.sceneLink{display:flex;justify-content:space-between;align-items:center;gap:10px;width:96%;max-width:565px;margin:5px auto 0}
+.sceneLink span{color:var(--copy);font-size:13px;line-height:1.38}
+.sceneLink a{flex:none}
+.sceneLink a,.readerLink{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;min-height:34px;color:var(--accent)}
+.sceneLink a:hover,.readerLink:hover,.lab a:hover,.sectionTitle a.blue:hover{text-decoration:underline;text-underline-offset:3px}
+.pathPicker{display:flex;gap:4px;padding:4px;background:#f1f5fc;border-radius:9px}
+.pathPicker a{display:inline-flex;align-items:center;justify-content:center;padding:7px 14px;color:#465a76;font-weight:600;font-size:14px;line-height:1.5;border-radius:6px}
+.pathPicker a:hover{color:var(--blue)}
+.pathPicker [aria-current]{background:white;color:var(--blue);box-shadow:0 1px 4px #152f5418}
+.focusedPath .flagships .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+.focusedPath .flagships .poster{aspect-ratio:2.7}
+.focusedPath .flagships canvas{width:78%}
+#work.focusedPath .cardFact{min-height:0}
+.pathIntro{margin:-6px 0 22px;max-width:780px}
+.pathIntro b{color:var(--blue);font-size:14px;margin-right:10px}
+.activity{display:block;font-size:13px;color:var(--gray);margin-top:6px;line-height:1.55}
+@media(max-width:760px){
+  .hero .stage{height:clamp(225px,66vw,318px)}
+  .hero .buttons{margin-top:19px}
+  .sceneLink{width:100%;margin-top:10px}
+  .sceneLink span,.sceneLink a{font-size:12px}
+  .flagships .sectionTitle,#evaluations .sectionTitle{align-items:flex-start;flex-direction:column;gap:15px}
+  .pathPicker{max-width:100%;gap:2px}
+  .pathPicker a{font-size:13px;padding:8px clamp(6px,2.4vw,14px)}
+  .pathIntro{font-size:15px}
+  .focusedPath .flagships .gallery{grid-template-columns:100%}
+  .hero .inner{padding-top:28px;gap:18px}
+}
+@media(max-width:620px){
+  .nav nav{gap:clamp(6px,2.8vw,15px);font-size:13px}
+  .nav .lang{margin-left:clamp(7px,2.5vw,16px)}
+  .nav a.brand{flex:none}
+  .nav .lang button{padding:5px}
+}
+@media(max-width:460px){
+  .nav nav{font-size:12px;gap:clamp(7px,2vw,10px)}
+  .nav nav a:last-child{display:none}
+  .nav nav:lang(zh-CN){font-size:14px;gap:clamp(12px,4vw,20px)}
+  .nav nav:lang(zh-CN) a:last-child{display:inline}
+  .nav .lang{margin-left:clamp(6px,3vw,14px)}
+}
+@media(max-width:364px){
+  .nav nav{gap:7px}
+  .nav nav:lang(zh-CN){gap:9px}
+  .nav .lang{margin-left:7px}
+  .nav .lang button{padding-inline:4px}
+  .pathPicker a{padding-inline:6px;font-size:12px}
+}
+
+/* One experiment at a time, with the example and replay instructions together. */
+#evaluations{border-top:1px solid var(--line)}
+#evaluations .sectionTitle{margin-bottom:15px}
+.evalIntro{max-width:740px;margin-bottom:28px}
+.lab{display:grid;grid-template-columns:minmax(215px,1fr) minmax(0,3fr);gap:clamp(22px,3.5vw,46px);align-items:start}
+.trialPicker{display:grid;gap:3px}
+.trialPicker a{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:550;font-size:15px;padding:14px 17px;border-radius:8px;color:var(--gray)}
+.trialPicker .icon{opacity:0}
+.trialPicker a[aria-current],.trialPicker a:hover{color:var(--blue);background:var(--ice);text-decoration:none}
+.trialPicker a[aria-current] .icon,.trialPicker a:hover .icon{opacity:1}
+.experiment{border-top:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 3.8%,white);padding:clamp(19px,2.5vw,32px);border-radius:0 0 12px 12px;overflow-wrap:anywhere}
+.trialTop{display:flex;gap:8px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.trialCount{color:var(--accent);font:600 13px/1.45 var(--mono)}
+.experiment h3{margin-block:16px 15px;font-size:clamp(21px,2vw,28px);line-height:1.28;letter-spacing:-.03em}
+.experiment dl{margin:0 0 12px}
+.experiment dl>div{display:grid;grid-template-columns:116px minmax(0,1fr);gap:10px;font-size:15px;padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--accent) 17%,transparent)}
+.experiment dt{font-weight:600;color:var(--ink)}
+.experiment dd{margin:0;color:#354862}
+.experiment .cases{gap:12px 24px}
+.experiment .cases a{display:inline-flex;align-items:center;gap:6px;min-height:32px}
+@media(max-width:760px){
+  .evalIntro{margin-bottom:20px;font-size:15px}
+  #evaluations .sectionTitle{gap:8px;margin-bottom:10px}
+  .lab{grid-template-columns:minmax(0,1fr);gap:18px}
+  .trialPicker{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+  .trialPicker a{padding:9px 4px;justify-content:center;min-height:42px;font-size:13px;color:#455879;border:1px solid var(--line)}
+  .trialPicker a[aria-current]{border-color:#a1b9ef}
+  .trialPicker .icon{display:none}
+  .experiment dl>div{grid-template-columns:minmax(0,1fr);gap:4px}
+  .experiment .cases{gap:6px 14px}
+}
+@media print{.activity{font-size:8pt;margin:3pt 0 0}}

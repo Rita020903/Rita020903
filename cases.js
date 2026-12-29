@@ -1,10 +1,10 @@
 // The public exercises use fictional data or public reading notes.
 const work = [
   {
-    id: 'ai-qa-lab', repo: 'AI-QA-Lab', title: 'AI QA Lab', test: 'test_scenario', flagship: true,
+    id: 'ai-qa-lab', repo: 'AI-QA-Lab', title: 'AI QA Lab', test: 'test_release', flagship: true,
     field: ['Multilingual QA', '多语种质检'],
     focus: ['Release review', '上线评审'],
-    highlight: ['Retry eight Spanish timeouts. Only six results have a human review of the same text.', '只补跑西班牙语的 8 张超时图稿。结果全部返回，仍有 2 张缺少同版人审。'],
+    highlight: ["Retry eight Spanish timeouts, inspect two English regressions and decide which languages are ready for release.", "补跑西语超时样本，复核英语误杀和漏放，再决定哪些语种可以上线。"],
     practice: ['I checked delivery volumes across 11 languages and traced disagreements to the translation each reviewer saw.', '我核对了 11 个语种的交付量，逐条追查模型与人工判定出现分歧时各自看到的译文。'],
     action: ['Retry Spanish', '补跑西语'],
     alt: ['A six-language coverage grid with eight Spanish timeouts next to the Chinese and Spanish versions of a sign.', '六语种覆盖矩阵中西班牙语有 8 张超时，旁边展示一张中西双语图稿。'],
@@ -16,13 +16,13 @@ const work = [
       ['Compare like with like', '对齐比较对象', 'The prototype already let me filter by language and compare both models on shared signs. I added retries by language and a history of the judgments before and after each edit.', '在原型已有的语种筛选和共同样本比较基础上，加入按语种补跑和修订前后判定追溯。'],
       ['Keep the original verdict', '保留原判', 'I separated a sign’s review history from the outcome of the whole submission. Accepting EN-01 leaves the original disagreement visible.', '把单张图稿的评审历史与整单验收拆开。即使 EN-01 申诉通过并完成验收，最初的分歧也能查到。']
     ],
-    proof: ['Model B agreed with reviewers on 26 of 29 comparable signs. Model A agreed on 23 of those same 29. The missing language changes the release decision. In the coverage grid, select Spanish and retry B. Six of eight returned signs have matching reviews, bringing the shared sample to 35. Inspect the other two before deciding whether to release.', '共同样本中，模型 B 与人审一致的有 26 张，A 有 23 张，分母都是 29。打开语种覆盖矩阵，选中西班牙语，只补跑 B 的 8 张超时图稿。6 张能配上同版人审，共同样本增至 35 张。发布前还要检查另外 2 张。']
+    proof: ["Before retrying Spanish, B agrees with reviewers on 26 of 29 shared signs. The retry adds six comparable signs. B now matches 32 of 35, or 91.4%. The sample changed. On the same five English signs, A matches four and B matches three. Inspect EN-01 and EN-02 and record what you need to verify before releasing.", "补跑西班牙语前，B 有 26/29 张与人工一致。补跑新增 6 张可比图稿，B 的一致率变成 32/35，即 91.4%。两次的样本不同。单看同一组 5 张英语图稿，A 有 4 张与人工一致，B 只有 3 张。检查 EN-01 和 EN-02，记录放行还需要哪些证据。"]
   },
   {
     id: 'delivery-flow', repo: 'Delivery-Flow', title: 'Delivery Flow', test: 'test_domain', flagship: true,
     field: ['Video delivery', '视频交付'],
     focus: ['Six-stage pipeline', '六环节交付追踪'],
-    highlight: ['Follow one video through six stages. Catch a left–right error in the storyboard and see when the supplier can bill for it.', '沿六个节点追踪一条视频。对照分镜找出左右错译，复验后再查何时能计入供应商对账。'],
+    highlight: ["Trace a mistranslated video to acceptance. Compare shared and batch-level capacity before assigning extra reviewers.", "从一条错译追到客户验收。比较共享产能与单批产能，判断该给哪个环节补人。"],
     practice: ['I independently built the collection and annotation dashboards for an embodied AI team. I tracked delays from a scene down to one clip and followed recurring translation errors through recheck.', '我为具身智能团队独立开发采集、标注两套看板，从场景进度查到单条视频，持续追踪错译的修订和复验。'],
     action: ['Trace DF-0001', '追踪 DF-0001'],
     alt: ['Six delivery stages, the annotation queue and the three storyboard frames for DF-0001.', '六个交付节点、标注队列和 DF-0001 的三帧分镜。'],
@@ -34,13 +34,13 @@ const work = [
       ['Follow the error', '追踪错译', 'I followed recurring translation issues across batches. One corrected delivery tells me what was fixed. Model gains need a repeat evaluation on the same cases.', '持续跟进批次间反复出现的翻译问题。修订可以改善本批交付，要判断模型是否进步，还要在同一组案例上复测。'],
       ['Reconcile accepted work', '核对可结算量', 'Scene-level spreadsheet sync helped suppliers check completion. In my rebuild, the client’s acceptance unlocks reconciliation exactly once.', '按场景同步表格，方便供应商核对进度。公开版增加了结算条件，一条视频通过客户验收后只计一次。']
     ],
-    proof: ['In the annotation queue, open DF-0001. The second frame shows the star on the left, while the caption says “right”. Submit the corrected line. The score moves from 2/3 to 2/2 because that line is awaiting review. Recheck it to reach 3/3, send the clip and accept it as the client. Only then does the payable count rise by one.', '在标注队列打开 DF-0001。第二帧里纸星放进左格，译文却写成了右格。提交修订后，正确率从 2/3 变成 2/2，因为改过的那一行正在等待复验。复验到 3/3 后，送交客户并完成验收，可对账量才增加一条。']
+    proof: ["In DF-0001, the star is on the left, while the caption says “right”. Editing the line takes the score from 2/3 to 2/2 while it awaits review. Only client acceptance adds a payable video. Next, compare the first batch’s deadline using the recent pace of the selected batch and of the whole team.", "DF-0001 的纸星在左格，译文却写了右格。修订后该行待复验，正确率从 2/3 变成 2/2。只有通过客户验收，可对账量才增加一条。再看首批交期，比较按本批近期速率和按全局近期速率推算的缺口。"]
   },
   {
-    id: 'cost-intelligence', repo: 'Cost-Intelligence', title: 'Cost Intelligence', test: 'test_chat', flagship: true,
+    id: 'cost-intelligence', repo: 'Cost-Intelligence', title: 'Cost Intelligence', test: 'test_scope', flagship: true,
     field: ['Cost analysis', '成本分析'],
     focus: ['Variance analysis', '预算偏差归因'],
-    highlight: ['Reconcile a $15,000 project overrun with an $8,300 monthly gap. Ask “Why?” and open the ledger rows behind the answer.', '从单项超支 15,000 美元追到整月净超 8,300 美元。接着问「为什么」，回查对应账目。'],
+    highlight: ["Explain a $15,000 overrun inside an $8,300 monthly gap. Follow “its CPH” to one project’s costs and staffing.", "从 8,300 美元净偏差中查出单项超支 15,000 美元，追问该项目的人月成本，核对原始账目。"],
     practice: ['I was the sole developer of three versions of a cost dashboard for global operations. I connected budget alerts to the month, project and expense behind each number.', '我为国际化运营团队独立开发了三版成本看板。每一笔预算预警都可以追到对应的月份、项目和费用明细。'],
     action: ['Trace costs', '追查偏差'],
     alt: ['A variance chart connects a $15,000 overrun and a $6,700 offset to the October total. A question opens the underlying ledger.', '偏差图展示单项超支、其他项目抵消额和全月净偏差，右侧可直接追问。'],
@@ -52,31 +52,31 @@ const work = [
       ['Investigate the variance', '再解释差异', 'I separated changes in staffing from changes in unit cost. A missing business event leaves a possible explanation open for review.', '拆开人员规模与单位成本变化。没有业务事件佐证时，归因保留为待核查线索。'],
       ['Keep the question in context', '让追问沿用条件', 'I carried the project and metric into short follow-ups. In the public version, a reader can open the source rows behind each answer and return to the dashboard with that scope.', '短追问沿用项目和指标。公开版可以从回答打开对应账目，再带着同一组筛选条件回到看板。']
     ],
-    proof: ['In October, the other projects came in $6,700 under forecast in total. The variance chart shows how that offset part of the $15,000 overrun at Seabreeze Subtitles. Ask which project is most over budget, then ask “Why?” and open the source rows. Staffing stayed at 15 full-time equivalents while external labor cost per person-month rose from $2,000 to $2,400. I would check the rate agreement before confirming a cause.', '10 月，海风字幕超预测 15,000 美元，其余项目合计低于预测 6,700 美元。偏差拆解图解释了两者怎样抵消。点「哪个项目超预算最多？」，追问「为什么？」再查底表。外包投入同为 15 个全职当量，人月成本从 2,000 美元升至 2,400 美元。我会核对计价约定后再确认原因。']
+    proof: ["Seabreeze Subtitles ran $15,000 over forecast and the other projects offset $6,700. Ask which project is most over budget, then ask “What’s its CPH?” Check the cited rows. Outsourced labor rose from $30,000 to $36,000 while staffing stayed at 15 FTE. I would check the rate agreement before attributing the change to rush work.", "海风字幕高于预测 15,000 美元，其余项目净抵消 6,700 美元。问「哪个项目超预算最多？」再问「它的 CPH 呢？」。打开底表，外包投入同为 15 个全职当量，人力费用从 30,000 美元升至 36,000 美元。我会核对计价约定，再判断涨价是否来自加急工作。"]
   },
   {
-    id: 'paper-radar', repo: 'Paper-Radar', title: 'Paper Radar', test: 'test_brief', flagship: true,
+    id: 'paper-radar', repo: 'Paper-Radar', title: 'Paper Radar', test: 'test_agent', flagship: true,
     field: ['Research agent', '论文研究 Agent'],
     focus: ['Research agent', '论文研究 Agent'],
-    highlight: ['Get a personal shortlist. Switch readers, compare cited passages across papers and export the brief.', '根据研究问题和个人偏好选文。切换三方视角，跨篇核对证据，再导出带出处的简报。'],
+    highlight: ["Run a two-day digest. Mark a paper, check what moves in tomorrow’s shortlist and trace a finding to its source.", "跑两期模拟日报，给论文反馈，观察次日推荐如何变化，再追问并核对出处。"],
     practice: ['I built an agent that found papers on human data collection and sent a daily digest. Later I added personalized recommendations and follow-up questions for AI quality reviewers.', '我搭建了自动检索人类数据采集论文、每日推送简报的 Agent，后来在 AI 质检场景加入个性化推荐与连续追问。'],
     action: ['Run the agent', '体验研究 Agent'],
     alt: ['Paper Radar with a research question, reader selection, a ranked brief and controls to compare evidence and follow up.', 'Paper Radar 的研究任务、阅读视角、入选论文和跨篇提问入口。'],
-    question: ['What can one paper tell a collector, a processor and a data buyer?', '同一篇论文，采集方、处理方和需求方能各自用来做什么？'],
+    question: ["Which papers change position after a reader gives feedback?", "一位读者的反馈，会让次日推荐怎样变化？"],
     role: ['I built an agent that searched conference and journal publications on human data collection and sent a daily digest to the team. I wrote the analysis around three decisions. Which scenes should we capture? Which labels need another check? What could a customer use as an acceptance criterion?', '我搭建了论文检索和每日推送 Agent，自动筛选会议和期刊中与人类数据采集相关的研究。我按三方的实际决策拆解论文。采集方接下来补拍什么场景？处理方要复核哪些标注？需求方能把哪些指标写进验收标准？'],
     decision: ['A team can share a source while each reader needs a different next step. I kept the evidence fixed when the reader changes. Personal feedback affects only that reader’s recommendations. A follow-up should take the reader back to the passage that supports the answer.', '同一份研究可以支持不同的下一步行动。我把文献证据和角色建议分开，切换角色时保留同一段证据。个人反馈只调整自己的推荐顺序。追问具体数字时，读者可以点回出处，核对它究竟衡量了什么。'],
     steps: [
       ['Build the daily digest', '从自动检索到三方日报', 'I connected paper discovery to daily delivery and wrote separate guidance for collection, processing and acceptance.', '把论文检索接到每日推送，分别给出采集、处理和验收建议。'],
       ['Personalize the shortlist', '让个人反馈影响选文', 'In a later AI quality project, I added topic subscriptions, feedback and follow-ups on individual papers. In the demo, a reader can undo a rating and return to each paper’s own discussion.', '后来在 AI 质检场景加入主题订阅、个人反馈和单篇连续追问。公开版可以撤销反馈，每篇论文单独保留对话。'],
-      ['Compare the evidence', '公开版新增跨篇核对', 'I added a comparison that asks up to three papers the same question. Each paper gets its own excerpt or a notice that evidence is missing. The comparison can travel with the exported Markdown brief.', '我在公开版新增了跨篇提问。对最多三篇入选论文逐篇检索同一问题，分别展示摘句或标出证据不足，再把对照结果一起导出为 Markdown。']
+      ['Check each decision', '逐步核查公开版的决策', 'I added a two-day simulation so a reader can compare the original and personalized orders. In research mode, the agent enforces year limits, can retry weak results and checks quotations against the source. A comparison can ask up to three papers the same question.', '公开版用两期模拟日报对比原始排序与反馈后的顺序。研究任务中，助手先核对年份限制，命中不足时尝试补检，再把摘句与来源核对。还可以对最多三篇入选论文逐篇核查同一个问题。']
     ],
-    proof: ['Select Embodied AI. The agent shortlists Ego4D and RT-2. Switch from Data collector to Data buyer, then open Compare evidence and choose Limitations. Check each passage before exporting the brief. The demo searches bilingual notes and your imports with local rules. Role suggestions are prewritten. The local app also supports live arXiv updates and an optional model for single-paper questions.', '选「具身智能」，Agent 会筛出 Ego4D 和 RT-2。把视角从「数据采集方」切到「数据需求方」，在「跨篇提问」选「研究局限」，回看每篇的高亮段落，再导出简报。在线版按规则检索双语导读和个人导入的材料，角色建议为预写内容。本机版可联网更新 arXiv，也可为单篇问答配置模型。']
+    proof: ["Start with the first sample digest. Rate a paper and compare the next day’s personalized order with the original list. Then ask about Ego4D annotation costs. The agent should flag a gap in the notes. The browser demo uses fixed arrivals, local retrieval and prepared reader guidance. The local app can also use arXiv and an optional model.", "打开首期模拟日报，给一篇论文反馈。对照次日原始列表和个性化排序，再问 Ego4D 的标注成本，检查导读缺少依据时助手如何提示。网页演示使用固定到达的论文、本地检索和预写的角色建议。本机运行时也可以接入 arXiv 和可选模型。"]
   },
   {
     id: 'listening-lab', repo: 'Listening-Lab', title: 'Listening Lab', test: 'test_pipeline', flagship: false,
     field: ['Voice studio', '听力配音工作室'],
     focus: ['Speaker routing', '多角色语音分流'],
-    highlight: ['Switch between two textbooks with the same lesson title. Play each speaker’s lines and export separate audio tracks with subtitles.', '同名课文切换教材，台词和角色跟着切换。逐句试听后，导出整课录音、角色分轨和字幕。'],
+    highlight: ["Check whether a classroom instruction belongs in the dialogue. Switch editions and export audio, speaker tracks and subtitles.", "先辨认一句祈使句是课堂指令还是正文。切换同名课文的教材版本，导出整课录音、角色分轨和字幕。"],
     practice: ['I used Coze to process multiple textbook editions. In this public rebuild, I designed a voice studio that keeps the edition, script and speaker together from import to audio export.', '我用 Coze 处理多版本教材。公开重建时，我设计了配音工作室，让教材版本、台词和角色从导入到音频导出始终对应。'],
     action: ['Play a dialogue', '试听对白'],
     alt: ['Mia and Leo have separate tracks above the five-line script and per-speaker voice controls.', 'Mia 和 Leo 的分轨、五句台词和各自的声线设置。'],
@@ -94,7 +94,7 @@ const work = [
     id: 'talent-match', repo: 'Talent-Match', title: 'Talent Match', test: 'test_agent', flagship: false,
     field: ['Recruiting agent', '招聘辅助 Agent'],
     focus: ['Résumé evidence', '简历证据核对'],
-    highlight: ['Compare “handled”, “independently” and “helped” against one job requirement. Turn each evidence gap into an interview question.', '把三份简历放在同一条岗位要求下，对照「负责」「独立维护」「协助」，让 Agent 针对证据缺口生成面试追问。'],
+    highlight: ["Whose SQL report was it? Check the candidate’s role against the original wording before drafting an interview question.", "周报到底由谁维护？把简历里的本人职责和团队分工分开核对，再生成有针对性的面试追问。"],
     practice: ['I helped recruiters at a home robotics company match résumés to business roles. My public recruiting agent links each recommendation and interview question to a candidate’s own words.', '我协助家用机器人公司的招聘团队匹配职能岗简历。公开版招聘 Agent 把推荐理由和面试追问关联到候选人简历中的原句。'],
     action: ['Compare résumés', '对照简历'],
     alt: ['Three fictional résumés with the relevant verbs highlighted, evidence labels and different interview questions.', '三份模拟简历并排显示原句、高亮动词、证据状态和面试追问。'],
