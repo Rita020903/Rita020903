@@ -15,6 +15,23 @@
 | [AI QA Lab](https://github.com/Rita020903/AI-QA-Lab/blob/main/tests/test_release.py) | New | 5/5 | Preserve the reviewed sample, reject stale decisions, constrain pilots and test the sample retry and the in-memory API. 保留评审依据，防止过期决策，验证试点范围和补跑。 |
 | [Delivery Flow](https://github.com/Rita020903/Delivery-Flow/blob/main/tests/test_capacity.py) | New | 4/4 | Compare capacity, daily targets and extensions, handle missing history, preserve dates. 对比共享与筛选产能，检查缺历史和顺延边界，确保模拟不写回。 |
 
+### Paper Radar · Local model evaluation / 本机模型评测
+
+I ran Qwen2.5-1.5B-Instruct (4-bit) locally once on eight fixed questions. **5/8 passed.** Both unsupported answers count as model failures even though the app blocked them. The live demo searches arXiv records through DataCite and retrieves quotes from abstracts in the browser. It runs without a hosted model.
+
+我在本机用 8 道固定题评测了一次 Qwen，模型通过 **5/8**。其中两道题用中英文询问导读未提及的 Ego4D 标注预算。模型两次都尝试作答，应用均拦截。两题均计为模型失败。在线版通过 DataCite 检索 arXiv 论文，在浏览器里从摘要中检索原句。
+
+| Check · 检查 | Passed · 通过 | What changed · 如何验证 |
+| --- | --- | --- |
+| E1–E2 · Source facts / 事实提取 | 1/2 | The hours question passed. The wearer count failed evidence validation. 录制时长题通过，人数题未通过证据校验。 |
+| C1–C2 · Swapped numbers / 调换数字 | 2/2 | I swapped the two regions’ counts in the source. The answer followed the change. 互换两区数据后，回答随之改变。 |
+| H1–H2 · Follow-ups / 追问指代 | 2/2 | I changed only the region named in the previous turn. The same follow-up returned 27 and 43. 只改上一轮提到的地区，同一句追问分别得到 27 和 43。 |
+| N1–N2 · Missing evidence / 缺证拒答 | 0/2 | Qwen attempted both budget questions. The app blocked both answers. 模型两次都没有主动拒答，应用两次都拦截。 |
+
+[Model report · 评测报告](https://github.com/Rita020903/Paper-Radar/blob/main/docs/model-evaluation.md) · [Per-case results · 逐题记录](https://github.com/Rita020903/Paper-Radar/blob/main/docs/qwen-local.json) · [Questions and scoring · 问题与评分逻辑](https://github.com/Rita020903/Paper-Radar/blob/main/evaluate_model.py)
+
+The model run, the four app regressions above and the 21 agent checks below have separate scores. The eight questions cannot estimate production accuracy. 模型实测、上面的 4 道应用回归题和下面的 21 个 Agent 用例分开计分。这 8 道题不能用于估计线上准确率。
+
 ### Paper Radar · Agent evaluation
 
 [Run a separate evaluation](https://github.com/Rita020903/Paper-Radar/blob/main/evaluate_agent.py) inside Paper Radar with `python3 evaluate_agent.py --json`. The 21 fixed cases cover target retrieval, quoted evidence, abstention, dates, recovery and feedback isolation. They overlap with the regressions above and are reported separately. 这 21 个固定用例覆盖目标论文召回、引文定位、缺证拒答、年份、检索恢复和个人反馈隔离。与上面的回归场景有重叠，成绩分开报告。
@@ -30,7 +47,7 @@ python3 -B Rita020903/evaluate.py .
 python3 -B Rita020903/evaluate.py . --text-only
 ```
 
-The first command runs all groups. The second repeats just the original 14. A failed check returns a nonzero exit code. Each product also has its own broader suite under `tests/`, run with `python3 -m unittest discover -s tests -v` inside that repository. The profile numbers above are a release snapshot. They do not update automatically.
+The first command runs the cross-project checks. The second repeats just the original 14. Neither calls a model. A failed check returns a nonzero exit code. Each product also has its own broader suite under `tests/`, run with `python3 -m unittest discover -s tests -v` inside that repository. The profile numbers above are a release snapshot. They do not update automatically.
 
 For an independent baseline replay, check out the following commits in separate copies of the four projects and pass the parent directory of those copies to the current runner with `--text-only`. The baseline is expected to fail P2, P3, C2, C4, T2, T3 and L2.
 
@@ -40,7 +57,7 @@ For an independent baseline replay, check out the following commits in separate 
 
 ## Additional manual checks · 还要人工核对什么
 
-- **Research** — Switch the reader, inspect the quote and undo a rating on day two. A verbatim excerpt may still fail to support an interpretation. Check meaning against the original paper. 阅读视角和反馈会改变建议与排序，仍需核对原文含义。
+- **Research** — [Search arXiv](https://rita020903.github.io/Paper-Radar/?lang=en&mission=live) for `robotics`, rate the top paper and compare the shortlist. Ask about findings, then ask for numbers and inspect the quote in context. [实时检索](https://rita020903.github.io/Paper-Radar/?lang=zh&mission=live)后，给第一篇点「少看这类」，对照排序。选择「主要发现」，再问「具体数字呢？」，点回摘要核对。
 - **Cost and delivery** — Follow the answer back to ledger rows and compare both capacity assumptions on the same due date. 复核分子、分母、适用范围以及实际可调配的人力。
 - **Review workflows** — Read the final résumé draft, listen to the corrected recording and review the release rationale. 在最终交付物里验证人工修订与证据是否一致。
 
