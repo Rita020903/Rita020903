@@ -10,8 +10,8 @@ const team = github + 'U-Use/tree/refactor/marketplace-product';
 const base = 'https://rita020903.github.io/';
 const portfolio = base+'Rita020903/';
 const experience = [
-  ['AI quality & cost analytics', 'AI 质检与成本分析', 'I checked delivery volumes for about 117,000 cases across 11 languages and investigated disagreements. The team’s share of cases requiring human processing fell by about 20 percentage points. I also built a personalized research reader and independently developed v0–v2 of a cost dashboard covering 20 projects.', '我核对了 11 个语种约 11.7 万个案例的交付量，逐条排查人机分歧。团队人工处理占比按同一口径下降约 20 个百分点。我还开发了个性化研究助手，独立完成覆盖 20 个项目的成本看板 v0 至 v2。', [0,2,3]],
-  ['Data delivery & tooling', '数据交付与工具开发', 'I built collection and annotation dashboards for a delivery program involving two suppliers and about 300 annotators. I tracked delivery risks from scene to item, followed up on translation errors and built a daily paper digest for three kinds of readers.', '独立开发采集与标注两套看板的前后端，从场景追到单条记录，定位延期风险，跟进翻译问题。为采集、处理和需求三方搭建论文检索与每日推送助手。', [1,3]],
+  ['AI quality & cost analytics', 'AI 质检与成本分析', 'I checked delivery volumes for about 117,000 cases across 11 languages and investigated disagreements. The team’s share of cases requiring human processing fell by about 20 percentage points. I also built a personalized research agent and independently developed v0–v2 of a cost dashboard covering 20 projects.', '我核对了 11 个语种约 11.7 万个案例的交付量，逐条排查人机分歧。团队人工处理占比按同一口径下降约 20 个百分点。我还开发了个性化研究助手，独立完成覆盖 20 个项目的成本看板 v0 至 v2。', [0,2,3]],
+  ['Data delivery & tooling', '数据交付与工具开发', 'I independently built collection and annotation dashboards for a delivery program involving two suppliers and about 300 annotators. I tracked delays down to individual videos and built an agent that found relevant papers and sent daily guidance to collectors, processors and data buyers.', '为涉及两家供应商、约 300 名标注人员的项目独立开发采集与标注看板，从场景追到单条记录，定位延期风险并跟进错译。为采集、处理和需求三方搭建论文检索与每日推送助手。', [1,3]],
   ['Education workflows', '教育工作流', 'I used Coze to build a workflow for multiple textbook editions. I revisited the problem with fictional lessons, adding speaker review and audio generation in the public rebuild.', '用 Coze 搭建接收不同版本教材的工作流。在公开重建中用虚构课文新增角色核对、语音分流和音频生成。', [4]],
   ['Recruiting tools', '招聘工具', 'I supported job and résumé matching for recruiters. I turned the question of what counts as evidence into a reviewable recommendation workflow with fictional candidates.', '协助招聘团队匹配岗位与简历。公开版用虚构候选人展示如何核对原句、生成推荐理由并跟进证据不足的要求。', [5]]
 ];
@@ -24,8 +24,7 @@ const icon = (id='up') => `<svg class="icon" aria-hidden="true" width="18" heigh
 const demo = (p,tour=false) => base+p.repo+'/'+ (tour?t('?lang=en&tour=1','?lang=zh&tour=1'):t('?lang=en','?lang=zh'));
 const source = p => github+p.repo+t('','/blob/main/README.zh-CN.md');
 const arrow = (text,href,cls='') => `<a class="${cls}" href="${href}">${text} ${icon()}</a>`;
-const tourLink = p => arrow(t('60s tour','一分钟导览'),demo(p,true),'blue tour');
-const note = () => t('The first three projects include anonymized internship results. I rebuilt all six demos with fictional data or public material.', '前三个项目列出匿名化的实习成果。六个交互演示均使用模拟数据或公开资料独立重建。');
+const note = () => t('I rebuilt all six demos with fictional data or public research. Figures from my internships are anonymized and labeled separately.', '六个演示均由我用模拟数据或公开研究独立重建。实习中的真实数据已匿名汇总，在案例中单独标注。');
 
 function layout() {
   $('head').innerHTML = `<div class="wrap nav">
@@ -45,8 +44,6 @@ const impactData = [
       ['11','11','languages in the volume check','个语种'],
       ['≈117k','约 11.7 万','cases in scope','个案例核对交付量']
     ],
-    headline:['≈20 pp','约 20 个百分点'],
-    caption:['drop in the team’s manual processing rate','人工处理占比降幅'],
     impact:[
       'Across comparable periods, the share of cases the team routed to people fell by about 20 percentage points. I checked delivery volumes across languages and traced reviewer disagreements to the exact revision. When a reason filter returned every rejected image, I checked the correction against both the review list and its export. This kept reviewers focused on the selected issue. We tracked quality separately by reviewing a sample of released work.',
       '按同一口径比较，团队需要人工处理的案例占比下降了约 20 个百分点。我负责多语种核量和人机分歧追溯。一次复核中，点选某类原因却展开了所有未通过图片。修正后，我核对了明细和导出，确认复核人只会看到该原因对应的样本。放行后的抽检质量单独评估。'
@@ -58,8 +55,6 @@ const impactData = [
       ['2','2','suppliers','家供应商'],
       ['≈300','约 300','annotators across both suppliers','名供应商标注人员']
     ],
-    headline:['2 dashboards','2 套看板'],
-    caption:['collection and annotation','采集与标注，独立全栈开发'],
     impact:[
       'I built the tools that showed where a scene had stalled. An empty annotation queue could mean that collection had stopped feeding it. The team could compare the two stages, open the affected item and check whether a translation had actually been reviewed. Scene totals gave suppliers a common basis for reconciliation. The suppliers managed their own annotators.',
       '两家供应商合计约 300 人参与标注，我负责交付工具和链路跟踪。标注队列空了，也可能是采集数据还没流转过来。团队可以对照两个节点的速率，打开具体记录，确认问题译文有没有复验。按场景同步的完成量也为供应商对账提供了依据。'
@@ -70,8 +65,6 @@ const impactData = [
       ['20','20','projects covered by the dashboard','个项目纳入看板'],
       ['35','35','independent totals reconciled','组独立汇总数完成核对']
     ],
-    headline:['20 projects','20 个项目'],
-    caption:['budget and variance tracking','预算跟踪与异常核查'],
     impact:[
       'A missing invoice can look like a saving if a report treats the amount as zero. I separated forecast-only entries from comparable costs. In a later snapshot check, I reconciled 35 independent totals after splitting costs and headcount across teams. Monthly spend and headcount both matched their source totals, so reviewers could investigate variances without a hidden allocation gap.',
       '只有预测、账单未到的项目如果记成零成本，看起来就像节省了预算。我把这类项目从可比费用里单列。后续一次快照核对中，我用 35 组独立汇总数复查跨团队分摊结果，逐月核对的金额和人数都与来源合计一致，方便复核人继续排查真实偏差。'
@@ -97,7 +90,7 @@ const exercises=[
     ['Seabreeze ran $15,000 over forecast. Why was October only $8,300 over?','海风字幕超预测 15,000 美元，全月为什么只超了 8,300 美元？','Show offset','查看抵消项'],
     ['The other 7 projects together came in $6,700 under forecast. That brings the net overrun to $8,300.','其余 7 个项目合计低于预测 6,700 美元。抵消后，全月净超 8,300 美元。']
   ]},
-  {ref:'CheckList',alt:['A journal article with an annotated extract from Table 4.','研究期刊旁的批注摘录了表 4 的两个数字。'],steps:[
+  {ref:'CheckList',alt:['An ACL paper with two figures from Table 4.','ACL 会议论文旁的批注摘录了表 4 的两个数字。'],steps:[
     ['A paper reports 13.5 versus 5.8. Are those bugs found or tests written?','论文报告了 13.5 和 5.8。是发现的缺陷数，还是编写的测试项数？','Check Table 4','查表 4'],
     ['With assistance, participants wrote 13.5 tests on average. Without it, they wrote 5.8.','有辅助的一组平均编写了 13.5 项测试，无辅助的一组是 5.8 项。']
   ]},
@@ -128,17 +121,9 @@ const sectors=[
   ['Global content quality','国际化内容质检'],
   ['Embodied AI','具身智能'],
   ['Global operations','国际化运营'],
-  ['Research intelligence','科研情报'],
+  ['AI research','AI 研究'],
   ['Language education','语言教育'],
   ['Home robotics','家用机器人']
-];
-const contextLines=[
-  ['On a global content team, I checked review volumes across 11 languages. I traced disagreements back to the exact translation the model and the reviewer saw.','我为国际化内容团队核对了 11 个语种的交付量。比较模型与人审之前，我先排查哪些语种缺了结果，双方看到的译文是否同版。'],
-  ['I built the collection and annotation dashboards for an embodied AI data team. The team could trace a delay to a single video and its translated caption.','在具身智能数据交付中，我独立开发了采集和标注两套看板。从一个场景的进度，能一直查到单条动作描述的译文和复验状态。'],
-  ['I built three versions of a cost dashboard for global operations. I made it possible to trace an overrun across projects back to a specific month and expense.','我给国际化运营团队独立开发了三版成本看板。追问超支时，可以从跨项目的总账回到对应月份和具体费用。'],
-  ['I built a paper digest for teams collecting, processing and using human activity data. Later, I added personal recommendations and source-based follow-ups for AI reviewers.','我最初为人体动作数据的采集方、处理方和需求方制作论文日报，后来在 AI 质检场景加入个性化选读和有原文依据的追问。'],
-  ['I used Coze to process different textbook editions. In this rebuild, a lesson keeps its edition and speaker turns all the way to recording.','我用 Coze 处理多版本教材。重建听力工具时，我让每段对白都带着教材版本和角色信息进入录音环节。'],
-  ['I helped a home robotics company match résumés with business roles. I designed this demo so recruiters can check the exact wording behind a recommendation.','我协助家用机器人公司的招聘团队匹配职能岗位和简历。重建时，我让招聘人员可以回到原句，核对每一条推荐理由。']
 ];
 function motionButton() {
   return pausedMotion
@@ -152,8 +137,8 @@ function hero() {
   return `<section class="hero" data-world="${activeStudy}"><div class="wrap inner">
     <div class="intro"><div class="kicker">${t('AI & Data Products','AI 与数据产品')}</div>
     <h1>Rita Guo<span>.</span></h1>
-    <p id="projectBackground">${say(contextLines[activeStudy])}</p>
-    <div class="buttons"><a href="#work" class="primary">${t('Explore work','浏览作品')} ${icon('down')}</a><a href="#resume" class="secondary">${t('View résumé','查看简历')} ${icon('next')}</a></div>
+    <p id="projectBackground">${say(work[activeStudy].practice)}</p>
+    <div class="buttons"><a href="#work" class="primary">${t('Explore work','浏览作品')} ${icon('down')}</a><a id="currentDemo" href="${demo(work[activeStudy],true)}" class="secondary">${t('Guided demo','在线导览')} ${icon()}</a></div>
     </div>
     ${projectScene(activeStudy)}
   </div></section>`;
@@ -207,7 +192,8 @@ function handleScene(el) {
       $('studyLabel').innerHTML=studyControl(i);
       scene.dataset.study=i;
       scene.closest('.hero').dataset.world=i;
-      $('projectBackground').textContent=say(contextLines[i]);
+      $('projectBackground').textContent=say(work[i].practice);
+      $('currentDemo').href=demo(work[i],true);
       $('object3d').setAttribute('aria-label',sceneAlt(i));
     }else stageByProject[i]=(stageByProject[i]+1)%exercises[i].steps.length;
     const {line,cta}=sceneText(i);
@@ -228,22 +214,75 @@ function handleScene(el) {
   }
   return false;
 }
+const workFacts=[
+  ['Team result · Manual share fell by about 20 percentage points','团队人工处理占比下降约 20 个百分点'],
+  ['Two suppliers · About 300 annotators','两家供应商 · 约 300 名标注人员'],
+  ['20 projects · 35 control totals checked','覆盖 20 个项目 · 核对 35 组汇总数'],
+  ['Daily digest · Three reader perspectives','每日论文推送 · 三种阅读视角']
+];
+// Flagship placement is editorial. The impact figures refer only to the original internships.
+function projectCard(p){
+  const i=work.indexOf(p);
+  return `<article class="card" data-card="${i}">
+    <a class="cover" href="#${p.id}">
+      <div class="poster" data-world="${i}" aria-hidden="true"><canvas width="584" height="286" data-cover="${i}"></canvas></div>
+      <div class="cardIndex">0${i+1} &nbsp; / &nbsp; ${say(p.focus)}</div>
+      <h3>${p.title} ${icon('next')}</h3>
+    </a>
+    <p>${say(p.highlight)}</p>
+    ${p.flagship?`<div class="cardFact">${say(workFacts[i])}</div>`:''}
+    <div class="cardlinks"><a href="#${p.id}" aria-label="${p.title} · ${t('Case study','案例详解')}">${t('Case study','案例详解')}</a>
+      <a class="tour" href="${demo(p,true)}" aria-label="${p.title} · ${say(p.action)} · ${t('Guided demo','在线导览')}">${say(p.action)} ${icon()}</a>
+    </div></article>`;
+}
 function projects() {
-  return `<section id="work" class="wrap block"><div class="sectionTitle">
-    <h2>${t('Selected work','精选作品')}</h2>
-    <span>${t('Internship results  /  01–03','实习项目成果  /  01–03')}</span></div>
-    <div class="gallery">${work.map((p,i)=>{
-      const real=impactData[i];
-      return `<article class="card" data-card="${i}">
-      <a class="cover" href="#${p.id}">
-        <div class="poster" data-world="${i}" aria-hidden="true"><canvas width="584" height="286" data-cover="${i}"></canvas></div>
-        <div class="cardIndex">0${i+1} &nbsp; / &nbsp; ${say(sectors[i])}</div>
-        <h3>${p.title} ${icon('next')}</h3>
-      </a>
-      ${real?`<div class="headline"><b>${say(real.headline)}</b><span>${say(real.caption)}</span></div>`:`<p>${say(p.question)}</p>`}
-      <div class="cardlinks"><a href="#${p.id}">${t('Case study','案例详解')}</a>${tourLink(p)}</div></article>`;
-    }).join('')}</div>
-    <p class="note">${note()}</p></section>`;
+  const group=(key,title,items)=>`<section aria-labelledby="${key}" class="${key}">
+    <div class="sectionTitle"><h2 id="${key}">${title}</h2></div>
+    <div class="gallery">${items.map(projectCard).join('')}</div></section>`;
+  return `<div id="work" class="wrap block">
+    ${group('flagships',t('Flagship projects','旗舰项目'),work.filter(p=>p.flagship))}
+    ${group('moreWork',t('More projects','更多作品'),work.filter(p=>!p.flagship))}
+    <p class="note">${note()}</p></div>`;
+}
+
+// Only the editorial guidance changes. The paper, measurement and source stay in place.
+const readers=[
+  ['Data collector','数据采集方','Record what happens just before the action. Could a viewer locate the moment from a spoken request?', '多保留一段动作发生前的画面。只听口头描述，能否定位到对应片段？'],
+  ['Data processor','数据处理方','Double-check start and end times. Would a small change in the labeled interval change which clip counts as a hit?', '复核起止时间。稍微调整标注区间，会不会让原本命中的片段变成未命中？'],
+  ['Data buyer','数据需求方','Decide whether the first result must be correct or whether the user can inspect five. Specify that rule before accepting a delivery.', '用户只能看首个结果，还是能在五个候选中挑选？验收前先约定用哪个口径。']
+];
+let reader=0;
+function readerAdvice(){
+  return t(readers[reader][2],readers[reader][3]);
+}
+function researchExample(){
+  return `<section class="readingExample" aria-labelledby="roleHeading">
+    <div class="paperNote"><div class="eyebrow">Ego4D &nbsp; / &nbsp; CVPR 2022</div>
+      <h2 id="roleHeading">${t('One finding, three decisions','同一项研究，三种决策')}</h2>
+      <p>${t('In the Ego4D video search task, VSLNet found the target moment in 2.80% of queries with its first prediction and 6.57% with up to five predictions. Both use an overlap threshold of 0.5.', '在 Ego4D 视频检索任务中，VSLNet 首个预测片段的命中率为 2.80%，看前五个候选时为 6.57%。两者都用 0.5 的时间交并比阈值。')}</p>
+      ${arrow(t('Paper · Supplementary Table 11','论文 · 补充材料表 11'),'https://arxiv.org/abs/2110.07058','blue')}
+    </div>
+    <div class="readerChoice">
+      <div class="eyebrow">${t('Choose a reader','切换阅读视角')}</div>
+      <div class="readerOptions" role="group" aria-label="${t('Reader perspective','阅读视角')}">
+      ${readers.map(([en,cn],k)=>`<button type="button" data-reader="${k}" aria-pressed="${reader===k}" aria-controls="readerAdvice">${t(en,cn)}</button>`).join('')}
+      </div>
+      <p id="readerAdvice" aria-live="polite">${readerAdvice()}</p>
+      <small>${t('My suggested next step for this reader.','以上是我为该角色拟定的行动建议。')}</small>
+    </div>
+  </section>`;
+}
+function walkthrough(p) {
+  const path=base+p.repo+'/docs/screenshots/demo-'+t('en','zh-CN')+'.jpg';
+  return `<section class="walkthrough">
+    <div class="eyebrow">${t('Inside the demo','公开演示')} &nbsp; / &nbsp; ${say(p.focus)}</div>
+    <h2>${say(p.question)}</h2>
+    <a class="productShot" href="${demo(p)}" aria-label="${p.title} · ${t('Live demo','在线体验')}">
+      <img src="${path}" alt="${say(p.alt)}" loading="lazy" decoding="async">
+    </a>
+    <p>${say(p.proof)}</p>
+    <div class="cases">${arrow(say(p.action),demo(p,true),'blue')}${arrow(t('View tests','查看测试'),github+p.repo+'/blob/main/tests/'+p.test+'.py','blue')}</div>
+    </section>`;
 }
 function historyList() {
   return `<div class="expList">${experience.map(row=>`<article><h3>${say(row)}</h3><div><p>${t(row[2],row[3])}</p><div class="cases">${joined(row[4].map(i=>`<a href="#${work[i].id}">${work[i].title} ${icon('next')}</a>`))}</div></div></article>`).join('')}</div>`;
@@ -257,7 +296,7 @@ function resumePage() {
       <p class="education">${t('Data Science · Xi’an Jiaotong-Liverpool University','西交利物浦大学 · 数据科学')}</p>
       <a class="blue" href="${portfolio}${t('','?lang=zh')}">${portfolio}${t('','?lang=zh')}</a>
       <h2>${t('Selected experience','实践经历')}</h2>${historyList()}
-      <h2>${t('Independent projects','独立作品')}</h2><p>${note()}</p><div class="cvlinks">${work.map(p=>arrow(p.title,demo(p))).join('')}</div>
+      <h2>${t('Interactive projects','交互作品')}</h2><p>${note()}</p><div class="cvlinks">${work.map(p=>arrow(p.title,demo(p))).join('')}</div>
       <h2>${t('Team project','团队项目')}</h2>${teamRow()}
       <h2>${t('Methods & tools','方法与工具')}</h2><p>${t('Evaluation design, data reconciliation, workflow prototyping and full-stack development','评测设计、数据核对、工作流原型与全栈开发')} · Python, SQLite, JavaScript, Coze</p>
     </article></div>`;
@@ -272,17 +311,16 @@ function experiencePage() {
 }
 function casePage(p) {
   const i=work.indexOf(p), next=work[(i+1)%work.length];
-  return `<article class="wrap narrow story" data-case="${i}"><div class="bar tools"><a href="#work">${icon('back')} ${t('All projects','全部作品')}</a><span>0${i+1} / 06</span></div>
-    <div class="caseIntro" data-world="${i}"><div><div class="kicker">${say(sectors[i])} · ${say(p.field)}</div><h1>${p.title}</h1><p class="lead">${say(contextLines[i])}</p>
+  return `<article class="wrap narrow story" data-case="${i}"><div class="bar tools"><a href="#work">${icon('back')} ${t('All projects','全部作品')}</a><span>${p.flagship?t('Flagship project','旗舰项目'):t('More projects','更多作品')} · 0${i+1} / 06</span></div>
+    <div class="caseIntro" data-world="${i}"><div><div class="kicker">${say(sectors[i])} · ${say(p.field)}</div><h1>${p.title}</h1><p class="lead">${say(work[i].practice)}</p>
     <div class="buttons">${arrow(t('60-second tour','一分钟导览'),demo(p,true),'primary')}${arrow(t('Live demo','在线体验'),demo(p),'secondary')}${arrow(t('Source code','源码与说明'),source(p),'plain')}</div>
     </div>${projectScene(i,true)}</div>
-    ${caseImpact(i)}
+    ${p.id==='paper-radar'?researchExample():caseImpact(i)}
     <section class="chapter"><h2>${t('My contribution','我负责的工作')}</h2><p>${say(p.role)}</p></section>
     <section class="chapter"><h2>${t('Product decision','产品取舍')}</h2><p>${say(p.decision)}</p></section>
     <section class="chapter"><h2>${t('How it evolved','迭代过程')}</h2><ol>${p.steps.map(s=>`<li><h3>${say(s)}</h3><p>${t(s[2],s[3])}</p></li>`).join('')}</ol></section>
     ${i===0?qcDiagram():''}
-    <section class="proof">${preview(i)}<div><h2><span class="demoFlag">${t('Demo question','模拟案例')}</span>${say(p.question)}</h2><p>${say(p.proof)}</p>
-      <div class="cases">${arrow(t('Try it','去体验'),demo(p,true),'blue')}${arrow(t('View tests','查看测试'),github+p.repo+'/blob/main/tests/'+p.test+'.py','blue')}</div></div></section>
+    ${walkthrough(p)}
     <div class="bar next"><a href="#work">${icon('back')} ${t('All projects','全部作品')}</a><a class="blue" href="#${next.id}">${next.title} ${icon('next')}</a></div>
   </article>`;
 }
@@ -297,6 +335,8 @@ function render(preserve=false) {
   layout();
   const current=$('main');
   current.innerHTML=project?casePage(project):page==='resume'?resumePage():hero()+projects()+experiencePage();
+  const shot=current.querySelector('.productShot img');
+  if(shot)shot.addEventListener('error',()=>{shot.parentElement.hidden=true},{once:true});
   if($('object3d')){
     if(typeof createSculpture==='function'){
       modelView=createSculpture($('object3d'),activeStudy,pausedMotion,stageByProject[activeStudy]);
@@ -305,11 +345,9 @@ function render(preserve=false) {
       document.querySelector('.scene').innerHTML=preview(activeStudy);
     }
   }
-  if (!preserve) {
-    current.focus({preventScroll:true});
-    if (['work','experience'].includes(page)) $(page).scrollIntoView();
-    else window.scrollTo(0,0);
-  }
+  if(!preserve)current.focus({preventScroll:true});
+  if(['work','experience'].includes(page)) $(page).scrollIntoView();
+  else if(!preserve)window.scrollTo(0,0);
 }
 document.addEventListener('click',e=>{
   const el=e.target.closest('button');
@@ -318,9 +356,16 @@ document.addEventListener('click',e=>{
     if (link && link.hash && link.href===location.href && link.hash==='#home') window.scrollTo(0,0);
     return;
   }
+  if(el.hasAttribute('data-reader')){
+    reader=Number(el.dataset.reader);
+    document.querySelectorAll('[data-reader]').forEach(b=>b.setAttribute('aria-pressed',String(b===el)));
+    $('readerAdvice').textContent=readerAdvice();
+    return;
+  }
   if(handleScene(el))return;
   if (el.id==='print') return window.print();
   if (el.dataset.l) {
+    if((el.dataset.l==='zh')===zh)return;
     zh=el.dataset.l==='zh';
     const link=new URL(location.href);
     link.searchParams.set('lang',el.dataset.l);

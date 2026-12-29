@@ -76,9 +76,9 @@ function preview(i) {
   } else if (i===3) {
     body=`<div class="notes"><div>${t('What numbers support this?', '有哪些数字支持这个结论？')}</div><div><span>13.5</span> vs <span>5.8</span> ${t('tests','个测试项')} <sup>[1]</sup></div></div>`;
   } else if (i===4) {
-    body=`<div class="sound">${[0,1].map(s=>`<div><b>${s?'B':'A'}</b>${Array.from({length:66},(_,j)=>`<i style="height:${2+Math.round((.45+.55*Math.sin(j*.21+s*3))*Math.abs(Math.sin(j*.85+s))**.65*23)}px"></i>`).join('')}</div>`).join('')}</div>`;
+    body=`<div class="sound">${[0,1].map(s=>`<div><b>${s?'Leo':'Mia'}</b>${Array.from({length:66},(_,j)=>`<i style="height:${2+Math.round((.45+.55*Math.sin(j*.21+s*3))*Math.abs(Math.sin(j*.85+s))**.65*23)}px"></i>`).join('')}</div>`).join('')}</div>`;
   } else {
-    body=`<div class="checks">${[t('Mentioned','提及'),t('Owned','独立负责'),t('Assisted','协助')].map((s,j)=>`<div><b>C0${j+1}</b><span>${s}</span><i>${j===1?'✓':'?'}</i></div>`).join('')}</div>`;
+    body=`<div class="checks">${[t('Handled','负责'),t('Independently','独立维护'),t('Helped','协助')].map((s,j)=>`<div><b>C0${j+1}</b><span>${s}</span><i>${j===1?'✓':'?'}</i></div>`).join('')}</div>`;
   }
   return `<div class="figure fig${i}" aria-hidden="true"><div class="little"><div class="title"><strong>${title}</strong><span>${units[i]}</span></div><div class="sample">${body}</div></div></div>`;
 }
