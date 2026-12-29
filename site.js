@@ -79,13 +79,59 @@ const impactData = [
     ]
   }
 ];
-let activeStudy=0, modelView=null;
+let activeStudy=0,modelView=null;
+const stageByProject=work.map(()=>0);
 let pausedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function studyControl() {
-  const study=work[activeStudy];
-  return `<span class="counter">0${activeStudy+1} / 03</span>
+// Each interaction follows the evidence in the corresponding public demo.
+const exercises=[
+  {ref:'EN-01',alt:['A bilingual left arrow above the gallery doors and a review terminal.','展馆门上方有中英双语左转指示牌，旁边是复核终端。'],steps:[
+    ['Model B flagged “Turn left”. Does it match the Chinese?','模型 B 判定“Turn left”有误。要改这块导视牌吗？','Check the sign','核对原文'],
+    ['“向左转” means “Turn left”. I’d uphold the appeal and keep the original model verdict.','“向左转”与“Turn left”一致。人审通过，我会支持申诉，保留模型原判。']
+  ]},
+  {ref:'DF-0001',alt:['A workshop camera films a paper star in the left compartment of a box.','工坊相机拍摄纸星放入盒子左格的过程。'],steps:[
+    ['The caption says “right”. The star is on the left. Two of three lines pass.','纸星放在左格，字幕却写成 right。初审 3 行通过 2 行。','Fix caption','修订字幕'],
+    ['The score now reads 2/2. The edited line is still waiting for review.','改成 left 后显示 2/2。刚改的那一行还在等复验。','Recheck line','复验该行'],
+    ['All three lines pass. The client still needs to accept the video.','复验后 3 行全部通过。整条视频还需要客户验收。','Client accepts','客户验收'],
+    ['One video is now eligible for reconciliation. Line edits alone never trigger payment.','客户已验收，可对账量增加 1 条。单独修改字幕不会触发结算。']
+  ]},
+  {ref:'OCT / P01',alt:['October cost variance against forecast in US dollars.','10 月实际成本与预测的差额，单位为美元。'],steps:[
+    ['Seabreeze ran $15,000 over forecast. Why was October only $8,300 over?','海风字幕超预测 15,000 美元，全月为什么只超了 8,300 美元？','Show offset','查看抵消项'],
+    ['Other projects came in $6,700 under forecast. That brings the net overrun to $8,300.','其他项目合计低于预测 6,700 美元。抵消后，全月净超 8,300 美元。']
+  ]},
+  {ref:'CheckList',alt:['A magnifying glass beside a paper with two figures from Table 4.','放大镜旁是论文表 4 中的两个数字。'],steps:[
+    ['A paper reports 13.5 versus 5.8. Are those bugs found or tests written?','论文报告了 13.5 和 5.8。是发现的缺陷数，还是编写的测试项数？','Check Table 4','查表 4'],
+    ['With assistance, participants wrote 13.5 tests on average. Without it, they wrote 5.8.','有辅助的一组平均编写了 13.5 项测试，无辅助的一组是 5.8 项。']
+  ]},
+  {ref:'At the library',alt:['Two textbook editions, headphones and a speaker track.','两版教材、耳机与对应角色的音轨。'],steps:[
+    ['In Harbor 7, Mia and Leo meet at 4:30. What happens under the same title in Meadow 7?','Harbor 7 里，Mia 和 Leo 约在四点半见面。换一本教材，同名课文会讲什么？','Switch edition','切换教材'],
+    ['In Meadow 7, Jo borrows a bird guide from Pat. The edition determines the script and speakers.','Meadow 7 里，Jo 向 Pat 借了鸟类图鉴。版本决定了文稿和配音角色。','Back to Harbor','切回 Harbor']
+  ]},
+  {ref:'J01',alt:['Three fictional résumés alongside a weekly SQL reporting requirement.','三份模拟简历与独立维护 SQL 周报的岗位要求。'],steps:[
+    ['Which résumé explicitly shows independent ownership of a weekly SQL report?','哪一份简历明确写出了独立维护 SQL 周报的经历？','Compare wording','对照措辞'],
+    ['Only C02 says “independently”. I’d ask C01 and C03 which tasks they handled themselves.','只有 C02 明确提到独立维护。对于 C01 和 C03，我会追问各自具体负责的环节。']
+  ]}
+];
+function studyControl(i) {
+  const study=work[i];
+  return `<span class="counter">0${i+1} / 0${work.length}</span>
     <a href="#${study.id}">${study.title} ${icon('up')}</a>`;
 }
+function sceneText(i){
+  const [en,cn,action,actionZh]=exercises[i].steps[stageByProject[i]];
+  return {line:t(en,cn),cta:action?t(action,actionZh):t('Start over','重新体验')};
+}
+function sceneAlt(i){
+  return say(exercises[i].alt)+t(' Drag or use the arrow keys to rotate. Home resets the view.','拖动或用方向键旋转，Home 键复位。');
+}
+// The project background is distinct from the fictional exercise beside it.
+const contextLines=[
+  ['I traced disagreements between reviewers and models back to the exact translation each had seen.','我把模型和人审的分歧追溯到各自看到的那一版译文，判断问题出在翻译、模型还是版本上。'],
+  ['I built two dashboards so the team could trace a delayed scene down to one video and one line of translation.','我独立开发了采集和标注两套看板，让团队从落后的场景一路查到具体视频和出错的那行译文。'],
+  ['I built three versions of a cost dashboard. I wanted every answer about a budget overrun to lead back to the entries behind it.','我独立开发了三版成本看板。追问一笔超支时，使用者可以沿着同一个月份和项目查到具体账目。'],
+  ['I built a daily research digest for three different teams, then added personal recommendations and follow-up questions.','我先为采集、处理和需求三方做论文日报，后来又加入个性化推荐和围绕单篇论文的追问。'],
+  ['I used Coze to work with multiple textbook editions. In this rebuild, the book and lesson determine which script gets recorded.','我用 Coze 搭建了处理多版本教材的工作流。在这次重建中，我用教材版本和课次来确定录音脚本。'],
+  ['I helped recruiters compare résumés with job requirements. In my rebuild, each recommendation links back to the candidate’s own words.','我协助招聘团队匹配岗位与简历。重建时，我让每条推荐理由都能追溯到候选人的原句。']
+];
 function motionButton() {
   return pausedMotion
     ? '<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M6 3L17 10L6 17Z"/></svg>'
@@ -101,22 +147,7 @@ function hero() {
     <p>${say(bio)}</p>
     <div class="buttons"><a href="#work" class="primary">${t('Explore work','浏览作品')} ${icon('down')}</a><a href="#resume" class="secondary">${t('View résumé','查看简历')} ${icon('next')}</a></div>
     </div>
-    <figure class="scene" data-study="${activeStudy}">
-      <div class="stage">
-        <div class="orbit" aria-hidden="true"><i></i><i></i><i></i></div>
-        <canvas id="object3d" tabindex="0" role="img" aria-label="${t('Interactive sculpture. Drag or use the arrow keys to rotate. Home resets the view.','交互雕塑，可拖动或用方向键旋转，Home 键复位。')}"></canvas>
-        <div class="sceneTools">
-          <button id="motion" type="button" aria-label="${motionLabel()}" title="${motionLabel()}">${motionButton()}</button>
-          <button id="restore" type="button" title="${t('Reset view','视角复位')}" aria-label="${t('Reset view','视角复位')}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 9a6 6 0 1 1 1.5 5M4 4v5h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        </div>
-        <span class="hint" aria-hidden="true"><svg viewBox="0 0 24 20"><path d="M7 15c-3-1-5-3-5-5 0-3 4-5 10-5s10 2 10 5-4 5-10 5H9m3-3-3 3 3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>${t('Drag to rotate','拖动旋转')}</span>
-      </div>
-      <figcaption class="sceneBar">
-        <button type="button" data-step="-1" aria-label="${t('Previous project','上一个项目')}">${icon('back')}</button>
-        <div id="studyLabel" aria-live="polite">${studyControl()}</div>
-        <button type="button" data-step="1" aria-label="${t('Next project','下一个项目')}">${icon('next')}</button>
-      </figcaption>
-    </figure>
+    ${projectScene(activeStudy)}
   </div></section>`;
 }
 function caseImpact(i) {
@@ -134,13 +165,46 @@ function qcDiagram() {
     <div id="sculpture" aria-live="polite">${drawing(model)}</div>
   </section>`;
 }
+function projectScene(i,detail=false){
+  const {line,cta}=sceneText(i);
+  return `<figure class="scene" data-study="${i}">
+    ${detail?'':`<figcaption class="sceneBar">
+      <button type="button" data-step="-1" aria-label="${t('Previous project','上一个项目')}">${icon('back')}</button>
+      <div id="studyLabel" aria-live="polite">${studyControl(i)}</div>
+      <button type="button" data-step="1" aria-label="${t('Next project','下一个项目')}">${icon('next')}</button>
+    </figcaption>`}
+    <div class="stage">
+      <canvas id="object3d" tabindex="0" role="img" aria-label="${sceneAlt(i)}" aria-describedby="challenge"></canvas>
+      <div class="sceneTools">
+        <button id="motion" type="button" aria-label="${motionLabel()}" title="${motionLabel()}">${motionButton()}</button>
+        <button id="restore" type="button" title="${t('Reset view','视角复位')}" aria-label="${t('Reset view','视角复位')}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 9a6 6 0 1 1 1.5 5M4 4v5h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <span class="hint" aria-hidden="true"><svg viewBox="0 0 24 20"><path d="M7 15c-3-1-5-3-5-5 0-3 4-5 10-5s10 2 10 5-4 5-10 5H9m3-3-3 3 3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>${t('Drag to rotate','拖动旋转')}</span>
+    </div>
+    <div class="decision">
+      <div aria-live="polite" aria-atomic="true"><span class="counter">${t('Demo','模拟案例')} &nbsp; / &nbsp; <span id="ref">${exercises[i].ref}</span></span>
+        <p id="challenge">${line}</p>
+      </div>
+      <button type="button" id="investigate"><span>${cta}</span>${icon('next')}</button>
+    </div>
+  </figure>`;
+}
 function handleScene(el) {
   if(!modelView)return false;
-  if(el.dataset.step){
-    activeStudy=(activeStudy+Number(el.dataset.step)+3)%3;
-    $('studyLabel').innerHTML=studyControl();
-    document.querySelector('.scene').dataset.study=activeStudy;
-    modelView.switchTo(activeStudy);
+  if(el.dataset.step||el.id==='investigate'){
+    const scene=document.querySelector('.scene');
+    let i=Number(scene.dataset.study);
+    if(el.dataset.step){
+      i=activeStudy=(i+Number(el.dataset.step)+work.length)%work.length;
+      $('studyLabel').innerHTML=studyControl(i);
+      scene.dataset.study=i;
+      $('object3d').setAttribute('aria-label',sceneAlt(i));
+    }else stageByProject[i]=(stageByProject[i]+1)%exercises[i].steps.length;
+    const {line,cta}=sceneText(i);
+    $('ref').textContent=exercises[i].ref;
+    $('challenge').textContent=line;
+    el.closest('figure').querySelector('#investigate span').textContent=cta;
+    modelView.switchTo(i,stageByProject[i]);
     return true;
   }
   if(el.id==='restore'){modelView.reset();return true}
@@ -195,14 +259,15 @@ function experiencePage() {
 function casePage(p) {
   const i=work.indexOf(p), next=work[(i+1)%work.length];
   return `<article class="wrap narrow story"><div class="bar tools"><a href="#work">${icon('back')} ${t('All projects','全部作品')}</a><span>0${i+1} / 06</span></div>
-    <div class="kicker">${say(p.field)}</div><h1>${p.title}</h1><p class="lead">${i<3?`<span class="demoFlag">${t('Demo question','模拟案例')}</span>`:''}${say(p.question)}</p>
+    <div class="caseIntro"><div><div class="kicker">${say(p.field)}</div><h1>${p.title}</h1><p class="lead">${say(contextLines[i])}</p>
     <div class="buttons">${arrow(t('60-second tour','一分钟导览'),demo(p,true),'primary')}${arrow(t('Live demo','在线体验'),demo(p),'secondary')}${arrow(t('Source code','源码与说明'),source(p),'plain')}</div>
+    </div>${projectScene(i,true)}</div>
     ${caseImpact(i)}
     <section class="chapter"><h2>${t('My contribution','我负责的工作')}</h2><p>${say(p.role)}</p></section>
     <section class="chapter"><h2>${t('Product decision','产品取舍')}</h2><p>${say(p.decision)}</p></section>
     <section class="chapter"><h2>${t('How it evolved','迭代过程')}</h2><ol>${p.steps.map(s=>`<li><h3>${say(s)}</h3><p>${t(s[2],s[3])}</p></li>`).join('')}</ol></section>
     ${i===0?qcDiagram():''}
-    <section class="proof">${preview(i)}<div><h2>${t('Test it with sample data','用模拟数据验证')}</h2><p>${say(p.proof)}</p>
+    <section class="proof">${preview(i)}<div><h2><span class="demoFlag">${t('Demo question','模拟案例')}</span>${say(p.question)}</h2><p>${say(p.proof)}</p>
       <div class="cases">${arrow(t('Try it','去体验'),demo(p,true),'blue')}${arrow(t('View tests','查看测试'),github+p.repo+'/blob/main/tests/'+p.test+'.py','blue')}</div></div></section>
     <div class="bar next"><a href="#work">${icon('back')} ${t('All projects','全部作品')}</a><a class="blue" href="#${next.id}">${next.title} ${icon('next')}</a></div>
   </article>`;
@@ -212,15 +277,16 @@ function render(preserve=false) {
   let page=location.hash.slice(1);
   const project=work.find(p=>p.id===page);
   document.title=(project?project.title+' · ':page==='resume'?t('Résumé · ','简历 · '):'')+'Rita Guo · '+t('AI & Data Products','AI 与数据产品');
+  if(project)activeStudy=work.indexOf(project);
   if(modelView){modelView.dispose();modelView=null}
   layout();
   const current=$('main');
   current.innerHTML=project?casePage(project):page==='resume'?resumePage():hero()+projects()+experiencePage();
   if($('object3d')){
     if(typeof createSculpture==='function'){
-      modelView=createSculpture($('object3d'),activeStudy,pausedMotion);
+      modelView=createSculpture($('object3d'),activeStudy,pausedMotion,stageByProject[activeStudy]);
     } else {
-      document.querySelector('.scene').innerHTML=drawing(model);
+      document.querySelector('.scene').innerHTML=preview(activeStudy);
     }
   }
   if (!preserve) {
