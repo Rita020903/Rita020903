@@ -15,7 +15,7 @@ I study data science at Xi’an Jiaotong-Liverpool University. I build research 
 
 [**Cost Intelligence**](https://rita020903.github.io/Rita020903/#cost-intelligence)　I built v0–v2 for **20 projects** and later reconciled **35 control totals**. [Trace costs ↗](https://rita020903.github.io/Cost-Intelligence/?lang=en&tour=1) · [Code](https://github.com/Rita020903/Cost-Intelligence)
 
-[**Paper Radar**](https://rita020903.github.io/Rita020903/#paper-radar)　I built a research agent for daily paper discovery, then added personal recommendations and follow-ups. [Run the agent ↗](https://rita020903.github.io/Paper-Radar/?lang=en&tour=1&mission=digest) · [Code](https://github.com/Rita020903/Paper-Radar)
+[**Paper Radar**](https://rita020903.github.io/Rita020903/#paper-radar)　I built a research agent that uses feedback to **personalize arXiv recommendations** and answers **follow-up questions** with quotes from the abstract. [Search arXiv ↗](https://rita020903.github.io/Paper-Radar/?lang=en&mission=live) · [Local Qwen evaluation · 5/8](https://github.com/Rita020903/Paper-Radar/blob/main/docs/model-evaluation.md) · [Code](https://github.com/Rita020903/Paper-Radar)
 
 ## More projects
 
@@ -27,7 +27,9 @@ I rebuilt each demo using fictional data or public research. Internship figures 
 
 ## Evaluations & experiments
 
-What happens when a paper falls outside a date range or “its cost” could refer to several projects? [See the before and after](https://rita020903.github.io/Rita020903/#evaluations) · [Reproduce the checks](https://github.com/Rita020903/Rita020903/blob/main/EVALUATIONS.md)
+**When should a research agent say “I don’t know”?** I ran Qwen2.5-1.5B-Instruct locally on eight fixed questions. It passed five, including both follow-ups where I changed the prior turn. It tried to answer two budget questions the notes couldn’t support. The app blocked both answers. I scored both as model failures. [Explore all four test categories](https://rita020903.github.io/Rita020903/#evaluations/paper-radar)
+
+I also checked how the apps handle papers outside a date range and ambiguous references to a project’s cost. [See the before and after](https://rita020903.github.io/Rita020903/#evaluations/paper-radar/checks) · [Reproduce the checks](https://github.com/Rita020903/Rita020903/blob/main/EVALUATIONS.md)
 
 ### Six product decisions
 
@@ -71,15 +73,17 @@ Seabreeze Subtitles ran $15,000 over forecast and the other projects offset $6,7
 </details>
 
 <details>
-<summary><strong>Paper Radar</strong> · Which papers change position after a reader gives feedback?</summary>
+<summary><strong>Paper Radar</strong> · What moves up my reading list, and which sentence supports the answer?</summary>
 
-The original digest served collectors, processors and buyers. Later, in AI quality work, I added subscriptions and follow-ups. I designed the two-day simulation and cross-paper checks for the public version.
+I built a daily digest for data collectors, processors and buyers. Later I added topic subscriptions and per-paper conversations for AI quality reviewers. In the public demo, you can [search arXiv without an account](https://rita020903.github.io/Paper-Radar/?lang=en&mission=live) or [compare two simulated digests](https://rita020903.github.io/Paper-Radar/?lang=en&tour=1&mission=digest).
 
-[![Paper Radar with a research question, reader selection, a ranked brief and controls to compare evidence and follow up.](https://rita020903.github.io/Paper-Radar/docs/screenshots/demo-en.jpg)](https://rita020903.github.io/Paper-Radar/?lang=en&tour=1&mission=digest)
+[![Paper Radar with a research question, reader selection, a ranked brief and controls to compare evidence and follow up.](https://rita020903.github.io/Paper-Radar/docs/screenshots/demo-en.jpg)](https://rita020903.github.io/Paper-Radar/?lang=en&mission=live)
 
-Start with the first sample digest. Rate a paper and compare the next day’s personalized order with the original list. Then ask about Ego4D annotation costs. The agent should flag a gap in the notes. The browser demo uses fixed arrivals, local retrieval and prepared reader guidance. The local app can also use arXiv and an optional model.
+1. **Personalized recommendations.** Search for `robotics`, choose **Show less** on the top paper and see how the shortlist changes. Undo the rating to compare.
+2. **Follow-up questions.** Choose **Ask this paper**, then **Main findings**. Ask “What numbers support that?” Select a quote to see the sentence in context. The browser retrieves excerpts from the abstract. Feedback and conversations reset on reload.
+3. **Local model evaluation.** I tested Qwen separately from the browser demo. It passed **5/8** fixed cases, including both context switches. The sample is too small to estimate real-world accuracy.
 
-[Case study](https://rita020903.github.io/Rita020903/#paper-radar) · [Experiment](https://rita020903.github.io/Rita020903/#evaluations/paper-radar) · [Tests](https://github.com/Rita020903/Paper-Radar/blob/main/tests/test_agent.py)
+[Case study](https://rita020903.github.io/Rita020903/#paper-radar) · [Model report](https://github.com/Rita020903/Paper-Radar/blob/main/docs/model-evaluation.md) · [All eight results](https://github.com/Rita020903/Paper-Radar/blob/main/docs/qwen-local.json) · [Agent tests](https://github.com/Rita020903/Paper-Radar/blob/main/tests/test_agent.py)
 
 </details>
 
