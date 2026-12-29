@@ -9,7 +9,6 @@ const github = 'https://github.com/Rita020903/';
 const team = github + 'U-Use/tree/refactor/marketplace-product';
 const base = 'https://rita020903.github.io/';
 const portfolio = base+'Rita020903/';
-const bio = ['I design and build tools for multilingual AI review, data delivery and cost analysis. I study data science at Xi’an Jiaotong-Liverpool University.', '我在西交利物浦大学学习数据科学。我设计和开发工具，让团队能复核 AI 判断、追踪数据交付、查清成本变化。'];
 const experience = [
   ['AI quality & cost analytics', 'AI 质检与成本分析', 'I checked delivery volumes for about 117,000 cases across 11 languages and investigated disagreements. The team’s share of cases requiring human processing fell by about 20 percentage points. I also built a personalized research reader and independently developed v0–v2 of a cost dashboard covering 20 projects.', '我核对了 11 个语种约 11.7 万个案例的交付量，逐条排查人机分歧。团队人工处理占比按同一口径下降约 20 个百分点。我还开发了个性化研究助手，独立完成覆盖 20 个项目的成本看板 v0 至 v2。', [0,2,3]],
   ['Data delivery & tooling', '数据交付与工具开发', 'I built collection and annotation dashboards for a delivery program involving two suppliers and about 300 annotators. I tracked delivery risks from scene to item, followed up on translation errors and built a daily paper digest for three kinds of readers.', '独立开发采集与标注两套看板的前后端，从场景追到单条记录，定位延期风险，跟进翻译问题。为采集、处理和需求三方搭建论文检索与每日推送助手。', [1,3]],
@@ -36,7 +35,7 @@ function layout() {
       <a href="#resume">${t('Résumé','简历')}</a>
     </nav>
     <div class="lang" role="group" aria-label="Language / 语言"><button type="button" data-l="en" aria-pressed="${!zh}">EN</button><button type="button" data-l="zh" aria-pressed="${zh}">中文</button></div></div>`;
-  $('foot').innerHTML = `<div class="wrap bar"><span>Rita Guo · ${t('AI & Data Products','AI 与数据产品')}</span>${arrow(t('Portfolio README','作品集 README'),github+'Rita020903'+t('#readme','/blob/main/README.zh-CN.md'))}<a href="#home" aria-label="${t('Home','首页')}">${t('Home','首页')} ${icon('top')}</a></div>`;
+  $('foot').innerHTML = `<div class="wrap bar"><span>Rita Guo · ${t('Data Science, Xi’an Jiaotong-Liverpool University','西交利物浦大学 · 数据科学')}</span>${arrow(t('Portfolio README','作品集 README'),github+'Rita020903'+t('#readme','/blob/main/README.zh-CN.md'))}<a href="#home" aria-label="${t('Home','首页')}">${t('Home','首页')} ${icon('top')}</a></div>`;
 }
 // Work figures are anonymized. The interactive trials use separate, fictional workspaces.
 const impactData = [
@@ -84,29 +83,29 @@ const stageByProject=work.map(()=>0);
 let pausedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Each interaction follows the evidence in the corresponding public demo.
 const exercises=[
-  {ref:'EN-01',alt:['A bilingual left arrow above the gallery doors and a review terminal.','展馆门上方有中英双语左转指示牌，旁边是复核终端。'],steps:[
-    ['Model B flagged “Turn left”. Does it match the Chinese?','模型 B 判定“Turn left”有误。要改这块导视牌吗？','Check the sign','核对原文'],
-    ['“向左转” means “Turn left”. I’d uphold the appeal and keep the original model verdict.','“向左转”与“Turn left”一致。人审通过，我会支持申诉，保留模型原判。']
+  {ref:'ES · MODEL B',alt:['A globe with six language channels. The Spanish channel shows how many requests returned.','六语种地球仪，西语标签显示模型返回结果的数量。'],steps:[
+    ['In this six-language sample, Model B agrees on 26 of 29 signs. All 8 Spanish requests timed out.','模拟评测覆盖 6 个语种。模型 B 的人机一致率达 89.7%，但 8 张西语图稿全部超时。','Retry Spanish','补跑西语'],
+    ['All 8 came back. Only 6 have human reviews, bringing comparable signs from 29 to 35.','8 张都返回了结果，其中 6 张有人审。可比图稿从 29 张增至 35 张。']
   ]},
-  {ref:'DF-0001',alt:['A workshop camera films a paper star in the left compartment of a box.','工坊相机拍摄纸星放入盒子左格的过程。'],steps:[
+  {ref:'DF-0001',alt:['An illustrated robotic gripper and a paper star in the left compartment of a tray.','具身智能场景示意，机械夹爪下方的纸星在托盘左格。'],steps:[
     ['The caption says “right”. The star is on the left. Two of three lines pass.','纸星放在左格，字幕却写成 right。初审 3 行通过 2 行。','Fix caption','修订字幕'],
     ['The score now reads 2/2. The edited line is still waiting for review.','改成 left 后显示 2/2。刚改的那一行还在等复验。','Recheck line','复验该行'],
     ['All three lines pass. The client still needs to accept the video.','复验后 3 行全部通过。整条视频还需要客户验收。','Client accepts','客户验收'],
     ['One video is now eligible for reconciliation. Line edits alone never trigger payment.','客户已验收，可对账量增加 1 条。单独修改字幕不会触发结算。']
   ]},
-  {ref:'OCT / P01',alt:['October cost variance against forecast in US dollars.','10 月实际成本与预测的差额，单位为美元。'],steps:[
+  {ref:'OCT / P01',alt:['A calculator and a six-language October cost ledger in USD.','计算器和六个语种的 10 月项目成本差异账单，单位为美元。'],steps:[
     ['Seabreeze ran $15,000 over forecast. Why was October only $8,300 over?','海风字幕超预测 15,000 美元，全月为什么只超了 8,300 美元？','Show offset','查看抵消项'],
-    ['Other projects came in $6,700 under forecast. That brings the net overrun to $8,300.','其他项目合计低于预测 6,700 美元。抵消后，全月净超 8,300 美元。']
+    ['The other 7 projects together came in $6,700 under forecast. That brings the net overrun to $8,300.','其余 7 个项目合计低于预测 6,700 美元。抵消后，全月净超 8,300 美元。']
   ]},
-  {ref:'CheckList',alt:['A magnifying glass beside a paper with two figures from Table 4.','放大镜旁是论文表 4 中的两个数字。'],steps:[
+  {ref:'CheckList',alt:['A journal article with an annotated extract from Table 4.','研究期刊旁的批注摘录了表 4 的两个数字。'],steps:[
     ['A paper reports 13.5 versus 5.8. Are those bugs found or tests written?','论文报告了 13.5 和 5.8。是发现的缺陷数，还是编写的测试项数？','Check Table 4','查表 4'],
     ['With assistance, participants wrote 13.5 tests on average. Without it, they wrote 5.8.','有辅助的一组平均编写了 13.5 项测试，无辅助的一组是 5.8 项。']
   ]},
-  {ref:'At the library',alt:['Two textbook editions, headphones and a speaker track.','两版教材、耳机与对应角色的音轨。'],steps:[
+  {ref:'At the library',alt:['A language cassette. Changing sides switches the textbook edition and speakers.','听力磁带，换面切换教材版本和对话角色。'],steps:[
     ['In Harbor 7, Mia and Leo meet at 4:30. What happens under the same title in Meadow 7?','Harbor 7 里，Mia 和 Leo 约在四点半见面。换一本教材，同名课文会讲什么？','Switch edition','切换教材'],
     ['In Meadow 7, Jo borrows a bird guide from Pat. The edition determines the script and speakers.','Meadow 7 里，Jo 向 Pat 借了鸟类图鉴。版本决定了文稿和配音角色。','Back to Harbor','切回 Harbor']
   ]},
-  {ref:'J01',alt:['Three fictional résumés alongside a weekly SQL reporting requirement.','三份模拟简历与独立维护 SQL 周报的岗位要求。'],steps:[
+  {ref:'J01',alt:['A robot vacuum and three fictional candidates for a business operations job.','家用扫地机旁是三份职能岗的虚构候选人档案。'],steps:[
     ['Which résumé explicitly shows independent ownership of a weekly SQL report?','哪一份简历明确写出了独立维护 SQL 周报的经历？','Compare wording','对照措辞'],
     ['Only C02 says “independently”. I’d ask C01 and C03 which tasks they handled themselves.','只有 C02 明确提到独立维护。对于 C01 和 C03，我会追问各自具体负责的环节。']
   ]}
@@ -114,7 +113,7 @@ const exercises=[
 function studyControl(i) {
   const study=work[i];
   return `<span class="counter">0${i+1} / 0${work.length}</span>
-    <a href="#${study.id}">${study.title} ${icon('up')}</a>`;
+    <div><span class="sector">${say(sectors[i])}</span><a href="#${study.id}">${study.title} ${icon('up')}</a></div>`;
 }
 function sceneText(i){
   const [en,cn,action,actionZh]=exercises[i].steps[stageByProject[i]];
@@ -123,14 +122,23 @@ function sceneText(i){
 function sceneAlt(i){
   return say(exercises[i].alt)+t(' Drag or use the arrow keys to rotate. Home resets the view.','拖动或用方向键旋转，Home 键复位。');
 }
-// The project background is distinct from the fictional exercise beside it.
+let releasePosters=null;
+// The industry identifies a setting. Only the described product work is attributed to me.
+const sectors=[
+  ['Global content quality','国际化内容质检'],
+  ['Embodied AI','具身智能'],
+  ['Global operations','国际化运营'],
+  ['Research intelligence','科研情报'],
+  ['Language education','语言教育'],
+  ['Home robotics','家用机器人']
+];
 const contextLines=[
-  ['I traced disagreements between reviewers and models back to the exact translation each had seen.','我把模型和人审的分歧追溯到各自看到的那一版译文，判断问题出在翻译、模型还是版本上。'],
-  ['I built two dashboards so the team could trace a delayed scene down to one video and one line of translation.','我独立开发了采集和标注两套看板，让团队从落后的场景一路查到具体视频和出错的那行译文。'],
-  ['I built three versions of a cost dashboard. I wanted every answer about a budget overrun to lead back to the entries behind it.','我独立开发了三版成本看板。追问一笔超支时，使用者可以沿着同一个月份和项目查到具体账目。'],
-  ['I built a daily research digest for three different teams, then added personal recommendations and follow-up questions.','我先为采集、处理和需求三方做论文日报，后来又加入个性化推荐和围绕单篇论文的追问。'],
-  ['I used Coze to work with multiple textbook editions. In this rebuild, the book and lesson determine which script gets recorded.','我用 Coze 搭建了处理多版本教材的工作流。在这次重建中，我用教材版本和课次来确定录音脚本。'],
-  ['I helped recruiters compare résumés with job requirements. In my rebuild, each recommendation links back to the candidate’s own words.','我协助招聘团队匹配岗位与简历。重建时，我让每条推荐理由都能追溯到候选人的原句。']
+  ['On a global content team, I checked review volumes across 11 languages. I traced disagreements back to the exact translation the model and the reviewer saw.','我为国际化内容团队核对了 11 个语种的交付量。比较模型与人审之前，我先排查哪些语种缺了结果，双方看到的译文是否同版。'],
+  ['I built the collection and annotation dashboards for an embodied AI data team. The team could trace a delay to a single video and its translated caption.','在具身智能数据交付中，我独立开发了采集和标注两套看板。从一个场景的进度，能一直查到单条动作描述的译文和复验状态。'],
+  ['I built three versions of a cost dashboard for global operations. I made it possible to trace an overrun across projects back to a specific month and expense.','我给国际化运营团队独立开发了三版成本看板。追问超支时，可以从跨项目的总账回到对应月份和具体费用。'],
+  ['I built a paper digest for teams collecting, processing and using human activity data. Later, I added personal recommendations and source-based follow-ups for AI reviewers.','我最初为人体动作数据的采集方、处理方和需求方制作论文日报，后来在 AI 质检场景加入个性化选读和有原文依据的追问。'],
+  ['I used Coze to process different textbook editions. In this rebuild, a lesson keeps its edition and speaker turns all the way to recording.','我用 Coze 处理多版本教材。重建听力工具时，我让每段对白都带着教材版本和角色信息进入录音环节。'],
+  ['I helped a home robotics company match résumés with business roles. I designed this demo so recruiters can check the exact wording behind a recommendation.','我协助家用机器人公司的招聘团队匹配职能岗位和简历。重建时，我让招聘人员可以回到原句，核对每一条推荐理由。']
 ];
 function motionButton() {
   return pausedMotion
@@ -141,10 +149,10 @@ function motionLabel(){
   return pausedMotion?t('Play animation','播放动画'):t('Pause animation','暂停动画');
 }
 function hero() {
-  return `<section class="hero"><div class="wrap inner">
+  return `<section class="hero" data-world="${activeStudy}"><div class="wrap inner">
     <div class="intro"><div class="kicker">${t('AI & Data Products','AI 与数据产品')}</div>
     <h1>Rita Guo<span>.</span></h1>
-    <p>${say(bio)}</p>
+    <p id="projectBackground">${say(contextLines[activeStudy])}</p>
     <div class="buttons"><a href="#work" class="primary">${t('Explore work','浏览作品')} ${icon('down')}</a><a href="#resume" class="secondary">${t('View résumé','查看简历')} ${icon('next')}</a></div>
     </div>
     ${projectScene(activeStudy)}
@@ -198,6 +206,8 @@ function handleScene(el) {
       i=activeStudy=(i+Number(el.dataset.step)+work.length)%work.length;
       $('studyLabel').innerHTML=studyControl(i);
       scene.dataset.study=i;
+      scene.closest('.hero').dataset.world=i;
+      $('projectBackground').textContent=say(contextLines[i]);
       $('object3d').setAttribute('aria-label',sceneAlt(i));
     }else stageByProject[i]=(stageByProject[i]+1)%exercises[i].steps.length;
     const {line,cta}=sceneText(i);
@@ -224,8 +234,12 @@ function projects() {
     <span>${t('Internship results  /  01–03','实习项目成果  /  01–03')}</span></div>
     <div class="gallery">${work.map((p,i)=>{
       const real=impactData[i];
-      return `<article class="card ${real?'flagship':''}">
-      <a class="cover" href="#${p.id}">${real?`<div class="cardIndex">0${i+1}  /  ${say(p.field)}</div>`:preview(i)}<h3>${p.title} ${icon('next')}</h3></a>
+      return `<article class="card" data-card="${i}">
+      <a class="cover" href="#${p.id}">
+        <div class="poster" data-world="${i}" aria-hidden="true"><canvas width="584" height="286" data-cover="${i}"></canvas></div>
+        <div class="cardIndex">0${i+1} &nbsp; / &nbsp; ${say(sectors[i])}</div>
+        <h3>${p.title} ${icon('next')}</h3>
+      </a>
       ${real?`<div class="headline"><b>${say(real.headline)}</b><span>${say(real.caption)}</span></div>`:`<p>${say(p.question)}</p>`}
       <div class="cardlinks"><a href="#${p.id}">${t('Case study','案例详解')}</a>${tourLink(p)}</div></article>`;
     }).join('')}</div>
@@ -258,8 +272,8 @@ function experiencePage() {
 }
 function casePage(p) {
   const i=work.indexOf(p), next=work[(i+1)%work.length];
-  return `<article class="wrap narrow story"><div class="bar tools"><a href="#work">${icon('back')} ${t('All projects','全部作品')}</a><span>0${i+1} / 06</span></div>
-    <div class="caseIntro"><div><div class="kicker">${say(p.field)}</div><h1>${p.title}</h1><p class="lead">${say(contextLines[i])}</p>
+  return `<article class="wrap narrow story" data-case="${i}"><div class="bar tools"><a href="#work">${icon('back')} ${t('All projects','全部作品')}</a><span>0${i+1} / 06</span></div>
+    <div class="caseIntro" data-world="${i}"><div><div class="kicker">${say(sectors[i])} · ${say(p.field)}</div><h1>${p.title}</h1><p class="lead">${say(contextLines[i])}</p>
     <div class="buttons">${arrow(t('60-second tour','一分钟导览'),demo(p,true),'primary')}${arrow(t('Live demo','在线体验'),demo(p),'secondary')}${arrow(t('Source code','源码与说明'),source(p),'plain')}</div>
     </div>${projectScene(i,true)}</div>
     ${caseImpact(i)}
@@ -278,6 +292,7 @@ function render(preserve=false) {
   const project=work.find(p=>p.id===page);
   document.title=(project?project.title+' · ':page==='resume'?t('Résumé · ','简历 · '):'')+'Rita Guo · '+t('AI & Data Products','AI 与数据产品');
   if(project)activeStudy=work.indexOf(project);
+  if(releasePosters){releasePosters();releasePosters=null}
   if(modelView){modelView.dispose();modelView=null}
   layout();
   const current=$('main');
@@ -285,6 +300,7 @@ function render(preserve=false) {
   if($('object3d')){
     if(typeof createSculpture==='function'){
       modelView=createSculpture($('object3d'),activeStudy,pausedMotion,stageByProject[activeStudy]);
+      if(!project&&createSculpture.covers)releasePosters=createSculpture.covers(document.querySelectorAll('[data-cover]'));
     } else {
       document.querySelector('.scene').innerHTML=preview(activeStudy);
     }
