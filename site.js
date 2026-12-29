@@ -9,10 +9,10 @@ const github = 'https://github.com/Rita020903/';
 const team = github + 'U-Use/tree/refactor/marketplace-product';
 const base = 'https://rita020903.github.io/';
 const portfolio = base+'Rita020903/';
-const bio = ['I study data science at Xi’an Jiaotong-Liverpool University. I build tools that help teams check AI decisions, track deliveries and explain costs.', '我在西交利物浦大学学习数据科学。我设计并开发产品，帮助团队复核模型判断、追踪数据交付、解释成本变化。'];
+const bio = ['I design and build tools for multilingual AI review, data delivery and cost analysis. I study data science at Xi’an Jiaotong-Liverpool University.', '我在西交利物浦大学学习数据科学。我设计和开发工具，让团队能复核 AI 判断、追踪数据交付、查清成本变化。'];
 const experience = [
-  ['AI quality & cost analytics', 'AI 质检与成本分析', 'I ran multilingual evaluations, investigated model–reviewer disagreements and built a personalized research reader. I independently developed the cost dashboard from v0 to v2, including variance analysis and follow-up queries.', '参与多语种评测，逐条排查人机分歧，开发个性化研究助手。独立完成成本看板 v0 至 v2 的开发，涵盖预算监控、异常归因与连续追问。', [0,2,3]],
-  ['Data delivery & tooling', '数据交付与工具开发', 'I built the frontend and backend for collection and annotation dashboards. I tracked delivery risks from scene to item, followed up on translation errors and built a daily paper digest for three kinds of readers.', '独立开发采集与标注两套看板的前后端，从场景追到单条记录，定位延期风险，跟进翻译问题。为采集、处理和需求三方搭建论文检索与每日推送助手。', [1,3]],
+  ['AI quality & cost analytics', 'AI 质检与成本分析', 'I checked delivery volumes for about 117,000 cases across 11 languages and investigated disagreements. The team’s share of cases requiring human processing fell by about 20 percentage points. I also built a personalized research reader and independently developed v0–v2 of a cost dashboard covering 20 projects.', '我核对了 11 个语种约 11.7 万个案例的交付量，逐条排查人机分歧。团队人工处理占比按同一口径下降约 20 个百分点。我还开发了个性化研究助手，独立完成覆盖 20 个项目的成本看板 v0 至 v2。', [0,2,3]],
+  ['Data delivery & tooling', '数据交付与工具开发', 'I built collection and annotation dashboards for a delivery program involving two suppliers and about 300 annotators. I tracked delivery risks from scene to item, followed up on translation errors and built a daily paper digest for three kinds of readers.', '独立开发采集与标注两套看板的前后端，从场景追到单条记录，定位延期风险，跟进翻译问题。为采集、处理和需求三方搭建论文检索与每日推送助手。', [1,3]],
   ['Education workflows', '教育工作流', 'I used Coze to build a workflow for multiple textbook editions. I revisited the problem with fictional lessons, adding speaker review and audio generation in the public rebuild.', '用 Coze 搭建接收不同版本教材的工作流。在公开重建中用虚构课文新增角色核对、语音分流和音频生成。', [4]],
   ['Recruiting tools', '招聘工具', 'I supported job and résumé matching for recruiters. I turned the question of what counts as evidence into a reviewable recommendation workflow with fictional candidates.', '协助招聘团队匹配岗位与简历。公开版用虚构候选人展示如何核对原句、生成推荐理由并跟进证据不足的要求。', [5]]
 ];
@@ -26,7 +26,7 @@ const demo = (p,tour=false) => base+p.repo+'/'+ (tour?t('?lang=en&tour=1','?lang
 const source = p => github+p.repo+t('','/blob/main/README.zh-CN.md');
 const arrow = (text,href,cls='') => `<a class="${cls}" href="${href}">${text} ${icon()}</a>`;
 const tourLink = p => arrow(t('60s tour','一分钟导览'),demo(p,true),'blue tour');
-const note = () => t('I rebuilt these six products independently with simulated data or public sources. All figures here come from the demos.', '我用模拟数据或公开资料独立重建了六个产品。这里的数字均来自演示。');
+const note = () => t('The first three projects include anonymized internship results. I rebuilt all six demos with fictional data or public material.', '前三个项目列出匿名化的实习成果。六个交互演示均使用模拟数据或公开资料独立重建。');
 
 function layout() {
   $('head').innerHTML = `<div class="wrap nav">
@@ -38,24 +38,133 @@ function layout() {
     <div class="lang" role="group" aria-label="Language / 语言"><button type="button" data-l="en" aria-pressed="${!zh}">EN</button><button type="button" data-l="zh" aria-pressed="${zh}">中文</button></div></div>`;
   $('foot').innerHTML = `<div class="wrap bar"><span>Rita Guo · ${t('AI & Data Products','AI 与数据产品')}</span>${arrow(t('Portfolio README','作品集 README'),github+'Rita020903'+t('#readme','/blob/main/README.zh-CN.md'))}<a href="#home" aria-label="${t('Home','首页')}">${t('Home','首页')} ${icon('top')}</a></div>`;
 }
+// Work figures are anonymized. The interactive trials use separate, fictional workspaces.
+const impactData = [
+  {
+    metrics:[
+      ['≈20 pp','约 20 个百分点','drop in the share routed to human processing','人工处理占比降幅'],
+      ['11','11','languages in the volume check','个语种'],
+      ['≈117k','约 11.7 万','cases in scope','个案例核对交付量']
+    ],
+    headline:['≈20 pp','约 20 个百分点'],
+    caption:['drop in the team’s manual processing rate','人工处理占比降幅'],
+    impact:[
+      'Across comparable periods, the share of cases the team routed to people fell by about 20 percentage points. I checked delivery volumes across languages and traced reviewer disagreements to the exact revision. When a reason filter returned every rejected image, I checked the correction against both the review list and its export. This kept reviewers focused on the selected issue. We tracked quality separately by reviewing a sample of released work.',
+      '按同一口径比较，团队需要人工处理的案例占比下降了约 20 个百分点。我负责多语种核量和人机分歧追溯。一次复核中，点选某类原因却展开了所有未通过图片。修正后，我核对了明细和导出，确认复核人只会看到该原因对应的样本。放行后的抽检质量单独评估。'
+    ]
+  },
+  {
+    metrics:[
+      ['2','2','dashboards I developed end to end','套看板独立全栈开发'],
+      ['2','2','suppliers','家供应商'],
+      ['≈300','约 300','annotators across both suppliers','名供应商标注人员']
+    ],
+    headline:['2 dashboards','2 套看板'],
+    caption:['collection and annotation','采集与标注，独立全栈开发'],
+    impact:[
+      'I built the tools that showed where a scene had stalled. An empty annotation queue could mean that collection had stopped feeding it. The team could compare the two stages, open the affected item and check whether a translation had actually been reviewed. Scene totals gave suppliers a common basis for reconciliation. The suppliers managed their own annotators.',
+      '两家供应商合计约 300 人参与标注，我负责交付工具和链路跟踪。标注队列空了，也可能是采集数据还没流转过来。团队可以对照两个节点的速率，打开具体记录，确认问题译文有没有复验。按场景同步的完成量也为供应商对账提供了依据。'
+    ]
+  },
+  {
+    metrics:[
+      ['20','20','projects covered by the dashboard','个项目纳入看板'],
+      ['35','35','independent totals reconciled','组独立汇总数完成核对']
+    ],
+    headline:['20 projects','20 个项目'],
+    caption:['budget and variance tracking','预算跟踪与异常核查'],
+    impact:[
+      'A missing invoice can look like a saving if a report treats the amount as zero. I separated forecast-only entries from comparable costs. In a later snapshot check, I reconciled 35 independent totals after splitting costs and headcount across teams. Monthly spend and headcount both matched their source totals, so reviewers could investigate variances without a hidden allocation gap.',
+      '只有预测、账单未到的项目如果记成零成本，看起来就像节省了预算。我把这类项目从可比费用里单列。后续一次快照核对中，我用 35 组独立汇总数复查跨团队分摊结果，逐月核对的金额和人数都与来源合计一致，方便复核人继续排查真实偏差。'
+    ]
+  }
+];
+let activeStudy=0, modelView=null;
+let pausedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function studyControl() {
+  const study=work[activeStudy];
+  return `<span class="counter">0${activeStudy+1} / 03</span>
+    <a href="#${study.id}">${study.title} ${icon('up')}</a>`;
+}
+function motionButton() {
+  return pausedMotion
+    ? '<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M6 3L17 10L6 17Z"/></svg>'
+    : '<svg viewBox="0 0 20 20" aria-hidden="true"><path stroke="currentColor" stroke-width="2.4" d="M7 4V16M13 4V16"/></svg>';
+}
+function motionLabel(){
+  return pausedMotion?t('Play animation','播放动画'):t('Pause animation','暂停动画');
+}
 function hero() {
   return `<section class="hero"><div class="wrap inner">
-    <div class="intro"><div class="kicker">${t('AI & Data Products','AI 产品与数据产品')}</div>
-    <h1>Rita Guo<span>.</span></h1><p>${say(bio)}</p>
+    <div class="intro"><div class="kicker">${t('AI & Data Products','AI 与数据产品')}</div>
+    <h1>Rita Guo<span>.</span></h1>
+    <p>${say(bio)}</p>
     <div class="buttons"><a href="#work" class="primary">${t('Explore work','浏览作品')} ${icon('down')}</a><a href="#resume" class="secondary">${t('View résumé','查看简历')} ${icon('next')}</a></div>
     </div>
-    <figure class="demo"><div id="sculpture" aria-live="polite">${drawing(model)}</div>
-    <figcaption><a href="#ai-qa-lab">AI QA Lab ${icon('next')}</a><span>${t('Sample data','模拟数据')}</span>
-      <div class="seg">${['A','B'].map(m=>`<button type="button" aria-pressed="${m===model}" data-model="${m}">${t('Model','模型')} ${m}</button>`).join('')}</div></figcaption>
+    <figure class="scene" data-study="${activeStudy}">
+      <div class="stage">
+        <div class="orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+        <canvas id="object3d" tabindex="0" role="img" aria-label="${t('Interactive sculpture. Drag or use the arrow keys to rotate. Home resets the view.','交互雕塑，可拖动或用方向键旋转，Home 键复位。')}"></canvas>
+        <div class="sceneTools">
+          <button id="motion" type="button" aria-label="${motionLabel()}" title="${motionLabel()}">${motionButton()}</button>
+          <button id="restore" type="button" title="${t('Reset view','视角复位')}" aria-label="${t('Reset view','视角复位')}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 9a6 6 0 1 1 1.5 5M4 4v5h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <span class="hint" aria-hidden="true"><svg viewBox="0 0 24 20"><path d="M7 15c-3-1-5-3-5-5 0-3 4-5 10-5s10 2 10 5-4 5-10 5H9m3-3-3 3 3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>${t('Drag to rotate','拖动旋转')}</span>
+      </div>
+      <figcaption class="sceneBar">
+        <button type="button" data-step="-1" aria-label="${t('Previous project','上一个项目')}">${icon('back')}</button>
+        <div id="studyLabel" aria-live="polite">${studyControl()}</div>
+        <button type="button" data-step="1" aria-label="${t('Next project','下一个项目')}">${icon('next')}</button>
+      </figcaption>
     </figure>
   </div></section>`;
 }
+function caseImpact(i) {
+  const entry=impactData[i];
+  if(!entry) return '';
+  return `<section class="impact"><h2>${t('Internship results','实习项目成果')}</h2>
+  <div class="stats">${entry.metrics.map(([v,z,name,cn])=>`<div><strong>${t(v,z)}</strong><span>${t(name,cn)}</span></div>`).join('')}</div>
+  <p>${say(entry.impact)}</p></section>`;
+}
+function qcDiagram() {
+  return `<section class="reviewDiagram">
+    <div class="miniText"><h2>${t('What counts as a pair?','哪些结果能配对？')}</h2>
+    <p>${t('Switch models to see which of the 48 simulated signs have a valid human comparison. Each tile represents one sign.','切换模型，查看 48 张模拟图稿中有多少可与独立人审进行比较。每格代表一张图。')}</p>
+    <div class="seg">${['A','B'].map(m=>`<button type="button" aria-pressed="${m===model}" data-model="${m}">${t('Model','模型')} ${m}</button>`).join('')}</div></div>
+    <div id="sculpture" aria-live="polite">${drawing(model)}</div>
+  </section>`;
+}
+function handleScene(el) {
+  if(!modelView)return false;
+  if(el.dataset.step){
+    activeStudy=(activeStudy+Number(el.dataset.step)+3)%3;
+    $('studyLabel').innerHTML=studyControl();
+    document.querySelector('.scene').dataset.study=activeStudy;
+    modelView.switchTo(activeStudy);
+    return true;
+  }
+  if(el.id==='restore'){modelView.reset();return true}
+  if(el.id==='motion'){
+    pausedMotion=!pausedMotion;
+    modelView.pause(pausedMotion);
+    el.title=motionLabel();
+    el.setAttribute('aria-label',motionLabel());
+    el.innerHTML=motionButton();
+    return true;
+  }
+  return false;
+}
 function projects() {
   return `<section id="work" class="wrap block"><div class="sectionTitle">
-    <h2>${t('Selected work','精选作品')}</h2><span>${t('06 projects  /  English & Chinese','06 个项目  /  中英双语')}</span></div>
-    <div class="gallery">${work.map((p,i)=>`<article class="card">
-      <a class="cover" href="#${p.id}">${preview(i)}<h3>${p.title} ${icon('next')}</h3></a>
-      <p>${say(p.question)}</p><div class="cardlinks"><a href="#${p.id}">${t('Case study','案例详解')}</a>${tourLink(p)}</div></article>`).join('')}</div>
+    <h2>${t('Selected work','精选作品')}</h2>
+    <span>${t('Internship results  /  01–03','实习项目成果  /  01–03')}</span></div>
+    <div class="gallery">${work.map((p,i)=>{
+      const real=impactData[i];
+      return `<article class="card ${real?'flagship':''}">
+      <a class="cover" href="#${p.id}">${real?`<div class="cardIndex">0${i+1}  /  ${say(p.field)}</div>`:preview(i)}<h3>${p.title} ${icon('next')}</h3></a>
+      ${real?`<div class="headline"><b>${say(real.headline)}</b><span>${say(real.caption)}</span></div>`:`<p>${say(p.question)}</p>`}
+      <div class="cardlinks"><a href="#${p.id}">${t('Case study','案例详解')}</a>${tourLink(p)}</div></article>`;
+    }).join('')}</div>
     <p class="note">${note()}</p></section>`;
 }
 function historyList() {
@@ -86,11 +195,13 @@ function experiencePage() {
 function casePage(p) {
   const i=work.indexOf(p), next=work[(i+1)%work.length];
   return `<article class="wrap narrow story"><div class="bar tools"><a href="#work">${icon('back')} ${t('All projects','全部作品')}</a><span>0${i+1} / 06</span></div>
-    <div class="kicker">${say(p.field)}</div><h1>${p.title}</h1><p class="lead">${say(p.question)}</p>
+    <div class="kicker">${say(p.field)}</div><h1>${p.title}</h1><p class="lead">${i<3?`<span class="demoFlag">${t('Demo question','模拟案例')}</span>`:''}${say(p.question)}</p>
     <div class="buttons">${arrow(t('60-second tour','一分钟导览'),demo(p,true),'primary')}${arrow(t('Live demo','在线体验'),demo(p),'secondary')}${arrow(t('Source code','源码与说明'),source(p),'plain')}</div>
+    ${caseImpact(i)}
     <section class="chapter"><h2>${t('My contribution','我负责的工作')}</h2><p>${say(p.role)}</p></section>
     <section class="chapter"><h2>${t('Product decision','产品取舍')}</h2><p>${say(p.decision)}</p></section>
     <section class="chapter"><h2>${t('How it evolved','迭代过程')}</h2><ol>${p.steps.map(s=>`<li><h3>${say(s)}</h3><p>${t(s[2],s[3])}</p></li>`).join('')}</ol></section>
+    ${i===0?qcDiagram():''}
     <section class="proof">${preview(i)}<div><h2>${t('Test it with sample data','用模拟数据验证')}</h2><p>${say(p.proof)}</p>
       <div class="cases">${arrow(t('Try it','去体验'),demo(p,true),'blue')}${arrow(t('View tests','查看测试'),github+p.repo+'/blob/main/tests/'+p.test+'.py','blue')}</div></div></section>
     <div class="bar next"><a href="#work">${icon('back')} ${t('All projects','全部作品')}</a><a class="blue" href="#${next.id}">${next.title} ${icon('next')}</a></div>
@@ -101,9 +212,17 @@ function render(preserve=false) {
   let page=location.hash.slice(1);
   const project=work.find(p=>p.id===page);
   document.title=(project?project.title+' · ':page==='resume'?t('Résumé · ','简历 · '):'')+'Rita Guo · '+t('AI & Data Products','AI 与数据产品');
+  if(modelView){modelView.dispose();modelView=null}
   layout();
   const current=$('main');
   current.innerHTML=project?casePage(project):page==='resume'?resumePage():hero()+projects()+experiencePage();
+  if($('object3d')){
+    if(typeof createSculpture==='function'){
+      modelView=createSculpture($('object3d'),activeStudy,pausedMotion);
+    } else {
+      document.querySelector('.scene').innerHTML=drawing(model);
+    }
+  }
   if (!preserve) {
     current.focus({preventScroll:true});
     if (['work','experience'].includes(page)) $(page).scrollIntoView();
@@ -117,6 +236,7 @@ document.addEventListener('click',e=>{
     if (link && link.hash && link.href===location.href && link.hash==='#home') window.scrollTo(0,0);
     return;
   }
+  if(handleScene(el))return;
   if (el.id==='print') return window.print();
   if (el.dataset.l) {
     zh=el.dataset.l==='zh';
