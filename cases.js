@@ -58,19 +58,19 @@ const work = [
     id: 'paper-radar', repo: 'Paper-Radar', title: 'Paper Radar', test: 'test_agent', flagship: true,
     field: ['Research agent', '论文研究 Agent'],
     focus: ['Research agent', '论文研究 Agent'],
-    highlight: ["Run a two-day digest. Mark a paper, check what moves in tomorrow’s shortlist and trace a finding to its source.", "跑两期模拟日报，给论文反馈，观察次日推荐如何变化，再追问并核对出处。"],
-    practice: ['I built an agent that found papers on human data collection and sent a daily digest. Later I added personalized recommendations and follow-up questions for AI quality reviewers.', '我搭建了自动检索人类数据采集论文、每日推送简报的 Agent，后来在 AI 质检场景加入个性化推荐与连续追问。'],
-    action: ['Run the agent', '体验研究 Agent'],
+    highlight: ['Personalize your arXiv shortlist with a rating. Ask a follow-up and check the exact sentence in the abstract.', '给 arXiv 论文反馈，看看个性化推荐如何变化。围绕同一篇论文连续追问，点回摘要核对原句。'],
+    practice: ['I turned a shared research digest into a personal reading list. Your feedback changes what comes first. Ask “What numbers support that?” and follow the quote back to the abstract. I also tested when Qwen should decline to answer.', '我把团队论文日报做成了能按个人反馈调整推荐的研究 Agent。读者可以连续追问「主要发现是什么？」「具体数字呢？」，点回摘要核对。我还在本机评测了 Qwen 何时该拒答。'],
+    action: ['Search arXiv', '实时检索 arXiv'],
     alt: ['Paper Radar with a research question, reader selection, a ranked brief and controls to compare evidence and follow up.', 'Paper Radar 的研究任务、阅读视角、入选论文和跨篇提问入口。'],
-    question: ["Which papers change position after a reader gives feedback?", "一位读者的反馈，会让次日推荐怎样变化？"],
+    question: ['Which paper moves up, and what does it actually say?', '哪篇论文排到了前面？它的结论有什么依据？'],
     role: ['I built an agent that searched conference and journal publications on human data collection and sent a daily digest to the team. I wrote the analysis around three decisions. Which scenes should we capture? Which labels need another check? What could a customer use as an acceptance criterion?', '我搭建了论文检索和每日推送 Agent，自动筛选会议和期刊中与人类数据采集相关的研究。我按三方的实际决策拆解论文。采集方接下来补拍什么场景？处理方要复核哪些标注？需求方能把哪些指标写进验收标准？'],
     decision: ['A team can share a source while each reader needs a different next step. I kept the evidence fixed when the reader changes. Personal feedback affects only that reader’s recommendations. A follow-up should take the reader back to the passage that supports the answer.', '同一份研究可以支持不同的下一步行动。我把文献证据和角色建议分开，切换角色时保留同一段证据。个人反馈只调整自己的推荐顺序。追问具体数字时，读者可以点回出处，核对它究竟衡量了什么。'],
     steps: [
       ['Build the daily digest', '从自动检索到三方日报', 'I connected paper discovery to daily delivery and wrote separate guidance for collection, processing and acceptance.', '把论文检索接到每日推送，分别给出采集、处理和验收建议。'],
       ['Personalize the shortlist', '让个人反馈影响选文', 'In a later AI quality project, I added topic subscriptions, feedback and follow-ups on individual papers. In the demo, a reader can undo a rating and return to each paper’s own discussion.', '后来在 AI 质检场景加入主题订阅、个人反馈和单篇连续追问。公开版可以撤销反馈，每篇论文单独保留对话。'],
-      ['Check each decision', '逐步核查公开版的决策', 'I added a two-day simulation so a reader can compare the original and personalized orders. In research mode, the agent enforces year limits, can retry weak results and checks quotations against the source. A comparison can ask up to three papers the same question.', '公开版用两期模拟日报对比原始排序与反馈后的顺序。研究任务中，助手先核对年份限制，命中不足时尝试补检，再把摘句与来源核对。还可以对最多三篇入选论文逐篇核查同一个问题。']
+      ['Search live and check the source', '实时选文，追问到原句', 'The public version searches arXiv records through DataCite and ranks up to eight abstracts for three spots. Follow-ups retrieve quotes in the browser. I kept the two-day digest so readers can compare their ranking with the unchanged team list.', '公开版通过 DataCite 实时检索 arXiv 论文，从最多 8 篇摘要中推荐至多 3 篇。连续追问时，浏览器直接检索摘要原句。我保留了两天的模拟日报，方便对照个人排序和未变动的团队榜单。']
     ],
-    proof: ["Start with the first sample digest. Rate a paper and compare the next day’s personalized order with the original list. Then ask about Ego4D annotation costs. The agent should flag a gap in the notes. The browser demo uses fixed arrivals, local retrieval and prepared reader guidance. The local app can also use arXiv and an optional model.", "打开首期模拟日报，给一篇论文反馈。对照次日原始列表和个性化排序，再问 Ego4D 的标注成本，检查导读缺少依据时助手如何提示。网页演示使用固定到达的论文、本地检索和预写的角色建议。本机运行时也可以接入 arXiv 和可选模型。"]
+    proof: ['Search for “robotics” and mark the top paper “Show less”. Choose “Ask this paper” on the new first pick. Select “Main findings”, then ask “What numbers support that?” Open a quote to check it in context. You can undo a rating. Reloading clears feedback and conversations.', '搜索 robotics，给首篇点「少看这类」。在新排到首位的论文上点「追问这篇」，先选「主要发现」，接着问「具体数字呢？」。点击引文核对上下文。反馈可以撤销，刷新页面会清空反馈和对话。']
   },
   {
     id: 'listening-lab', repo: 'Listening-Lab', title: 'Listening Lab', test: 'test_pipeline', flagship: false,
