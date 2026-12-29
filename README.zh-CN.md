@@ -15,7 +15,7 @@
 
 [**Cost Intelligence**](https://rita020903.github.io/Rita020903/?lang=zh#cost-intelligence)　我独立开发 v0 至 v2，覆盖 **20 个项目**，后续核对 **35 组独立汇总数**。 [追查偏差 ↗](https://rita020903.github.io/Cost-Intelligence/?lang=zh&tour=1) · [源码](https://github.com/Rita020903/Cost-Intelligence/blob/main/README.zh-CN.md)
 
-[**Paper Radar**](https://rita020903.github.io/Rita020903/?lang=zh#paper-radar)　我搭建自动选文、三方推送的论文日报 Agent，后来加入个性化推荐和连续追问。 [体验研究 Agent ↗](https://rita020903.github.io/Paper-Radar/?lang=zh&tour=1&mission=digest) · [源码](https://github.com/Rita020903/Paper-Radar/blob/main/README.zh-CN.md)
+[**Paper Radar**](https://rita020903.github.io/Rita020903/?lang=zh#paper-radar)　我把论文日报做成了研究 Agent。**个性化推荐**会随阅读反馈调整，读者可以对同一篇论文**连续追问**，点击引文核对摘要原句。 [实时检索 ↗](https://rita020903.github.io/Paper-Radar/?lang=zh&mission=live) · [Qwen 本机实测 · 5/8](https://github.com/Rita020903/Paper-Radar/blob/main/docs/model-evaluation.md) · [源码](https://github.com/Rita020903/Paper-Radar/blob/main/README.zh-CN.md)
 
 ## 更多作品
 
@@ -27,7 +27,9 @@
 
 ## 评测与实验
 
-当论文不满足年份条件，或一句「它的成本」可能指多个项目时，产品该怎样回答？ [查看改进前后的对照](https://rita020903.github.io/Rita020903/?lang=zh#evaluations) · [复跑用例](https://github.com/Rita020903/Rita020903/blob/main/EVALUATIONS.md)
+**研究助手什么时候该说「不知道」？** 我在本机用 8 道固定题评测 Qwen2.5-1.5B-Instruct，模型通过 5 道。两道切换上文的追问都答对了。我又用中英文各问了一次导读中没写的标注预算。模型两次都尝试作答，应用均拦截，两题都记为模型未通过。[查看四类题的结果](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/paper-radar)
+
+当论文不满足年份条件，或一句「它的成本」可能指多个项目时，产品该怎样回答？ [查看改进前后的对照](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/paper-radar/checks) · [复跑用例](https://github.com/Rita020903/Rita020903/blob/main/EVALUATIONS.md)
 
 ### 六个产品决策
 
@@ -71,15 +73,17 @@ DF-0001 的纸星在左格，译文却写了右格。修订后该行待复验，
 </details>
 
 <details>
-<summary><strong>Paper Radar</strong> · 一位读者的反馈，会让次日推荐怎样变化？</summary>
+<summary><strong>Paper Radar</strong> · 哪篇论文会排到前面？哪句原文能支持回答？</summary>
 
-早期日报给采集、处理、需求方分别提供建议。后来在 AI 质检场景加入订阅和追问。模拟两期日报和跨篇核对是公开版的新增设计。
+我先为数据采集方、处理方和需求方搭建论文日报，后来在 AI 质检场景加入主题订阅和单篇对话。公开版可以[免登录实时检索 arXiv](https://rita020903.github.io/Paper-Radar/?lang=zh&mission=live)，也可以[对照两期模拟日报](https://rita020903.github.io/Paper-Radar/?lang=zh&tour=1&mission=digest)。
 
-[![Paper Radar 的研究任务、阅读视角、入选论文和跨篇提问入口。](https://rita020903.github.io/Paper-Radar/docs/screenshots/demo-zh-CN.jpg)](https://rita020903.github.io/Paper-Radar/?lang=zh&tour=1&mission=digest)
+[![Paper Radar 的研究任务、阅读视角、入选论文和跨篇提问入口。](https://rita020903.github.io/Paper-Radar/docs/screenshots/demo-zh-CN.jpg)](https://rita020903.github.io/Paper-Radar/?lang=zh&mission=live)
 
-打开首期模拟日报，给一篇论文反馈。对照次日原始列表和个性化排序，再问 Ego4D 的标注成本，检查导读缺少依据时助手如何提示。网页演示使用固定到达的论文、本地检索和预写的角色建议。本机运行时也可以接入 arXiv 和可选模型。
+1. **个性化推荐**　搜索 `robotics`，给第一篇点「少看这类」，看看哪篇排到了前面。撤销反馈，再对照推荐顺序。
+2. **连续追问**　点「追问这篇」，先选「主要发现」，接着问「具体数字呢？」。点击引文可以回到摘要核对。在线版在浏览器里检索原句，刷新后反馈和对话会重置。
+3. **真实模型评测**　我在本机单独测试了 Qwen，8 道固定题通过 **5 道**，其中两道切换上文的追问都答对了。这组小样本无法推算线上准确率。
 
-[案例详解](https://rita020903.github.io/Rita020903/?lang=zh#paper-radar) · [复测示例](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/paper-radar) · [测试代码](https://github.com/Rita020903/Paper-Radar/blob/main/tests/test_agent.py)
+[案例详解](https://rita020903.github.io/Rita020903/?lang=zh#paper-radar) · [模型评测报告](https://github.com/Rita020903/Paper-Radar/blob/main/docs/model-evaluation.md) · [逐题结果](https://github.com/Rita020903/Paper-Radar/blob/main/docs/qwen-local.json) · [Agent 测试](https://github.com/Rita020903/Paper-Radar/blob/main/tests/test_agent.py)
 
 </details>
 
