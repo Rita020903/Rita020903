@@ -4,7 +4,15 @@ English · [中文](https://github.com/Rita020903/Rita020903/blob/main/README.zh
 
 I study data science at Xi’an Jiaotong-Liverpool University. I build tools for the person who has to make the next decision. Can we release this model? Can we accept this delivery? What evidence would explain this bill?
 
-I independently developed two delivery dashboards and three versions of a cost dashboard. I also worked on multilingual evaluation, research recommendations, education workflows and résumé matching. I rebuilt those problems here with fictional data and public material. Every number below comes from a demo.
+## Selected internship results
+
+| Project | My contribution | Result or scope |
+| --- | --- | --- |
+| [AI QA Lab](https://rita020903.github.io/Rita020903/#ai-qa-lab) | Reconciled case counts across **11 languages** and checked where model and human judgments diverged. | Across comparable periods, the share of cases the team routed to manual processing fell by **about 20 percentage points**. |
+| [Delivery Flow](https://rita020903.github.io/Rita020903/#delivery-flow) | Independently built collection and annotation dashboards, from the UI to the backend. | The team could trace a delay to a single item in a program involving **2 suppliers and about 300 annotators**. |
+| [Cost Intelligence](https://rita020903.github.io/Rita020903/#cost-intelligence) | Independently developed v0 through v2 of a cost dashboard covering **20 projects**. | In one later review, I checked **35 independent totals**. Monthly costs and headcount reconciled after allocation. |
+
+These figures describe my internship work and are anonymized. I rebuilt all six demos independently with fictional data or public material. The demo questions and examples below refer to those separate workspaces.
 
 ## Pick a starting point
 
@@ -27,11 +35,9 @@ The browser demos run in English and Chinese. Reload to reset the sample workspa
 
 ### 01 · AI QA Lab — Multilingual evaluation
 
-**Would you ship a model with 89.7% reviewer agreement?**
+I checked delivery volumes for **about 117,000 cases**. When a reviewer selected one failure reason, the detail view used to show every rejected image. After the fix, I verified that the list and export agreed on the selected subset. We checked the quality of sampled releases separately from the routing rate.
 
-I ran multilingual evaluations and traced disagreements back to individual translations. When a reviewer saw a newer revision than the model, even a perfectly calculated score could describe a disagreement that never happened.
-
-I compare independent judgments on the same revision and show coverage alongside agreement. An appeal can change whether a delivery goes ahead. The original evaluation must survive that decision.
+**Demo question**　Would you ship a model with 89.7% reviewer agreement?
 
 <details>
 <summary>How it evolved and what to check</summary>
@@ -40,7 +46,7 @@ I compare independent judgments on the same revision and show coverage alongside
 2. **Compare like with like**　The prototype already let me filter by language and compare both models on shared signs. I added retries by language and a history of the judgments before and after each edit.
 3. **Keep the original verdict**　I separated a sign’s review history from the outcome of the whole submission. Accepting EN-01 leaves the original disagreement visible.
 
-In Alignment, A agrees on 33 of 41 comparable signs and B on 26 of 29. On the same 29 signs, A agrees on 23 and B on 26. All eight Spanish requests to B timed out. I would retry Spanish and fill the missing reviews before recommending a multilingual release.
+In Alignment, A agrees on 33 of 41 comparable signs and B on 26 of 29. On the same 29 signs, A agrees on 23 and B on 26. All eight Spanish requests to B timed out. After a Spanish retry, all eight return, but only six have human judgments. The shared set grows from 29 to 35. The other two still need review.
 
 </details>
 
@@ -48,11 +54,9 @@ In Alignment, A agrees on 33 of 41 comparable signs and B on 26 of 29. On the sa
 
 ### 02 · Delivery Flow — Data operations
 
-**A corrected video scores 100%. Is it ready for payment?**
+Suppliers managed the annotation teams. I compared stage throughput with time remaining, identified stalled handoffs and followed translation errors through recheck. Scene-level updates gave the team and suppliers a shared basis for reconciling completed work.
 
-I independently built the frontend and backend for collection and annotation dashboards with AI-assisted coding. I tracked delivery speed and deadline risk down to individual items, and followed translation errors through correction and recheck.
-
-In the public version, clients accept videos, reviewers check lines and suppliers reconcile by scene. I kept these units separate so that editing one line could never silently clear an entire video for payment.
+**Demo question**　A corrected video scores 100%. Is it ready for payment?
 
 <details>
 <summary>How it evolved and what to check</summary>
@@ -69,11 +73,9 @@ Open DF-0001, fix the reversed direction and submit the revision. The score move
 
 ### 03 · Cost Intelligence — Cost analytics
 
-**How can one project run $15,000 over when the month is only $8,300 over?**
+I connected the dashboard and its follow-up queries to the underlying records. When an invoice was missing, I kept the forecast visible and marked the actual cost as pending. Analysts could check for a late bill before calling a variance a saving.
 
-I was the sole developer of the cost dashboard from v0 through v2. I built the data views, budget monitoring, variance analysis and follow-up queries. My main usability test was whether a reader could trace a number back to the same month, project and cost category.
-
-A project can spend more than last month and still come in under forecast. I separated those comparisons, kept missing invoices visible and made reviewers supply evidence before confirming a cause.
+**Demo question**　How can one project run $15,000 over when the month is only $8,300 over?
 
 <details>
 <summary>How it evolved and what to check</summary>
