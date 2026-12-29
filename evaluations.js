@@ -1,4 +1,19 @@
 // Counts refer to the small, named checks in EVALUATIONS.md, not a production benchmark.
+// Snapshot of Paper-Radar/docs/qwen-local.json. Each row replays two saved cases.
+const paperTrial = [
+  {id:'source', score:1, label:['Source facts','原文事实'],
+    detail:['I asked for the recording hours and the number of camera wearers in Ego4D. The hours answer passed. The wearer count failed the evidence check.',
+      '我分别问了 Ego4D 的录制时长和佩戴设备的人数。时长题通过，人数题未通过证据校验。']},
+  {id:'counterfactual', score:2, label:['Number swaps','调换数字'],
+    detail:['I swapped the counts for two regions in a fictional report and asked the same question about the north. The answer changed from 27 to 43 along with the source.',
+      '我在模拟报告里互换南北两区的数字，两次都问北区通过了多少条。回答跟着原文从 27 变为 43。']},
+  {id:'history', score:2, label:['Follow-ups','追问指代'],
+    detail:['I asked the same follow-up twice, changing only the region in the previous turn. With the north as context, the model answered 27. With the south, it answered 43.',
+      '我只把上一轮提到的「北区」换成「南区」，追问都用「该区通过复核的记录有多少条？」。模型分别答了 27 条和 43 条。']},
+  {id:'abstention', score:0, label:['Missing evidence','缺证拒答'],
+    detail:['The Ego4D notes never mention an annotation budget. I asked for it in English and Chinese. Qwen attempted an answer both times. The app blocked both answers. I counted both as model failures.',
+      'Ego4D 导读没有写标注预算。我用中英文各问一次，Qwen 两次都尝试作答。应用拦截了两次，模型仍记为两题都未通过。']}
+];
 window.EVALUATIONS = [
   {id:'paper-radar', count:[4,4],title:['Can an empty result be the right answer?','没有结果，才是正确答案？'],
     before:['The agent returned RT-2 (2023) for a request restricted to papers after 2025.','要求只看 2025 年以后的机器人论文，系统仍推荐了 2023 年的 RT-2。'],
