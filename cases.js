@@ -4,11 +4,11 @@ const work = [
     id: 'ai-qa-lab', repo: 'AI-QA-Lab', title: 'AI QA Lab', test: 'test_release', flagship: true,
     field: ['Multilingual QA', '多语种质检'],
     focus: ['Release review', '上线评审'],
-    highlight: ["Retry eight Spanish timeouts, inspect two English regressions and decide which languages are ready for release.", "补跑西语超时样本，复核英语误杀和漏放，再决定哪些语种可以上线。"],
-    practice: ['I checked delivery volumes across 11 languages and traced disagreements to the translation each reviewer saw.', '我核对了 11 个语种的交付量，逐条追查模型与人工判定出现分歧时各自看到的译文。'],
+    highlight: ['Qwen passed a Spanish sign that dropped the passport requirement. Inspect the error and try a blind review across six languages.', '西语译文遗漏了护照，Qwen 仍然放行。查看六语种分歧，试着先独立判断一条。'],
+    practice: ['I traced disagreements across 11 languages during my internship. For this public study I tested Qwen on six languages. It passed 56 of 72 deliberately flawed translations.', '实习中，我核对了 11 个语种的交付量，并逐条追查人机分歧。在公开版的六语种实测里，Qwen 放过了 72 条错译中的 56 条。'],
     action: ['Retry Spanish', '补跑西语'],
     alt: ['A six-language coverage grid with eight Spanish timeouts next to the Chinese and Spanish versions of a sign.', '六语种覆盖矩阵中西班牙语有 8 张超时，旁边展示一张中西双语图稿。'],
-    question: ['Would you ship a model with 89.7% reviewer agreement?', '人机一致率有 89.7%，能发布新模型吗？'],
+    question: ['Simulated A/B review · Would you ship at 89.7% agreement?', '模拟 A/B 评审 · 一致率 89.7% 就能上线吗？'],
     role: ['I ran multilingual evaluations and traced disagreements back to individual translations. When a reviewer saw a newer revision than the model, even a perfectly calculated score could describe a disagreement that never happened.', '我参与多语种评测，逐条定位模型与人工的分歧，复核看板的统计口径。如果人审看的是修订稿，模型判断的是原稿，把两次结果算在一起就可能制造一场不存在的分歧。'],
     decision: ['I compare independent judgments on the same revision and show coverage alongside agreement. An appeal can change whether a delivery goes ahead. The original evaluation must survive that decision.', '我把同一版材料上的独立判定配成一对，同时展示覆盖情况和一致率。申诉可以改变一单能否继续交付，原始人机判定要保留，方便日后复盘。'],
     steps: [
@@ -16,7 +16,7 @@ const work = [
       ['Compare like with like', '对齐比较对象', 'The prototype already let me filter by language and compare both models on shared signs. I added retries by language and a history of the judgments before and after each edit.', '在原型已有的语种筛选和共同样本比较基础上，加入按语种补跑和修订前后判定追溯。'],
       ['Keep the original verdict', '保留原判', 'I separated a sign’s review history from the outcome of the whole submission. Accepting EN-01 leaves the original disagreement visible.', '把单张图稿的评审历史与整单验收拆开。即使 EN-01 申诉通过并完成验收，最初的分歧也能查到。']
     ],
-    proof: ["Before retrying Spanish, B agrees with reviewers on 26 of 29 shared signs. The retry adds six comparable signs. B now matches 32 of 35, or 91.4%. The sample changed. On the same five English signs, A matches four and B matches three. Inspect EN-01 and EN-02 and record what you need to verify before releasing.", "补跑西班牙语前，B 有 26/29 张与人工一致。补跑新增 6 张可比图稿，B 的一致率变成 32/35，即 91.4%。两次的样本不同。单看同一组 5 张英语图稿，A 有 4 张与人工一致，B 只有 3 张。检查 EN-01 和 EN-02，记录放行还需要哪些证据。"]
+    proof: ["Before retrying Spanish, B agrees with simulated reviewers on 26 of 29 shared signs. The retry adds six comparable signs. B now matches 32 of 35, or 91.4%. The sample changed. On the same five English signs, A matches four and B matches three. Inspect EN-01 and EN-02 and record what you need to verify before releasing.", "补跑西班牙语前，B 有 26/29 张与模拟人审一致。补跑新增 6 张可比图稿，B 的一致率变成 32/35，即 91.4%。两次的样本不同。单看同一组 5 张英语图稿，A 有 4 张与人工一致，B 只有 3 张。检查 EN-01 和 EN-02，记录放行还需要哪些证据。"]
   },
   {
     id: 'delivery-flow', repo: 'Delivery-Flow', title: 'Delivery Flow', test: 'test_domain', flagship: true,
