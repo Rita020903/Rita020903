@@ -274,7 +274,7 @@ function projectCard(p){
     <p>${say(p.highlight)}</p>
     ${p.flagship?`<div class="cardFact">${p.id==='paper-radar'?arrow(say(workFacts[i]),'#evaluations/paper-radar'):say(workFacts[i])}</div>`:''}
     <div class="cardlinks"><a href="#${p.id}" aria-label="${p.title} · ${t('Case study','案例详解')}">${t('Case study','案例详解')}</a>
-      ${demoLink(p,'','tour')}
+      ${p.id==='ai-qa-lab'?arrow(t('Inspect Qwen','看实测分歧'),qaStudy('#ES-03-2-B'),'tour'):demoLink(p,'','tour')}
     </div></article>`;
 }
 const paths=[
@@ -322,6 +322,41 @@ function paperResults(onCase=false){
     <div class="cases">${arrow(t('Model report','模型评测报告'),modelReport)}${arrow(t('All eight results','逐题记录'),radarDocs+'qwen-local.json')}${arrow(t('Questions & scoring','题目与评分逻辑'),github+'Paper-Radar/blob/main/evaluate_model.py')}</div>
   </div>`;
 }
+const qaStudy = (target='') => base+'AI-QA-Lab/docs/study.html'+t('?lang=en','?lang=zh')+target;
+const qaReport = github+'AI-QA-Lab/blob/main/docs/model-evaluation.md';
+const qaSlices = [
+  ['Errors caught','拦下错译','16/72','#ES-03-2-B',
+    'Qwen passed both Spanish versions of a sign, even when “ticket and passport” became just “ticket”. It missed all 6 omissions and all 8 changed conditions. I would keep human sign-off.',
+    '同一块西语指示牌，「车票和护照」变成了「车票」，两版都判通过。6 条信息遗漏、8 条条件变化全部漏放。我会保留人工放行。'],
+  ['Regular sample','常规一致','37/41','#JA-03-1-B',
+    'Qwen matched 37 simulated reviews of the same revision. Accepting everything would match 35. It caught only 2 of 6 errors, missing a Japanese change from east to west. On targeted checks it matched 14 of 20.',
+    '常规样例与模拟人审同版一致 37/41，全部放行也能达到 35/41。6 条错译只拦下 2 条，日语里从「向东」改成「向西」也没发现。专项复核单列，一致 14/20。'],
+  ['One reviewer','单人一致','1/4','&mode=review',
+    'One anonymous reader judged four English translations. The reader caught a missing disc that Qwen passed. On two other disagreements Qwen matched the preset. An example answer sequence may have influenced the reader. None were adjudicated.',
+    '一位匿名读者复核了 4 条英文。读者发现遗漏光盘，Qwen 却放行。另外两处分歧中，模型与预设一致。题面有示例序列，可能影响选择。三条分歧均未仲裁。'],
+  ['Verdicts changed','换序改判','4/144','#DE-04-1-B',
+    'I reversed the order of the pass and fail rules. Four verdicts changed, including a German sign allowing calls in a room that prohibits them. Both runs still missed every omission and changed condition.',
+    '仅对调通过与拒绝两句规则的顺序，4 条译文改判，包括德语把禁止打电话写成允许的例子。两轮都没拦下任何遗漏和条件变化。']
+];
+let qaSlice=0;
+function qaEvidence(){
+  const [,,,target,en,cn]=qaSlices[qaSlice];
+  return t(en,cn)+' '+arrow(qaSlice===2?t('Compare judgments','查看三方对照'):t('Inspect the sign','对照译文'),qaStudy(target),'blue');
+}
+function qaResults(){
+  return `<div class="modelResults">
+    <div class="trialTop"><span class="eyebrow">${t('AI QA Lab · Local Qwen evaluation','AI QA Lab · Qwen 本机实测')}</span>
+      <span class="trialCount">${t('6 languages · 144 translations','6 个语种 · 144 条译文')}</span></div>
+    <h3>${t('What does 90.2% agreement hide?','90.2% 的一致率掩盖了什么？')}</h3>
+    <p>${t('I tested Qwen2.5-1.5B-Instruct on simulated sign text. For each Chinese instruction, I sent one faithful translation and one altered version in separate calls. Both judgments were correct on only 16 of 72 pairs.', '我用 Qwen2.5-1.5B-Instruct 评测模拟指示牌的文字。每条中文原稿配一版忠实译文和一版错译，分两次独立送评。72 组中仅 16 组两版都判对。')}</p>
+    <div class="modelScores" role="group" aria-label="${t('Select a QA result','选择质检结果')}">
+      ${qaSlices.map(([en,cn,score],i)=>`<button type="button" data-qa-slice="${i}" aria-controls="trialEvidence" aria-pressed="${i===qaSlice}">${t(en,cn)} <b>${score}</b></button>`).join('')}
+    </div>
+    <p id="trialEvidence" aria-live="polite" aria-atomic="true">${qaEvidence()}</p>
+    <p class="trialNote">${t('90.2% is agreement with simulated reviews on 41 regular signs. The four human judgments are separate. These samples overlap and cannot estimate production accuracy.', '90.2% 来自 41 条常规样例的同版模拟人审。4 条真实人工判断单列。各组样本有重叠，不能推算业务准确率。')}</p>
+    <div class="cases">${arrow(t('Try blind review','试试盲审'),qaStudy('&mode=blind'))}${arrow(t('All translations','全部译文'),qaStudy())}${arrow(t('Model report','完整报告'),qaReport)}</div>
+  </div>`;
+}
 function evaluationPanel(){
   const list=(window.EVALUATIONS || []).filter(entry=>work.some(p=>p.id===entry.id));
   const requested=location.hash.split('/')[1];
@@ -333,8 +368,8 @@ function evaluationPanel(){
     return `<a href="#evaluations/${entry.id}" ${entry===trial?'aria-current="true"':''}>${project.title} ${icon('next')}</a>`;
   }).join('');
   const result=Array.isArray(trial.count)?`<span class="trialCount">${trial.count[0]} / ${trial.count[1]} ${t('checks passed','项检查通过')}</span>`:'';
-  const paper=item.id==='paper-radar';
-  const replay=`<div class="trialTop"><span class="eyebrow">${paper?t('Sample library · App checks','示例库 · 应用回归测试'):item.title}</span>${result}</div>
+  const paper=item.id==='paper-radar', qa=item.id==='ai-qa-lab';
+  const replay=`<div class="trialTop"><span class="eyebrow">${paper?t('Sample library · App checks','示例库 · 应用回归测试'):qa?t('A/B simulation · App checks','A/B 模拟 · 应用回归测试'):item.title}</span>${result}</div>
     <h3>${say(trial.title)}</h3>
     <dl><div><dt>${t('Before','原先表现')}</dt><dd>${say(trial.before)}</dd></div>
     <div><dt>${t('Now','当前表现')}</dt><dd>${say(trial.after)}</dd></div>
@@ -347,7 +382,7 @@ function evaluationPanel(){
     <div class="lab">
       <div class="trialPicker" role="group" aria-label="${t('Select an experiment','选择实验')}">${pick}</div>
       <article class="experiment" data-case="${work.indexOf(item)}">
-        ${paper?paperResults()+`<details class="regression" ${location.hash==='#evaluations/paper-radar/checks'?'open':''}><summary>${t('Separate app checks · Date filters and missing evidence','单独查看应用回归测试 · 年份筛选与缺失证据')}</summary>${replay}</details>`:replay}
+        ${paper?paperResults()+`<details class="regression" ${location.hash==='#evaluations/paper-radar/checks'?'open':''}><summary>${t('Separate app checks · Date filters and missing evidence','单独查看应用回归测试 · 年份筛选与缺失证据')}</summary>${replay}</details>`:qa?qaResults()+`<details class="regression"><summary>${t('See the separate A/B release simulation','另看模拟 A/B 上线评审')}</summary>${replay}</details>`:replay}
       </article>
     </div>
   </section>`;
@@ -427,8 +462,9 @@ function casePage(p) {
   const i=work.indexOf(p), next=work[(i+1)%work.length];
   return `<article class="wrap narrow story" data-case="${i}"><div class="bar tools"><a href="#work">${icon('back')} ${t('All projects','全部作品')}</a><span>${p.flagship?t('Flagship project','旗舰项目'):t('More projects','更多作品')} · 0${i+1} / 06</span></div>
     <div class="caseIntro" data-world="${i}"><div><div class="kicker">${say(sectors[i])} · ${say(p.field)}</div><h1>${p.title}</h1><p class="lead">${say(work[i].practice)}</p>
-    <div class="buttons">${demoLink(p,'','primary')}${p.id==='paper-radar'?arrow(t('Model report','评测报告'),modelReport,'secondary'):arrow(t('Start fresh','从头体验'),freshDemo(p),'secondary')}${arrow(t('Source code','源码与说明'),source(p),'plain')}</div>
+    <div class="buttons">${i===0?arrow(t('Inspect Qwen','看实测分歧'),qaStudy('#ES-03-2-B'),'primary')+demoLink(p,'','secondary'):demoLink(p,'','primary')}${i===0?'':p.id==='paper-radar'?arrow(t('Model report','评测报告'),modelReport,'secondary'):arrow(t('Start fresh','从头体验'),freshDemo(p),'secondary')}${arrow(t('Source code','源码与说明'),source(p),'plain')}</div>
     </div>${projectScene(i,true)}</div>
+    ${i===0?`<section class="experiment" data-case="0" aria-label="${t('Local model results','本机评测结果')}">${qaResults()}</section>`:''}
     ${p.id==='paper-radar'?`<section class="modelStudy">${paperResults(true)}</section>`:caseImpact(i)}
     <section class="chapter"><h2>${t('My contribution','我负责的工作')}</h2><p>${say(p.role)}</p></section>
     <section class="chapter"><h2>${t('Product decision','产品取舍')}</h2><p>${say(p.decision)}</p></section>
@@ -475,6 +511,12 @@ document.addEventListener('click',e=>{
       else if(paths.some(([key])=>link.hash==='#'+key)) $('work')?.scrollIntoView();
       else if(link.hash.startsWith('#evaluations')) $('evaluations')?.scrollIntoView();
     }
+    return;
+  }
+  if(el.hasAttribute('data-qa-slice')){
+    qaSlice=Number(el.dataset.qaSlice);
+    document.querySelectorAll('[data-qa-slice]').forEach(b=>b.setAttribute('aria-pressed',String(b===el)));
+    $('trialEvidence').innerHTML=qaEvidence();
     return;
   }
   if(el.hasAttribute('data-trial')){
