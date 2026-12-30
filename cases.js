@@ -40,7 +40,7 @@ const work = [
     id: 'cost-intelligence', repo: 'Cost-Intelligence', title: 'Cost Intelligence', test: 'test_scope', flagship: true,
     field: ['Cost analysis', '成本分析'],
     focus: ['Variance analysis', '预算偏差归因'],
-    highlight: ["Explain a $15,000 overrun inside an $8,300 monthly gap. Follow “its CPH” to one project’s costs and staffing.", "从 8,300 美元净偏差中查出单项超支 15,000 美元，追问该项目的人月成本，核对原始账目。"],
+    highlight: ["Trace a $15,000 overrun inside an $8,300 monthly gap. See which figures Qwen loses when you ask about last month.", "从 8,300 美元净偏差查到单项超支 15,000 美元。再看一句「上月呢」让 Qwen 漏掉了哪笔费用。"],
     practice: ['I was the sole developer of three versions of a cost dashboard for global operations. I connected budget alerts to the month, project and expense behind each number.', '我为国际化运营团队独立开发了三版成本看板。每一笔预算预警都可以追到对应的月份、项目和费用明细。'],
     action: ['Trace costs', '追查偏差'],
     alt: ['A variance chart connects a $15,000 overrun and a $6,700 offset to the October total. A question opens the underlying ledger.', '偏差图展示单项超支、其他项目抵消额和全月净偏差，右侧可直接追问。'],
