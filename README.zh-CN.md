@@ -11,7 +11,7 @@
 
 [**AI QA Lab**](https://rita020903.github.io/Rita020903/?lang=zh#ai-qa-lab)　我核对了 **11 个语种、约 11.7 万个案例**的交付量。团队人工处理占比下降**约 20 个百分点**。 [看 Qwen 的 144 条判定 ↗](https://rita020903.github.io/AI-QA-Lab/docs/study.html?lang=zh#ES-03-2-B) · [补跑西语 ↗](https://rita020903.github.io/AI-QA-Lab/?lang=zh&tour=1) · [源码](https://github.com/Rita020903/AI-QA-Lab/blob/main/README.zh-CN.md)
 
-[**Delivery Flow**](https://rita020903.github.io/Rita020903/?lang=zh#delivery-flow)　我独立开发采集和标注两套看板，项目涉及 **2 家供应商、约 300 名标注人员**。 [追踪 DF-0001 ↗](https://rita020903.github.io/Delivery-Flow/?lang=zh&tour=1) · [源码](https://github.com/Rita020903/Delivery-Flow/blob/main/README.zh-CN.md)
+[**Delivery Flow**](https://rita020903.github.io/Rita020903/?lang=zh#delivery-flow)　我独立开发采集和标注两套看板，项目涉及 **2 家供应商、约 300 名标注人员**。 [Qwen 漏报实测](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/delivery-flow) · [追踪 DF-0001 ↗](https://rita020903.github.io/Delivery-Flow/?lang=zh&tour=1) · [源码](https://github.com/Rita020903/Delivery-Flow/blob/main/README.zh-CN.md)
 
 [**Cost Intelligence**](https://rita020903.github.io/Rita020903/?lang=zh#cost-intelligence)　我独立开发 v0 至 v2，覆盖 **20 个项目**，后续核对 **35 组独立汇总数**。 [Qwen 追问实测](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/cost-intelligence) · [追查偏差 ↗](https://rita020903.github.io/Cost-Intelligence/?lang=zh&tour=1) · [源码](https://github.com/Rita020903/Cost-Intelligence/blob/main/README.zh-CN.md)
 
@@ -28,6 +28,8 @@
 ## 评测与实验
 
 **90.2% 的一致率掩盖了什么？** 我在本机用 Qwen2.5-1.5B-Instruct 评测六语种模拟译文。常规样例中与同版模拟人审一致 37/41，全部放行也能达到 35/41。把 72 对正误译文拆开测试，模型**漏放了 56 条错译**，包括全部条件变化和信息遗漏。我会保留人工放行。[查看分歧](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/ai-qa-lab) · [试试盲审](https://rita020903.github.io/AI-QA-Lab/docs/study.html?lang=zh&mode=blind)
+
+**零漏报的代价是什么？** 我在本机给 Qwen 出了 24 道模拟交付预警题。模型漏掉 2 个预计缺口，还发出 10 次误报。把程序算好的待办和产能给它，24 题全部报警。两轮都只答对 **12/24**。看板用程序触发预警，让复核人检查具体卡点。[查看两次漏报](https://rita020903.github.io/Delivery-Flow/docs/study.html?lang=zh&group=risk&result=missed) · [对照实验](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/delivery-flow)
 
 **「上月呢？」** Qwen 答对了 10 月的 23,500 美元，追问上月却答 UNKNOWN。开新对话写明项目和月份后，它答对了 18,100。我用模拟账本在本机测了 40 道中文题，严格通过 **5/40**，其中追问 **2/12**。独立重问单计 **3/12**。看板用程序计算并显示查账范围。[回放这段对话](https://rita020903.github.io/Cost-Intelligence/docs/study.html?lang=zh#H16) · [查看评分](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/cost-intelligence)
 
@@ -56,6 +58,8 @@
 <summary><strong>Delivery Flow</strong> · 改完一条译文，正确率变成 100%，可以对账了吗？</summary>
 
 供应商负责日常人员管理。我独立开发两套看板的前后端，跨批次跟踪错译，并按场景同步完成量用于对账。
+
+**本机 Qwen 实测。** 48 道中文主测严格通过 20 道，进度 2/12，预警 12/24，归因 6/12。3 天内要交 9 条视频，按全团队速率能交 12 条，只算本组则不足 1 条。模型两次都放行。[对比产能范围](https://rita020903.github.io/Delivery-Flow/docs/study.html?lang=zh#R16) · [评测报告](https://github.com/Rita020903/Delivery-Flow/blob/main/docs/model-evaluation.md#中文)
 
 [![六个交付节点、标注队列和 DF-0001 的三帧分镜。](https://rita020903.github.io/Delivery-Flow/docs/screenshots/demo-zh-CN.jpg)](https://rita020903.github.io/Delivery-Flow/?lang=zh&tour=1)
 
