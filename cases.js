@@ -22,7 +22,7 @@ const work = [
     id: 'delivery-flow', repo: 'Delivery-Flow', title: 'Delivery Flow', test: 'test_domain', flagship: true,
     field: ['Video delivery', '视频交付'],
     focus: ['Six-stage pipeline', '六环节交付追踪'],
-    highlight: ["Trace a mistranslated video to acceptance. Compare shared and batch-level capacity before assigning extra reviewers.", "从一条错译追到客户验收。比较共享产能与单批产能，判断该给哪个环节补人。"],
+    highlight: ["Trace a mistranslated clip to acceptance. See why a team with nine clips due can look on track even when it needs help.", "从一条错译追到客户验收。还剩 9 条要交，谁的产能能用？看 Qwen 漏掉的预警。"],
     practice: ['I independently built the collection and annotation dashboards for an embodied AI team. I tracked delays from a scene down to one clip and followed recurring translation errors through recheck.', '我为具身智能团队独立开发采集、标注两套看板，从场景进度查到单条视频，持续追踪错译的修订和复验。'],
     action: ['Trace DF-0001', '追踪 DF-0001'],
     alt: ['Six delivery stages, the annotation queue and the three storyboard frames for DF-0001.', '六个交付节点、标注队列和 DF-0001 的三帧分镜。'],
