@@ -1,50 +1,33 @@
 # Rita Guo · AI 产品与数据产品
 
-[English](https://github.com/Rita020903/Rita020903/#readme) · 中文 · [个人网站](https://rita020903.github.io/Rita020903/?lang=zh) · [项目概览](https://rita020903.github.io/Rita020903/?lang=zh#resume) · [评测与实验](https://rita020903.github.io/Rita020903/?lang=zh#evaluations)
+[English](https://github.com/Rita020903/Rita020903/#readme) · [个人网站](https://rita020903.github.io/Rita020903/?lang=zh) · [六项产品对照](https://github.com/Rita020903/Rita020903/blob/main/EVALUATIONS.md)
 
-我在西交利物浦大学学习数据科学，做研究 Agent 和数据产品，从梳理业务问题到独立开发应用。
+我在西交利物浦大学学习数据科学。我做的工具帮助团队判断哪些样本要复核、哪笔费用要追查、哪一批可能延期。每个判断都能回到原始记录。
 
-[**AI 产品 ↗**](https://rita020903.github.io/Rita020903/?lang=zh#ai-products)　Paper Radar → AI QA Lab<br>
-[**数据产品 ↗**](https://rita020903.github.io/Rita020903/?lang=zh#data-products)　Cost Intelligence → Delivery Flow
+[**AI 产品**](https://rita020903.github.io/Rita020903/?lang=zh#ai-products)　AI QA Lab → Paper Radar，先定人工复核边界，再验证研究助手的回答。<br>
+[**数据产品**](https://rita020903.github.io/Rita020903/?lang=zh#data-products)　Cost Intelligence → Delivery Flow，先核对账目，再推演交期。
 
-## 旗舰项目
+| 作品 | 试做一个判断 |
+| --- | --- |
+| [**AI QA Lab**](https://rita020903.github.io/Rita020903/?lang=zh#ai-qa-lab) | 我核对过 11 个语种约 11.7 万条案例的交付量。两版都犯同一个错，能批准试点吗？ |
+| [**Delivery Flow**](https://rita020903.github.io/Rita020903/?lang=zh#delivery-flow) | 我独立开发了采集和标注两套看板。只延首批两天，第二批还缺多少条？ |
+| [**Cost Intelligence**](https://rita020903.github.io/Rita020903/?lang=zh#cost-intelligence) | 我独立开发 v0 至 v2，覆盖 20 个项目。少报一行，超支怎么变成了结余？ |
+| [**Paper Radar**](https://rita020903.github.io/Rita020903/?lang=zh#paper-radar) | 我做了个性化论文 Agent。给推荐反馈，再连续追问到 arXiv 摘要原句。 |
+| [**Listening Lab**](https://rita020903.github.io/Listening-Lab/?lang=zh&case=H05) | 把错配给 Leo 的台词还给 Mia，试听修正前后的录音。 |
+| [**Talent Match**](https://rita020903.github.io/Rita020903/?lang=zh#talent-match) | 从简历原句核实谁在跟踪库存，再写推荐理由。 |
 
-[**AI QA Lab**](https://rita020903.github.io/Rita020903/?lang=zh#ai-qa-lab)　我核对了 **11 个语种、约 11.7 万个案例**的交付量。团队人工处理占比下降**约 20 个百分点**。 [看 Qwen 的 144 条判定 ↗](https://rita020903.github.io/AI-QA-Lab/docs/study.html?lang=zh#ES-03-2-B) · [补跑西语 ↗](https://rita020903.github.io/AI-QA-Lab/?lang=zh&tour=1) · [源码](https://github.com/Rita020903/AI-QA-Lab/blob/main/README.zh-CN.md)
-
-[**Delivery Flow**](https://rita020903.github.io/Rita020903/?lang=zh#delivery-flow)　我独立开发采集和标注两套看板，项目涉及 **2 家供应商、约 300 名标注人员**。 [Qwen 漏报实测](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/delivery-flow) · [追踪 DF-0001 ↗](https://rita020903.github.io/Delivery-Flow/?lang=zh&tour=1) · [源码](https://github.com/Rita020903/Delivery-Flow/blob/main/README.zh-CN.md)
-
-[**Cost Intelligence**](https://rita020903.github.io/Rita020903/?lang=zh#cost-intelligence)　我独立开发 v0 至 v2，覆盖 **20 个项目**，后续核对 **35 组独立汇总数**。 [Qwen 追问实测](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/cost-intelligence) · [追查偏差 ↗](https://rita020903.github.io/Cost-Intelligence/?lang=zh&tour=1) · [源码](https://github.com/Rita020903/Cost-Intelligence/blob/main/README.zh-CN.md)
-
-[**Paper Radar**](https://rita020903.github.io/Rita020903/?lang=zh#paper-radar)　我把论文日报做成了研究 Agent。**个性化推荐**会随阅读反馈调整，读者可以对同一篇论文**连续追问**，点击引文核对摘要原句。 [实时检索 ↗](https://rita020903.github.io/Paper-Radar/?lang=zh&mission=live) · [Qwen 本机实测 · 5/8](https://github.com/Rita020903/Paper-Radar/blob/main/docs/model-evaluation.md) · [源码](https://github.com/Rita020903/Paper-Radar/blob/main/README.zh-CN.md)
-
-## 更多作品
-
-[**Listening Lab**](https://rita020903.github.io/Rita020903/?lang=zh#listening-lab)　核对漏读的台词，切换教材版本，按角色导出录音。 [Qwen 实测](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/listening-lab) · [试听对白 ↗](https://rita020903.github.io/Listening-Lab/?lang=zh&tour=1) · [源码](https://github.com/Rita020903/Listening-Lab/blob/main/README.zh-CN.md)
-
-[**Talent Match**](https://rita020903.github.io/Rita020903/?lang=zh#talent-match)　把候选人的实际贡献与同事的职责分开核对，再生成推荐理由。 [Qwen 实测](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/talent-match) · [对照简历 ↗](https://rita020903.github.io/Talent-Match/?lang=zh&tour=1) · [源码](https://github.com/Rita020903/Talent-Match/blob/main/README.zh-CN.md)
-
-我用模拟数据或公开研究独立重建了六个演示。实习数字均已匿名汇总。每个项目可独立运行，支持中英文，刷新后在线样例会重置。
-
-## 评测与实验
-
-**90.2% 的一致率掩盖了什么？** 我在本机用 Qwen2.5-1.5B-Instruct 评测六语种模拟译文。常规样例中与同版模拟人审一致 37/41，全部放行也能达到 35/41。把 72 对正误译文拆开测试，模型**漏放了 56 条错译**，包括全部条件变化和信息遗漏。我会保留人工放行。[查看分歧](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/ai-qa-lab) · [试试盲审](https://rita020903.github.io/AI-QA-Lab/docs/study.html?lang=zh&mode=blind)
-
-**零漏报的代价是什么？** 我在本机给 Qwen 出了 24 道模拟交付预警题。模型漏掉 2 个预计缺口，还发出 10 次误报。把程序算好的待办和产能给它，24 题全部报警。两轮都只答对 **12/24**。看板用程序触发预警，让复核人检查具体卡点。[查看两次漏报](https://rita020903.github.io/Delivery-Flow/docs/study.html?lang=zh&group=risk&result=missed) · [对照实验](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/delivery-flow)
-
-**「上月呢？」** Qwen 答对了 10 月的 23,500 美元，追问上月却答 UNKNOWN。开新对话写明项目和月份后，它答对了 18,100。我用模拟账本在本机测了 40 道中文题，严格通过 **5/40**，其中追问 **2/12**。独立重问单计 **3/12**。看板用程序计算并显示查账范围。[回放这段对话](https://rita020903.github.io/Cost-Intelligence/docs/study.html?lang=zh#H16) · [查看评分](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/cost-intelligence)
-
-**Mia 的声音去哪了？** 两版录音都有相同的四句台词，时长只差 **11 毫秒**。Qwen 把 Mia 的台词交给 Leo，下一句又由 Leo 自己回应。我用 24 页模拟教材实测，模型选中 **61/73** 句应读台词，单独测试角色时答对 **65/73** 句。[对照两版分轨](https://rita020903.github.io/Listening-Lab/docs/study.html?lang=zh#H05) · [追查漏读](https://rita020903.github.io/Listening-Lab/docs/study.html?lang=zh&result=missed#M04)
-
-**谁在维护 SQL 周报？** 本机 Qwen 首轮把 44 条虚构履历判断全部标为有据，答对 **22/44**。改写提示后，同题复测答对 **40/44**，却漏掉两条有据经历，其中一条把 Excel 日报和 SQL 周报写在一起。我会把待核实的原句留给招聘人员追问。[查看两条漏判](https://rita020903.github.io/Talent-Match/docs/study.html?lang=zh&group=screen&result=reverse_missed) · [对比两轮结果](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/talent-match)
-
-**研究助手什么时候该说「不知道」？** 我在本机用 8 道固定题评测 Qwen2.5-1.5B-Instruct，模型通过 5 道。两道切换上文的追问都答对了。我又用中英文各问了一次导读中没写的标注预算。模型两次都尝试作答，应用均拦截，两题都记为模型未通过。[查看四类题的结果](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/paper-radar)
-
-当论文不满足年份条件，或一句「它的成本」可能指多个项目时，产品该怎样回答？ [查看改进前后的对照](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/paper-radar/checks) · [复跑用例](https://github.com/Rita020903/Rita020903/blob/main/EVALUATIONS.md)
+实习范围已匿名汇总。六个中英文演示独立运行，使用模拟数据或公开研究，刷新即重置。展开下方项目，查看产品对照、独立的本机 Qwen 实测、截图与源码。
 
 ### 六个产品决策
 
 <details>
 <summary><strong>AI QA Lab</strong> · 人机一致率有 89.7%，能发布新模型吗？</summary>
+
+我核对了 11 个语种约 11.7 万条案例的交付量，并追查人机分歧。同口径下，团队人工处理占比下降约 20 个百分点。这是团队结果。
+
+**[公开版产品对照](https://github.com/Rita020903/AI-QA-Lab/blob/main/docs/product-evaluation.md)**　符合评审条件的试点判断从 3/8 提高到 8/8。葡语只有一条共同样本时不能提名，试点仍需人工复核。 固定复核 32 条并假设人工能纠错，优先查高风险句让条件和遗漏类漏错从 9 条降到 4 条。其他类型多漏 4 条，总漏错从 39 条降到 38 条。
+
+**90.2% 的一致率掩盖了什么？** 我在本机用 Qwen2.5-1.5B-Instruct 评测六语种模拟译文。常规样例中与同版模拟人审一致 37/41，全部放行也能达到 35/41。把 72 对正误译文拆开测试，模型**漏放了 56 条错译**，包括全部条件变化和信息遗漏。我会保留人工放行。[查看分歧](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/ai-qa-lab) · [试试盲审](https://rita020903.github.io/AI-QA-Lab/docs/study.html?lang=zh&mode=blind)
 
 **Qwen 本机实测**　西语译文保留了车票，却漏掉了护照。模型两版都判通过。另有一人复核了四条英文，三条与模型有分歧，其中两条模型与预设参照一致。我把三方原判并列保留。[逐条看人工复核](https://rita020903.github.io/AI-QA-Lab/docs/study.html?lang=zh&mode=review) · [模型评测报告](https://github.com/Rita020903/AI-QA-Lab/blob/main/docs/model-evaluation.md)
 
@@ -61,6 +44,12 @@
 <details>
 <summary><strong>Delivery Flow</strong> · 改完一条译文，正确率变成 100%，可以对账了吗？</summary>
 
+两家供应商合计约 300 人参与标注，我负责数据交付工具与链路追踪。
+
+**[公开版产品对照](https://github.com/Rita020903/Delivery-Flow/blob/main/docs/product-evaluation.md#中文)**　固定场景下，第二批原本缺 32 条。只延首批两天仍缺 32 条，所有批次一起顺延才降到 8 条。 模拟 60 周，两种速率策略都发现了 38 次延期中的 37 次。滚动速率误报 4 次，固定速率误报 3 次。
+
+**零漏报的代价是什么？** 我在本机给 Qwen 出了 24 道模拟交付预警题。模型漏掉 2 个预计缺口，还发出 10 次误报。把程序算好的待办和产能给它，24 题全部报警。两轮都只答对 **12/24**。看板用程序触发预警，让复核人检查具体卡点。[查看两次漏报](https://rita020903.github.io/Delivery-Flow/docs/study.html?lang=zh&group=risk&result=missed) · [对照实验](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/delivery-flow)
+
 供应商负责日常人员管理。我独立开发两套看板的前后端，跨批次跟踪错译，并按场景同步完成量用于对账。
 
 **本机 Qwen 实测。** 48 道中文主测严格通过 20 道，进度 2/12，预警 12/24，归因 6/12。3 天内要交 9 条视频，按全团队速率能交 12 条，只算本组则不足 1 条。模型两次都放行。[对比产能范围](https://rita020903.github.io/Delivery-Flow/docs/study.html?lang=zh#R16) · [评测报告](https://github.com/Rita020903/Delivery-Flow/blob/main/docs/model-evaluation.md#中文)
@@ -75,6 +64,12 @@ DF-0001 的纸星在左格，译文却写了右格。修订后该行待复验，
 
 <details>
 <summary><strong>Cost Intelligence</strong> · 单项目超出预测 1.5 万美元，全月为什么只超了 8,300 美元？</summary>
+
+我独立开发 v0 至 v2，覆盖 20 个项目，后续用 35 组独立汇总数复核分摊。
+
+**[公开版产品对照](https://github.com/Rita020903/Cost-Intelligence/blob/main/docs/product-evaluation.md#中文)**　中英文追问和账本检查从 7/16 提高到 16/16。澄清项目后保留待问指标，应报未到时暂停整月结论。 去掉 P01，超支 8,300 美元就会变成看似节省 6,700 美元。识别整行缺失需要一份独立的应报清单。
+
+**「上月呢？」** Qwen 答对了 10 月的 23,500 美元，追问上月却答 UNKNOWN。开新对话写明项目和月份后，它答对了 18,100。我用模拟账本在本机测了 40 道中文题，严格通过 **5/40**，其中追问 **2/12**。独立重问单计 **3/12**。看板用程序计算并显示查账范围。[回放这段对话](https://rita020903.github.io/Cost-Intelligence/docs/study.html?lang=zh#H16) · [查看评分](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/cost-intelligence)
 
 账单未到时，我把实际金额标成待补，避免误报节省。后续对账中，所查月份分摊前后的金额和人数合计一致。
 
@@ -91,6 +86,10 @@ DF-0001 的纸星在左格，译文却写了右格。修订后该行待复验，
 <details>
 <summary><strong>Paper Radar</strong> · 哪篇论文会排到前面？哪句原文能支持回答？</summary>
 
+**[公开版产品对照](https://github.com/Rita020903/Paper-Radar/blob/main/docs/product-evaluation.md#中文)**　三轮都找对对象和原句的对话从 0/4 提高到 4/4。缺证时正确拒答从 6/8 提高到 8/8。 轮换同一批 8 篇模拟摘要，首篇命中从无偏好的 4/16 到订阅后的 8/16，再到脚本反馈后的 16/16。反馈没有增加前三篇的相关总数。相关性按预设标签判断，尚无真人盲评。 [实时检索](https://rita020903.github.io/Paper-Radar/?lang=zh&mission=live)
+
+**研究助手什么时候该说「不知道」？** 我在本机用 8 道固定题评测 Qwen2.5-1.5B-Instruct，模型通过 5 道。两道切换上文的追问都答对了。我又用中英文各问了一次导读中没写的标注预算。模型两次都尝试作答，应用均拦截，两题都记为模型未通过。[查看四类题的结果](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/paper-radar)
+
 我先为数据采集方、处理方和需求方搭建论文日报，后来在 AI 质检场景加入主题订阅和单篇对话。公开版可以[免登录实时检索 arXiv](https://rita020903.github.io/Paper-Radar/?lang=zh&mission=live)，也可以[对照两期模拟日报](https://rita020903.github.io/Paper-Radar/?lang=zh&tour=1&mission=digest)。
 
 [![Paper Radar 的研究任务、阅读视角、入选论文和跨篇提问入口。](https://rita020903.github.io/Paper-Radar/docs/screenshots/demo-zh-CN.jpg)](https://rita020903.github.io/Paper-Radar/?lang=zh&mission=live)
@@ -106,6 +105,10 @@ DF-0001 的纸星在左格，译文却写了右格。修订后该行待复验，
 <details>
 <summary><strong>Listening Lab</strong> · 两套教材用了同一个课名，录音时怎样避免串稿？</summary>
 
+**[公开版产品对照](https://github.com/Rita020903/Listening-Lab/blob/main/docs/product-evaluation.md#中文)**　36 页模拟教材中，错误自动放行从 5 页降到 0 页，正确自动放行从 21 页增加到 24 页。 人工校对从 10 页增加到 12 页。这组检查覆盖台词、顺序和说话人，音质仍需另外试听。
+
+**Mia 的声音去哪了？** 两版录音都有相同的四句台词，时长只差 **11 毫秒**。Qwen 把 Mia 的台词交给 Leo，下一句又由 Leo 自己回应。我用 24 页模拟教材实测，模型选中 **61/73** 句应读台词，单独测试角色时答对 **65/73** 句。[对照两版分轨](https://rita020903.github.io/Listening-Lab/docs/study.html?lang=zh#H05) · [追查漏读](https://rita020903.github.io/Listening-Lab/docs/study.html?lang=zh&result=missed#M04)
+
 我用 Coze 处理多版本教材。公开版重新设计了台词编辑、语音分流和音频生成，使用虚构的课文。
 
 **从文稿到录音。** 我用本机语音引擎分别合成参考稿和 Qwen 生成的文稿。模型稿的 22 份录音全部通过文件检查，只有 **4 份**的台词和角色与参考稿完全一致。其中一段独白只有「Listen again」进入了录音，另外两句的角色栏都填了行号。遇到无效角色，我会先让编辑核对再合成。[回放这段独白](https://rita020903.github.io/Listening-Lab/docs/study.html?lang=zh#O02)
@@ -120,6 +123,10 @@ DF-0001 的纸星在左格，译文却写了右格。修订后该行待复验，
 
 <details>
 <summary><strong>Talent Match</strong> · 写着「协助同事维护 SQL 周报」，就代表能独立维护 SQL 报表吗？</summary>
+
+**[公开版产品对照](https://github.com/Rita020903/Talent-Match/blob/main/docs/product-evaluation.md#中文)**　原题中职责证据判断从 33/44 提高到 44/44。逐条有据的推荐稿从 10/12 提高到 12/12。 24 条扩展开发题从答对 15 条提高到 21 条，仍漏掉 3 条有据职责。保留原句供招聘人员复核。
+
+**谁在维护 SQL 周报？** 本机 Qwen 首轮把 44 条虚构履历判断全部标为有据，答对 **22/44**。改写提示后，同题复测答对 **40/44**，却漏掉两条有据经历，其中一条把 Excel 日报和 SQL 周报写在一起。我会把待核实的原句留给招聘人员追问。[查看两条漏判](https://rita020903.github.io/Talent-Match/docs/study.html?lang=zh&group=screen&result=reverse_missed) · [对比两轮结果](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/talent-match)
 
 我曾协助招聘团队做岗位匹配。公开版用虚构履历测试证据强度，并把不确定的经历变成追问。由招聘人员做最终判断。
 
