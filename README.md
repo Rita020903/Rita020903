@@ -21,7 +21,7 @@ I study data science at Xi’an Jiaotong-Liverpool University. I build research 
 
 [**Listening Lab**](https://rita020903.github.io/Rita020903/#listening-lab)　Review a missing line, switch textbook editions and export audio by speaker. [Play a dialogue ↗](https://rita020903.github.io/Listening-Lab/?lang=en&tour=1) · [Code](https://github.com/Rita020903/Listening-Lab)
 
-[**Talent Match**](https://rita020903.github.io/Rita020903/#talent-match)　Check who did the work before drafting a recommendation. [Compare résumés ↗](https://rita020903.github.io/Talent-Match/?lang=en&tour=1) · [Code](https://github.com/Rita020903/Talent-Match)
+[**Talent Match**](https://rita020903.github.io/Rita020903/#talent-match)　Check who did the work before drafting a recommendation. [Qwen study](https://rita020903.github.io/Rita020903/#evaluations/talent-match) · [Compare résumés ↗](https://rita020903.github.io/Talent-Match/?lang=en&tour=1) · [Code](https://github.com/Rita020903/Talent-Match)
 
 I rebuilt each demo using fictional data or public research. Internship figures are anonymized. Each project runs independently in English and Chinese. Reloading resets the online samples.
 
@@ -32,6 +32,8 @@ I rebuilt each demo using fictional data or public research. Internship figures 
 **What did zero missed warnings cost?** In 24 simulated delivery decisions, local Qwen missed two projected shortfalls and raised ten false alarms. Given calculated demand and capacity, it flagged every case. Both runs scored **12/24**. I kept the alert rule in code so reviewers can inspect the clips behind each warning. [Replay both misses](https://rita020903.github.io/Delivery-Flow/docs/study.html?lang=en&group=risk&result=missed) · [Compare runs](https://rita020903.github.io/Rita020903/#evaluations/delivery-flow)
 
 **“And last month?”** Qwen read October’s $23,500 correctly, then answered UNKNOWN. Naming the project and month in a fresh chat recovered $18,100. My local test on a synthetic ledger yielded **5/40** strict passes in Chinese, including **2/12** follow-ups. Standalone controls scored **3/12**. I keep calculations in code and display the active filters. [Replay the chat](https://rita020903.github.io/Cost-Intelligence/docs/study.html?lang=en#H16) · [Explore results](https://rita020903.github.io/Rita020903/#evaluations/cost-intelligence)
+
+**Whose weekly report was it?** Local Qwen marked every fictional résumé claim as supported, scoring **22/44**. Rewording the prompt yielded **40/44** on the same questions but missed two documented duties. One writer listed daily Excel and weekly SQL reports together. I keep uncertain claims visible for follow-up. [Read both misses](https://rita020903.github.io/Talent-Match/docs/study.html?lang=en&group=screen&result=reverse_missed) · [Compare runs](https://rita020903.github.io/Rita020903/#evaluations/talent-match)
 
 **When should a research agent say “I don’t know”?** I ran Qwen2.5-1.5B-Instruct locally on eight fixed questions. It passed five, including both follow-ups where I changed the prior turn. It tried to answer two budget questions the notes couldn’t support. The app blocked both answers. I scored both as model failures. [Explore all four test categories](https://rita020903.github.io/Rita020903/#evaluations/paper-radar)
 
@@ -116,6 +118,8 @@ Play At the library in Harbor 7. Mia and Leo arrange to meet after class. Switch
 <summary><strong>Talent Match</strong> · Does “helped a colleague maintain a weekly SQL report” show ownership?</summary>
 
 I helped recruiters match applicants to open roles. In the rebuild I use fictional résumés to turn uncertain claims into interview questions. Recruiters make the final decision.
+
+**Generated briefs.** One writer styled charts. Qwen credited them with a colleague’s weekly SQL report. In 12 drafts, two rationales were supported and eight included a useful question. None supplied a separate verbatim excerpt as requested. I checked excerpts with code and reviewed meaning with AI assistance. [Inspect the draft](https://rita020903.github.io/Talent-Match/docs/study.html?lang=en#G12) · [Scoring](https://github.com/Rita020903/Talent-Match/blob/main/docs/model-evaluation.md)
 
 [![Three fictional résumés with the relevant verbs highlighted, evidence labels and different interview questions.](https://rita020903.github.io/Talent-Match/docs/screenshots/demo-en.jpg)](https://rita020903.github.io/Talent-Match/?lang=en&tour=1)
 
