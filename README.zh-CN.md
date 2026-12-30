@@ -13,7 +13,7 @@
 
 [**Delivery Flow**](https://rita020903.github.io/Rita020903/?lang=zh#delivery-flow)　我独立开发采集和标注两套看板，项目涉及 **2 家供应商、约 300 名标注人员**。 [追踪 DF-0001 ↗](https://rita020903.github.io/Delivery-Flow/?lang=zh&tour=1) · [源码](https://github.com/Rita020903/Delivery-Flow/blob/main/README.zh-CN.md)
 
-[**Cost Intelligence**](https://rita020903.github.io/Rita020903/?lang=zh#cost-intelligence)　我独立开发 v0 至 v2，覆盖 **20 个项目**，后续核对 **35 组独立汇总数**。 [追查偏差 ↗](https://rita020903.github.io/Cost-Intelligence/?lang=zh&tour=1) · [源码](https://github.com/Rita020903/Cost-Intelligence/blob/main/README.zh-CN.md)
+[**Cost Intelligence**](https://rita020903.github.io/Rita020903/?lang=zh#cost-intelligence)　我独立开发 v0 至 v2，覆盖 **20 个项目**，后续核对 **35 组独立汇总数**。 [Qwen 追问实测](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/cost-intelligence) · [追查偏差 ↗](https://rita020903.github.io/Cost-Intelligence/?lang=zh&tour=1) · [源码](https://github.com/Rita020903/Cost-Intelligence/blob/main/README.zh-CN.md)
 
 [**Paper Radar**](https://rita020903.github.io/Rita020903/?lang=zh#paper-radar)　我把论文日报做成了研究 Agent。**个性化推荐**会随阅读反馈调整，读者可以对同一篇论文**连续追问**，点击引文核对摘要原句。 [实时检索 ↗](https://rita020903.github.io/Paper-Radar/?lang=zh&mission=live) · [Qwen 本机实测 · 5/8](https://github.com/Rita020903/Paper-Radar/blob/main/docs/model-evaluation.md) · [源码](https://github.com/Rita020903/Paper-Radar/blob/main/README.zh-CN.md)
 
@@ -28,6 +28,8 @@
 ## 评测与实验
 
 **90.2% 的一致率掩盖了什么？** 我在本机用 Qwen2.5-1.5B-Instruct 评测六语种模拟译文。常规样例中与同版模拟人审一致 37/41，全部放行也能达到 35/41。把 72 对正误译文拆开测试，模型**漏放了 56 条错译**，包括全部条件变化和信息遗漏。我会保留人工放行。[查看分歧](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/ai-qa-lab) · [试试盲审](https://rita020903.github.io/AI-QA-Lab/docs/study.html?lang=zh&mode=blind)
+
+**「上月呢？」** Qwen 答对了 10 月的 23,500 美元，追问上月却答 UNKNOWN。开新对话写明项目和月份后，它答对了 18,100。我用模拟账本在本机测了 40 道中文题，严格通过 **5/40**，其中追问 **2/12**。独立重问单计 **3/12**。看板用程序计算并显示查账范围。[回放这段对话](https://rita020903.github.io/Cost-Intelligence/docs/study.html?lang=zh#H16) · [查看评分](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/cost-intelligence)
 
 **研究助手什么时候该说「不知道」？** 我在本机用 8 道固定题评测 Qwen2.5-1.5B-Instruct，模型通过 5 道。两道切换上文的追问都答对了。我又用中英文各问了一次导读中没写的标注预算。模型两次都尝试作答，应用均拦截，两题都记为模型未通过。[查看四类题的结果](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/paper-radar)
 
@@ -67,6 +69,8 @@ DF-0001 的纸星在左格，译文却写了右格。修订后该行待复验，
 <summary><strong>Cost Intelligence</strong> · 单项目超出预测 1.5 万美元，全月为什么只超了 8,300 美元？</summary>
 
 账单未到时，我把实际金额标成待补，避免误报节省。后续对账中，所查月份分摊前后的金额和人数合计一致。
+
+**本机实测。** 模型在 14 道有据可查的题上答 UNKNOWN，11 次报错数字，另有 10 条格式不合规。机器费明确为零时，它说不知道。另一题缺机器费时，它却把小计报成完整总额。[检查缺数](https://rita020903.github.io/Cost-Intelligence/docs/study.html?lang=zh#C07) · [评测报告](https://github.com/Rita020903/Cost-Intelligence/blob/main/docs/model-evaluation.md#中文)
 
 [![偏差图展示单项超支、其他项目抵消额和全月净偏差，右侧可直接追问。](https://rita020903.github.io/Cost-Intelligence/docs/screenshots/demo-zh-CN.jpg)](https://rita020903.github.io/Cost-Intelligence/?lang=zh&tour=1)
 
