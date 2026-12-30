@@ -31,6 +31,25 @@ A high share of faithful translations can mask missed errors. I would keep manua
 
 [Explore disagreements](https://rita020903.github.io/AI-QA-Lab/docs/study.html?lang=en) · [三方对照](https://rita020903.github.io/AI-QA-Lab/docs/study.html?lang=zh&mode=review) · [Report and reproduction / 评测与复算](https://github.com/Rita020903/AI-QA-Lab/blob/main/docs/model-evaluation.md) · [Individual predictions / 逐题记录](https://github.com/Rita020903/AI-QA-Lab/blob/main/docs/qwen-local.json)
 
+### Delivery Flow · Local model evaluation / 本机模型评测
+
+[Replay both misses](https://rita020903.github.io/Delivery-Flow/docs/study.html?lang=en&group=risk&result=missed) · [查看误报](https://rita020903.github.io/Delivery-Flow/docs/study.html?lang=zh&group=risk&result=false_alarm) · [Full report / 完整报告](https://github.com/Rita020903/Delivery-Flow/blob/main/docs/model-evaluation.md) · [Outputs / 原始回答](https://github.com/Rita020903/Delivery-Flow/blob/main/docs/qwen-local.json)
+
+I ran Qwen2.5-1.5B-Instruct (4-bit) locally on fictional delivery records in Chinese. The model passed **20/48** primary tasks, including 2/12 progress checks, 12/24 risk calls and 6/12 attribution questions. Four progress replies failed the format check. P01 included the correct number with extra text. The 24 retests and four app checks above are scored separately.
+
+主测 48 题严格通过 20 题，进度 2/12、预警 12/24、归因 6/12。进度题有 4 条格式不合规，P01 虽算对 65 条但多写了算式。模型把等待客户验收误判成卡在标注，也未正确分类 4 条错译。以下 24 道复测及上面 4 道应用回归测试单列。
+
+| Inputs / 输入 | Hits / 命中 | Missed / 漏报 | False alarms / 误报 | Correct clears / 正确放行 |
+|---|---:|---:|---:|---:|
+| Raw records / 原记录 | 10 | 2 | 10 | 2 |
+| Same records plus computed demand and capacity / 同题补充待办和产能 | 12 | 0 | 12 | 0 |
+
+Each of 12 pairs changes one input enough to flip the reference verdict. Neither run passed both sides of any pair. Always predicting ALERT also scores 12/24. These are projected capacity gaps under a fixed seven-day rule. The study did not track actual delays.
+
+12 对预警案例各改一个条件，参考结论都应翻转，两轮都没有完整答对任何一对。始终报警也能得到 12/24。按近七个完整自然日的首交速度估算容量，只比较预计缺口，未跟踪实际逾期。
+
+Run `python3 -B evaluate_model.py --check` in Delivery Flow to [recompute grades](https://github.com/Rita020903/Delivery-Flow/blob/main/evaluate_model.py) without downloading the model. 可在项目根目录离线复算。
+
 ### Cost Intelligence · Local model evaluation / 本机模型评测
 
 [Replay a follow-up](https://rita020903.github.io/Cost-Intelligence/docs/study.html?lang=en#H16) · [逐题回放](https://rita020903.github.io/Cost-Intelligence/docs/study.html?lang=zh#H16) · [Report / 评测报告](https://github.com/Rita020903/Cost-Intelligence/blob/main/docs/model-evaluation.md) · [Run data / 逐题数据](https://github.com/Rita020903/Cost-Intelligence/blob/main/docs/qwen-local.json)
