@@ -9,7 +9,7 @@
 
 ## 旗舰项目
 
-[**AI QA Lab**](https://rita020903.github.io/Rita020903/?lang=zh#ai-qa-lab)　我核对了 **11 个语种、约 11.7 万个案例**的交付量。团队人工处理占比下降**约 20 个百分点**。 [补跑西语 ↗](https://rita020903.github.io/AI-QA-Lab/?lang=zh&tour=1) · [源码](https://github.com/Rita020903/AI-QA-Lab/blob/main/README.zh-CN.md)
+[**AI QA Lab**](https://rita020903.github.io/Rita020903/?lang=zh#ai-qa-lab)　我核对了 **11 个语种、约 11.7 万个案例**的交付量。团队人工处理占比下降**约 20 个百分点**。 [看 Qwen 的 144 条判定 ↗](https://rita020903.github.io/AI-QA-Lab/docs/study.html?lang=zh#ES-03-2-B) · [补跑西语 ↗](https://rita020903.github.io/AI-QA-Lab/?lang=zh&tour=1) · [源码](https://github.com/Rita020903/AI-QA-Lab/blob/main/README.zh-CN.md)
 
 [**Delivery Flow**](https://rita020903.github.io/Rita020903/?lang=zh#delivery-flow)　我独立开发采集和标注两套看板，项目涉及 **2 家供应商、约 300 名标注人员**。 [追踪 DF-0001 ↗](https://rita020903.github.io/Delivery-Flow/?lang=zh&tour=1) · [源码](https://github.com/Rita020903/Delivery-Flow/blob/main/README.zh-CN.md)
 
@@ -27,6 +27,8 @@
 
 ## 评测与实验
 
+**90.2% 的一致率掩盖了什么？** 我在本机用 Qwen2.5-1.5B-Instruct 评测六语种模拟译文。常规样例中与同版模拟人审一致 37/41，全部放行也能达到 35/41。把 72 对正误译文拆开测试，模型**漏放了 56 条错译**，包括全部条件变化和信息遗漏。我会保留人工放行。[查看分歧](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/ai-qa-lab) · [试试盲审](https://rita020903.github.io/AI-QA-Lab/docs/study.html?lang=zh&mode=blind)
+
 **研究助手什么时候该说「不知道」？** 我在本机用 8 道固定题评测 Qwen2.5-1.5B-Instruct，模型通过 5 道。两道切换上文的追问都答对了。我又用中英文各问了一次导读中没写的标注预算。模型两次都尝试作答，应用均拦截，两题都记为模型未通过。[查看四类题的结果](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/paper-radar)
 
 当论文不满足年份条件，或一句「它的成本」可能指多个项目时，产品该怎样回答？ [查看改进前后的对照](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/paper-radar/checks) · [复跑用例](https://github.com/Rita020903/Rita020903/blob/main/EVALUATIONS.md)
@@ -36,11 +38,13 @@
 <details>
 <summary><strong>AI QA Lab</strong> · 人机一致率有 89.7%，能发布新模型吗？</summary>
 
-上线前我会暂缓全量放行，补齐人审，另查英语误杀与漏放。申诉通过可以改变交付结果，原始人机分歧仍应留在评测里。
+**Qwen 本机实测**　西语译文保留了车票，却漏掉了护照。模型两版都判通过。另有一人复核了四条英文，三条与模型有分歧，其中两条模型与预设参照一致。我把三方原判并列保留。[逐条看人工复核](https://rita020903.github.io/AI-QA-Lab/docs/study.html?lang=zh&mode=review) · [模型评测报告](https://github.com/Rita020903/AI-QA-Lab/blob/main/docs/model-evaluation.md)
+
+**模拟 A/B 评审**　上线前我会暂缓全量放行，补齐人审，另查英语误杀与漏放。申诉通过可以改变交付结果，原始人机分歧仍应留在评测里。
 
 [![六语种覆盖矩阵中西班牙语有 8 张超时，旁边展示一张中西双语图稿。](https://rita020903.github.io/AI-QA-Lab/docs/screenshots/demo-zh-CN.jpg)](https://rita020903.github.io/AI-QA-Lab/?lang=zh&tour=1)
 
-补跑西班牙语前，B 有 26/29 张与人工一致。补跑新增 6 张可比图稿，B 的一致率变成 32/35，即 91.4%。两次的样本不同。单看同一组 5 张英语图稿，A 有 4 张与人工一致，B 只有 3 张。检查 EN-01 和 EN-02，记录放行还需要哪些证据。
+补跑西班牙语前，B 有 26/29 张与模拟人审一致。补跑新增 6 张可比图稿，B 的一致率变成 32/35，即 91.4%。两次的样本不同。单看同一组 5 张英语图稿，A 有 4 张与人工一致，B 只有 3 张。检查 EN-01 和 EN-02，记录放行还需要哪些证据。
 
 [案例详解](https://rita020903.github.io/Rita020903/?lang=zh#ai-qa-lab) · [复测示例](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/ai-qa-lab) · [测试代码](https://github.com/Rita020903/AI-QA-Lab/blob/main/tests/test_release.py)
 
