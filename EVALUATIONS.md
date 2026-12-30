@@ -15,6 +15,22 @@
 | [AI QA Lab](https://github.com/Rita020903/AI-QA-Lab/blob/main/tests/test_release.py) | New | 5/5 | Preserve the reviewed sample, reject stale decisions, constrain pilots and test the sample retry and the in-memory API. 保留评审依据，防止过期决策，验证试点范围和补跑。 |
 | [Delivery Flow](https://github.com/Rita020903/Delivery-Flow/blob/main/tests/test_capacity.py) | New | 4/4 | Compare capacity, daily targets and extensions, handle missing history, preserve dates. 对比共享与筛选产能，检查缺历史和顺延边界，确保模拟不写回。 |
 
+### AI QA Lab · Local model evaluation / 本机模型评测
+
+I ran Qwen2.5-1.5B-Instruct (4-bit) on 144 synthetic translations in six languages. Each prompt contained a single Chinese source and candidate translation. The model saw no alternative or label. 仅评测图稿中的文字，不涉及图像识别、公司样本或工作台模拟模型 A/B。下列样本互有重叠，分别报告。
+
+| Scope · 范围 | Result · 结果 | Interpretation · 解读 |
+| --- | --- | --- |
+| Regular simulated reviews / 常规同版模拟人审 | 37/41 matched | Always passing would score 35/41. 6 条应拒中只拦下 2 条。 |
+| Targeted simulated reviews / 专项同版模拟人审 | 14/20 matched | Always passing would score 13/20. 7 条应拒中只拦下 1 条。 |
+| Matched translations / 正误译文对照 | 88/144 matched · 16/72 pairs fully correct | All 72 faithful translations passed, along with 56 flawed ones. 8 条条件变化和 6 条信息遗漏全部漏放。 |
+| Rule order / 交换提示规则顺序 | 4/144 changed | I kept the original result as primary. 相同输入仅换两句规则的顺序，另有 4 条改判。 |
+| One reviewer / 匿名人工复核 | 1/4 matched | Four English items, with a possible example-order effect. 题面带示例，可能影响选择。三处分歧未仲裁。 |
+
+A high share of faithful translations can mask missed errors. I would keep manual sign-off and test omissions and conditions on unseen, independently labeled examples. 这组结果不能推算线上表现或给语种能力排名。下一轮优先复核并列清单、条件与方向。
+
+[Explore disagreements](https://rita020903.github.io/AI-QA-Lab/docs/study.html?lang=en) · [三方对照](https://rita020903.github.io/AI-QA-Lab/docs/study.html?lang=zh&mode=review) · [Report and reproduction / 评测与复算](https://github.com/Rita020903/AI-QA-Lab/blob/main/docs/model-evaluation.md) · [Individual predictions / 逐题记录](https://github.com/Rita020903/AI-QA-Lab/blob/main/docs/qwen-local.json)
+
 ### Paper Radar · Local model evaluation / 本机模型评测
 
 I ran Qwen2.5-1.5B-Instruct (4-bit) locally once on eight fixed questions. **5/8 passed.** Both unsupported answers count as model failures even though the app blocked them. The live demo searches arXiv records through DataCite and retrieves quotes from abstracts in the browser. It runs without a hosted model.
