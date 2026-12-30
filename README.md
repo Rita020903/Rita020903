@@ -11,7 +11,7 @@ I study data science at Xi’an Jiaotong-Liverpool University. I build research 
 
 [**AI QA Lab**](https://rita020903.github.io/Rita020903/#ai-qa-lab)　I checked delivery totals for **about 117,000 cases** across **11 languages**. The team’s manual processing share fell by about **20 percentage points**. [Review 144 Qwen decisions ↗](https://rita020903.github.io/AI-QA-Lab/docs/study.html?lang=en#ES-03-2-B) · [Retry Spanish ↗](https://rita020903.github.io/AI-QA-Lab/?lang=en&tour=1) · [Code](https://github.com/Rita020903/AI-QA-Lab)
 
-[**Delivery Flow**](https://rita020903.github.io/Rita020903/#delivery-flow)　I built two dashboards for a program with **2 suppliers** and about **300 annotators**. [Trace DF-0001 ↗](https://rita020903.github.io/Delivery-Flow/?lang=en&tour=1) · [Code](https://github.com/Rita020903/Delivery-Flow)
+[**Delivery Flow**](https://rita020903.github.io/Rita020903/#delivery-flow)　I built two dashboards for a program with **2 suppliers** and about **300 annotators**. [Qwen risk study](https://rita020903.github.io/Rita020903/#evaluations/delivery-flow) · [Trace DF-0001 ↗](https://rita020903.github.io/Delivery-Flow/?lang=en&tour=1) · [Code](https://github.com/Rita020903/Delivery-Flow)
 
 [**Cost Intelligence**](https://rita020903.github.io/Rita020903/#cost-intelligence)　I built v0–v2 for **20 projects** and later reconciled **35 control totals**. [Qwen study](https://rita020903.github.io/Rita020903/#evaluations/cost-intelligence) · [Trace costs ↗](https://rita020903.github.io/Cost-Intelligence/?lang=en&tour=1) · [Code](https://github.com/Rita020903/Cost-Intelligence)
 
@@ -28,6 +28,8 @@ I rebuilt each demo using fictional data or public research. Internship figures 
 ## Evaluations & experiments
 
 **What can 90.2% agreement hide?** I ran Qwen2.5-1.5B-Instruct locally on synthetic translations in six languages. It matched 37 of 41 regular simulated reviews. Approving everything would match 35. On 72 pairs of faithful and altered translations, it missed **56 of 72 errors**, including every omission and changed condition. I’d keep human sign-off. [Inspect the evidence](https://rita020903.github.io/Rita020903/#evaluations/ai-qa-lab) · [Try blind review](https://rita020903.github.io/AI-QA-Lab/docs/study.html?lang=en&mode=blind)
+
+**What did zero missed warnings cost?** In 24 simulated delivery decisions, local Qwen missed two projected shortfalls and raised ten false alarms. Given calculated demand and capacity, it flagged every case. Both runs scored **12/24**. I kept the alert rule in code so reviewers can inspect the clips behind each warning. [Replay both misses](https://rita020903.github.io/Delivery-Flow/docs/study.html?lang=en&group=risk&result=missed) · [Compare runs](https://rita020903.github.io/Rita020903/#evaluations/delivery-flow)
 
 **“And last month?”** Qwen read October’s $23,500 correctly, then answered UNKNOWN. Naming the project and month in a fresh chat recovered $18,100. My local test on a synthetic ledger yielded **5/40** strict passes in Chinese, including **2/12** follow-ups. Standalone controls scored **3/12**. I keep calculations in code and display the active filters. [Replay the chat](https://rita020903.github.io/Cost-Intelligence/docs/study.html?lang=en#H16) · [Explore results](https://rita020903.github.io/Rita020903/#evaluations/cost-intelligence)
 
@@ -56,6 +58,8 @@ Before retrying Spanish, B agrees with simulated reviewers on 26 of 29 shared si
 <summary><strong>Delivery Flow</strong> · A corrected video scores 100%. Is it ready for payment?</summary>
 
 Suppliers managed their own staff. I built both dashboards end to end, traced mistranslations across batches and synchronized scene totals for reconciliation.
+
+**Local Qwen study.** The model passed 20 of 48 Chinese prompts across progress (2/12), risk (12/24) and attribution (6/12). Nine clips were due in three days. The full team could handle 12 and the assigned group could handle zero at its recent pace. Qwen cleared both scenarios. [Compare capacity](https://rita020903.github.io/Delivery-Flow/docs/study.html?lang=en#R16) · [Model report](https://github.com/Rita020903/Delivery-Flow/blob/main/docs/model-evaluation.md)
 
 [![Six delivery stages, the annotation queue and the three storyboard frames for DF-0001.](https://rita020903.github.io/Delivery-Flow/docs/screenshots/demo-en.jpg)](https://rita020903.github.io/Delivery-Flow/?lang=en&tour=1)
 
