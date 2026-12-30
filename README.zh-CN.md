@@ -19,7 +19,7 @@
 
 ## 更多作品
 
-[**Listening Lab**](https://rita020903.github.io/Rita020903/?lang=zh#listening-lab)　核对漏读的台词，切换教材版本，按角色导出录音。 [试听对白 ↗](https://rita020903.github.io/Listening-Lab/?lang=zh&tour=1) · [源码](https://github.com/Rita020903/Listening-Lab/blob/main/README.zh-CN.md)
+[**Listening Lab**](https://rita020903.github.io/Rita020903/?lang=zh#listening-lab)　核对漏读的台词，切换教材版本，按角色导出录音。 [Qwen 实测](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/listening-lab) · [试听对白 ↗](https://rita020903.github.io/Listening-Lab/?lang=zh&tour=1) · [源码](https://github.com/Rita020903/Listening-Lab/blob/main/README.zh-CN.md)
 
 [**Talent Match**](https://rita020903.github.io/Rita020903/?lang=zh#talent-match)　把候选人的实际贡献与同事的职责分开核对，再生成推荐理由。 [Qwen 实测](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/talent-match) · [对照简历 ↗](https://rita020903.github.io/Talent-Match/?lang=zh&tour=1) · [源码](https://github.com/Rita020903/Talent-Match/blob/main/README.zh-CN.md)
 
@@ -32,6 +32,8 @@
 **零漏报的代价是什么？** 我在本机给 Qwen 出了 24 道模拟交付预警题。模型漏掉 2 个预计缺口，还发出 10 次误报。把程序算好的待办和产能给它，24 题全部报警。两轮都只答对 **12/24**。看板用程序触发预警，让复核人检查具体卡点。[查看两次漏报](https://rita020903.github.io/Delivery-Flow/docs/study.html?lang=zh&group=risk&result=missed) · [对照实验](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/delivery-flow)
 
 **「上月呢？」** Qwen 答对了 10 月的 23,500 美元，追问上月却答 UNKNOWN。开新对话写明项目和月份后，它答对了 18,100。我用模拟账本在本机测了 40 道中文题，严格通过 **5/40**，其中追问 **2/12**。独立重问单计 **3/12**。看板用程序计算并显示查账范围。[回放这段对话](https://rita020903.github.io/Cost-Intelligence/docs/study.html?lang=zh#H16) · [查看评分](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/cost-intelligence)
+
+**Mia 的声音去哪了？** 两版录音都有相同的四句台词，时长只差 **11 毫秒**。Qwen 把 Mia 的台词交给 Leo，下一句又由 Leo 自己回应。我用 24 页模拟教材实测，模型选中 **61/73** 句应读台词，单独测试角色时答对 **65/73** 句。[对照两版分轨](https://rita020903.github.io/Listening-Lab/docs/study.html?lang=zh#H05) · [追查漏读](https://rita020903.github.io/Listening-Lab/docs/study.html?lang=zh&result=missed#M04)
 
 **谁在维护 SQL 周报？** 本机 Qwen 首轮把 44 条虚构履历判断全部标为有据，答对 **22/44**。改写提示后，同题复测答对 **40/44**，却漏掉两条有据经历，其中一条把 Excel 日报和 SQL 周报写在一起。我会把待核实的原句留给招聘人员追问。[查看两条漏判](https://rita020903.github.io/Talent-Match/docs/study.html?lang=zh&group=screen&result=reverse_missed) · [对比两轮结果](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/talent-match)
 
@@ -106,11 +108,13 @@ DF-0001 的纸星在左格，译文却写了右格。修订后该行待复验，
 
 我用 Coze 处理多版本教材。公开版重新设计了台词编辑、语音分流和音频生成，使用虚构的课文。
 
+**从文稿到录音。** 我用本机语音引擎分别合成参考稿和 Qwen 生成的文稿。模型稿的 22 份录音全部通过文件检查，只有 **4 份**的台词和角色与参考稿完全一致。其中一段独白只有「Listen again」进入了录音，另外两句的角色栏都填了行号。遇到无效角色，我会先让编辑核对再合成。[回放这段独白](https://rita020903.github.io/Listening-Lab/docs/study.html?lang=zh#O02)
+
 [![Mia 和 Leo 的分轨、五句台词和各自的声线设置。](https://rita020903.github.io/Listening-Lab/docs/screenshots/demo-zh-CN.jpg)](https://rita020903.github.io/Listening-Lab/?lang=zh&tour=1)
 
 在 Harbor 7 里连播 At the library，Mia 和 Leo 约放学后见面。切换到 Meadow 7，同名课文里 Jo 向 Pat 借鸟类图鉴。点编号试听单句，调整角色声线和语速，再生成整课录音、角色分轨和字幕。
 
-[案例详解](https://rita020903.github.io/Rita020903/?lang=zh#listening-lab) · [复测示例](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/listening-lab) · [测试代码](https://github.com/Rita020903/Listening-Lab/blob/main/tests/test_pipeline.py)
+[案例详解](https://rita020903.github.io/Rita020903/?lang=zh#listening-lab) · [评测报告](https://github.com/Rita020903/Listening-Lab/blob/main/docs/model-evaluation.md#中文) · [应用回归测试](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/listening-lab/checks) · [测试代码](https://github.com/Rita020903/Listening-Lab/blob/main/tests/test_pipeline.py)
 
 </details>
 
