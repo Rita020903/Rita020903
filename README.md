@@ -19,7 +19,7 @@ I study data science at Xi’an Jiaotong-Liverpool University. I build research 
 
 ## More projects
 
-[**Listening Lab**](https://rita020903.github.io/Rita020903/#listening-lab)　Review a missing line, switch textbook editions and export audio by speaker. [Play a dialogue ↗](https://rita020903.github.io/Listening-Lab/?lang=en&tour=1) · [Code](https://github.com/Rita020903/Listening-Lab)
+[**Listening Lab**](https://rita020903.github.io/Rita020903/#listening-lab)　Review a missing line, switch textbook editions and export audio by speaker. [Qwen study](https://rita020903.github.io/Rita020903/#evaluations/listening-lab) · [Play a dialogue ↗](https://rita020903.github.io/Listening-Lab/?lang=en&tour=1) · [Code](https://github.com/Rita020903/Listening-Lab)
 
 [**Talent Match**](https://rita020903.github.io/Rita020903/#talent-match)　Check who did the work before drafting a recommendation. [Qwen study](https://rita020903.github.io/Rita020903/#evaluations/talent-match) · [Compare résumés ↗](https://rita020903.github.io/Talent-Match/?lang=en&tour=1) · [Code](https://github.com/Rita020903/Talent-Match)
 
@@ -32,6 +32,8 @@ I rebuilt each demo using fictional data or public research. Internship figures 
 **What did zero missed warnings cost?** In 24 simulated delivery decisions, local Qwen missed two projected shortfalls and raised ten false alarms. Given calculated demand and capacity, it flagged every case. Both runs scored **12/24**. I kept the alert rule in code so reviewers can inspect the clips behind each warning. [Replay both misses](https://rita020903.github.io/Delivery-Flow/docs/study.html?lang=en&group=risk&result=missed) · [Compare runs](https://rita020903.github.io/Rita020903/#evaluations/delivery-flow)
 
 **“And last month?”** Qwen read October’s $23,500 correctly, then answered UNKNOWN. Naming the project and month in a fresh chat recovered $18,100. My local test on a synthetic ledger yielded **5/40** strict passes in Chinese, including **2/12** follow-ups. Standalone controls scored **3/12**. I keep calculations in code and display the active filters. [Replay the chat](https://rita020903.github.io/Cost-Intelligence/docs/study.html?lang=en#H16) · [Explore results](https://rita020903.github.io/Rita020903/#evaluations/cost-intelligence)
+
+**Where did Mia’s voice go?** Both recordings had the same four lines and differed by just **11 ms**. Qwen gave Mia’s line to Leo, who then answered himself. Across 24 fictional textbook pages, Qwen selected **61/73** intended lines and assigned the right speaker to **65/73** lines when tested separately. [Compare the tracks](https://rita020903.github.io/Listening-Lab/docs/study.html?lang=en#H05) · [Trace the missed lines](https://rita020903.github.io/Listening-Lab/docs/study.html?lang=en&result=missed#M04)
 
 **Whose weekly report was it?** Local Qwen marked every fictional résumé claim as supported, scoring **22/44**. Rewording the prompt yielded **40/44** on the same questions but missed two documented duties. One writer listed daily Excel and weekly SQL reports together. I keep uncertain claims visible for follow-up. [Read both misses](https://rita020903.github.io/Talent-Match/docs/study.html?lang=en&group=screen&result=reverse_missed) · [Compare runs](https://rita020903.github.io/Rita020903/#evaluations/talent-match)
 
@@ -106,11 +108,13 @@ I built a daily digest for data collectors, processors and buyers. Later I added
 
 I used Coze to process multiple textbook editions. I designed the script editor, speaker routing and audio generation for the public rebuild with fictional lessons.
 
+**From script to audio.** I used a local speech engine to render both the reference and Qwen scripts. All 22 model recordings passed file checks. Only **4/22** matched every intended line and speaker. On one page the model returned line numbers as speaker labels twice, leaving only “Listen again.” I’d pause for review whenever a voice label is invalid. [Check the monologue](https://rita020903.github.io/Listening-Lab/docs/study.html?lang=en#O02)
+
 [![Mia and Leo have separate tracks above the five-line script and per-speaker voice controls.](https://rita020903.github.io/Listening-Lab/docs/screenshots/demo-en.jpg)](https://rita020903.github.io/Listening-Lab/?lang=en&tour=1)
 
 Play At the library in Harbor 7. Mia and Leo arrange to meet after class. Switch to Meadow 7 and the same title now opens Jo and Pat’s conversation about a bird guide. Preview a line, adjust a speaker’s voice and speed, then generate the full recording, separate tracks and subtitles.
 
-[Case study](https://rita020903.github.io/Rita020903/#listening-lab) · [Experiment](https://rita020903.github.io/Rita020903/#evaluations/listening-lab) · [Tests](https://github.com/Rita020903/Listening-Lab/blob/main/tests/test_pipeline.py)
+[Case study](https://rita020903.github.io/Rita020903/#listening-lab) · [Model report](https://github.com/Rita020903/Listening-Lab/blob/main/docs/model-evaluation.md) · [App checks](https://rita020903.github.io/Rita020903/#evaluations/listening-lab/checks) · [Tests](https://github.com/Rita020903/Listening-Lab/blob/main/tests/test_pipeline.py)
 
 </details>
 
