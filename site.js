@@ -271,7 +271,7 @@ function projectCard(p){
       <div class="cardIndex">0${i+1} &nbsp; / &nbsp; ${say(p.focus)}</div>
       <h3>${p.title} ${icon('next')}</h3>
     </a>
-    <p>${say(p.highlight)}${p.id==='talent-match'?' '+arrow(t('Qwen study','Qwen 实测'),'#evaluations/talent-match','blue'):''}</p>
+    <p>${say(p.highlight)}${p.flagship?'':' '+arrow(t('Qwen study','Qwen 实测'),'#evaluations/'+p.id,'blue')}</p>
     ${p.flagship?`<div class="cardFact">${p.id==='ai-qa-lab'?say(workFacts[i]):arrow(say(workFacts[i]),'#evaluations/'+p.id)}</div>`:''}
     <div class="cardlinks"><a href="#${p.id}" aria-label="${p.title} · ${t('Case study','案例详解')}">${t('Case study','案例详解')}</a>
       ${p.id==='ai-qa-lab'?arrow(t('Inspect Qwen','看实测分歧'),qaStudy('#ES-03-2-B'),'tour'):demoLink(p,'','tour')}
@@ -462,6 +462,41 @@ function talentResults(){
     <div class="cases">${arrow(t('Both missed skills','两条漏判'),talentStudy('&group=screen&result=reverse_missed'))}${arrow(t('First-run overclaims','首轮匹配误判'),talentStudy('&group=match&result=overclaim'))}${arrow(t('Read the drafts','查看推荐稿'),talentStudy('&group=reason'))}${arrow(t('Model report','完整报告'),talentReport())}</div>
   </div>`;
 }
+const listeningStudy = (id,filter='') => base+'Listening-Lab/docs/study.html'+t('?lang=en','?lang=zh')+(filter?'&result='+filter:'')+'#'+id;
+const listeningReport = () => github+'Listening-Lab/blob/main/docs/model-evaluation.md'+t('','#中文');
+const listeningSlices = [
+  ['Lines kept','台词召回','61/73','M04',
+    'Qwen selected only the final turn of a four-line conversation in Meadow 7. Tested separately, it got all four speaker assignments right. Across the three editions it skipped 12 lines and included 20 extras.',
+    'Meadow 7 里有段四句对话，模型只选了最后一句。逐句问该由谁读，它却四句全答对。三版教材共漏选 12 句，误收 20 句。'],
+  ['Speakers','角色判对','65/73','H05',
+    'Mia says “Leo, we can rest here.” Qwen assigned it to Leo, who then replies “I would like that.” Across all 73 intended lines, including skipped ones, Qwen chose the wrong speaker three times and returned five unusable labels.',
+    'Mia 说「Leo, we can rest here.」模型把这句交给 Leo，下一句「I would like that.」还是 Leo 读。单独测试全部 73 句应读台词，包括漏选的句子，模型分错 3 句，另有 5 句没返回有效角色。'],
+  ['Page plans','整页一致','5/24','O08',
+    'Four scripts matched every line and speaker. One page correctly stayed silent after the parser filtered out structural markers. On the other two pages without scripts, Qwen picked exercises. In Orbit 8, Nora reads both a question and its answer.',
+    '4 页的台词和角色完全一致，另有 1 页空稿在程序过滤版式标记后正确留空。其余 2 页空稿都误收了练习。Orbit 8 里，Nora 把问题和答案都读了出来。'],
+  ['Script match','录音与稿件一致','4/22','O02',
+    'All 22 model recordings passed file checks. Only four matched the reference scripts and speakers. On one page all three spoken lines were selected, but two speaker replies were line numbers. Only “Listen again.” made it into the recording.',
+    '模型稿生成的 22 份录音均通过文件检查，只有 4 份台词和角色完全符合参考稿。其中一页独白选全了三句，但模型两次把行号当作角色，录音里只剩一句「Listen again.」']
+];
+let listeningSlice=1;
+function listeningEvidence(){
+  const [,,,id,en,cn]=listeningSlices[listeningSlice];
+  return t(en,cn)+' '+arrow(t('Check the script','对照原稿')+' · '+id,listeningStudy(id),'blue');
+}
+function listeningResults(){
+  return `<div class="modelResults">
+    <div class="trialTop"><span class="eyebrow">${t('Listening Lab · Local Qwen evaluation','Listening Lab · Qwen 本机实测')}</span>
+      <span class="trialCount">${t('3 editions · 24 fictional pages','3 版模拟教材 · 24 页')}</span></div>
+    <h3>${t('Four lines, just 11 ms shorter. Where did Mia’s voice go?','四句台词都在，录音只短了 11 毫秒。Mia 的声音去哪了？')}</h3>
+    <p>${t('I used Qwen2.5-1.5B-Instruct to select lines and assign speakers. In one Harbor 7 scene, the reference recording lasted 7.539 seconds and had three speaker tracks. The model version lasted 7.528 seconds and had just two. I check who speaks each line before export.', '我用 Qwen2.5-1.5B-Instruct 选出台词、分配角色。Harbor 7 这段对话的参考录音长 7.539 秒，模型稿录音长 7.528 秒，角色分轨却从三条变成两条。导出前要逐句核对发言人。')}</p>
+    <div class="modelScores" role="group" aria-label="${t('Select a listening result','选择听力评测结果')}">
+      ${listeningSlices.map(([en,cn,score],i)=>`<button type="button" data-listening-slice="${i}" aria-controls="trialEvidence" aria-pressed="${i===listeningSlice}">${t(en,cn)} <b>${score}</b></button>`).join('')}
+    </div>
+    <p id="trialEvidence" aria-live="polite" aria-atomic="true">${listeningEvidence()}</p>
+    <p class="trialNote">${t('Across all 73 intended lines, 54 reached the right voice. A local speech engine rendered both versions. Pronunciation and pacing still need a listener.', '73 句应读台词里，54 句最终进入正确声轨。两版录音都用本机语音引擎合成。发音和节奏仍需人工试听。')}</p>
+    <div class="cases">${arrow(t('Skipped lines','漏读案例'),listeningStudy('M04','missed'))}${arrow(t('Speaker errors','角色分歧'),listeningStudy('H05','role'))}${arrow(t('Extra lines','多读案例'),listeningStudy('O08','extra'))}${arrow(t('Model report','完整报告'),listeningReport())}</div>
+  </div>`;
+}
 function evaluationPanel(){
   const list=(window.EVALUATIONS || []).filter(entry=>work.some(p=>p.id===entry.id));
   const requested=location.hash.split('/')[1];
@@ -484,6 +519,7 @@ function evaluationPanel(){
     'paper-radar':[paperResults,t('Separate app checks · Date filters and missing evidence','单独查看应用回归测试 · 年份筛选与缺失证据')],
     'ai-qa-lab':[qaResults,t('See the separate A/B release simulation','另看模拟 A/B 上线评审')],
     'cost-intelligence':[costResults,t('Separate app checks · Project selection and clarification','另看应用回归测试 · 项目选择与澄清')],
+    'listening-lab':[listeningResults,t('Separate app checks · Instruction or spoken line?','另看应用回归测试 · 课堂指令还是独白？')],
     'talent-match':[talentResults,t('Separate app checks · Who maintained the report?','另看应用回归测试 · 谁维护了周报？')],
     'delivery-flow':[deliveryResults,t('Separate app checks · Batch and shared capacity','另看应用回归测试 · 单批与共享产能')]
   };
@@ -575,12 +611,13 @@ function experiencePage() {
 function casePage(p) {
   const i=work.indexOf(p), next=work[(i+1)%work.length];
   const replayLink={
+    'listening-lab':()=>arrow(t('Replay Qwen','回放 Qwen 评测'),listeningStudy('H05'),'secondary'),
     'talent-match':()=>arrow(t('Replay Qwen','回放 Qwen 评测'),talentStudy('#S08'),'secondary'),
     'delivery-flow':()=>arrow(t('Replay Qwen','回放 Qwen 评测'),deliveryStudy('#R16'),'secondary'),
     'cost-intelligence':()=>arrow(t('Replay Qwen','回放 Qwen 评测'),costStudy('#H16'),'secondary'),
     'paper-radar':()=>arrow(t('Model report','评测报告'),modelReport,'secondary')
   };
-  const results={'ai-qa-lab':qaResults,'delivery-flow':deliveryResults,'cost-intelligence':costResults,'talent-match':talentResults}[p.id];
+  const results={'ai-qa-lab':qaResults,'delivery-flow':deliveryResults,'cost-intelligence':costResults,'listening-lab':listeningResults,'talent-match':talentResults}[p.id];
   return `<article class="wrap narrow story" data-case="${i}"><div class="bar tools"><a href="#work">${icon('back')} ${t('All projects','全部作品')}</a><span>${p.flagship?t('Flagship project','旗舰项目'):t('More projects','更多作品')} · 0${i+1} / 06</span></div>
     <div class="caseIntro" data-world="${i}"><div><div class="kicker">${say(sectors[i])} · ${say(p.field)}</div><h1>${p.title}</h1><p class="lead">${say(work[i].practice)}</p>
     <div class="buttons">${i===0?arrow(t('Inspect Qwen','看实测分歧'),qaStudy('#ES-03-2-B'),'primary')+demoLink(p,'','secondary'):demoLink(p,'','primary')}${i===0?'':replayLink[p.id]?.()||arrow(t('Start fresh','从头体验'),freshDemo(p),'secondary')}${arrow(t('Source code','源码与说明'),source(p),'plain')}</div>
@@ -632,6 +669,12 @@ document.addEventListener('click',e=>{
       else if(paths.some(([key])=>link.hash==='#'+key)) $('work')?.scrollIntoView();
       else if(link.hash.startsWith('#evaluations')) $('evaluations')?.scrollIntoView();
     }
+    return;
+  }
+  if(el.hasAttribute('data-listening-slice')){
+    listeningSlice=Number(el.dataset.listeningSlice);
+    document.querySelectorAll('[data-listening-slice]').forEach(b=>b.setAttribute('aria-pressed',String(b===el)));
+    $('trialEvidence').innerHTML=listeningEvidence();
     return;
   }
   if(el.hasAttribute('data-talent-slice')){
