@@ -94,7 +94,7 @@ const work = [
     id: 'talent-match', repo: 'Talent-Match', title: 'Talent Match', test: 'test_agent', flagship: false,
     field: ['Recruiting agent', '招聘辅助 Agent'],
     focus: ['Résumé evidence', '简历证据核对'],
-    highlight: ["Whose SQL report was it? Check the candidate’s role against the original wording before drafting an interview question.", "周报到底由谁维护？把简历里的本人职责和团队分工分开核对，再生成有针对性的面试追问。"],
+    highlight: ["Who maintained the weekly SQL report? See how Qwen missed documented work and credited a writer for a colleague’s report.", "谁在维护 SQL 周报？看 Qwen 怎样漏掉本人做过的工作，又把同事的经历写进推荐稿。"],
     practice: ['I helped recruiters at a home robotics company match résumés to business roles. My public recruiting agent links each recommendation and interview question to a candidate’s own words.', '我协助家用机器人公司的招聘团队匹配职能岗简历。公开版招聘 Agent 把推荐理由和面试追问关联到候选人简历中的原句。'],
     action: ['Compare résumés', '对照简历'],
     alt: ['Three fictional résumés with the relevant verbs highlighted, evidence labels and different interview questions.', '三份模拟简历并排显示原句、高亮动词、证据状态和面试追问。'],
