@@ -31,6 +31,26 @@ A high share of faithful translations can mask missed errors. I would keep manua
 
 [Explore disagreements](https://rita020903.github.io/AI-QA-Lab/docs/study.html?lang=en) · [三方对照](https://rita020903.github.io/AI-QA-Lab/docs/study.html?lang=zh&mode=review) · [Report and reproduction / 评测与复算](https://github.com/Rita020903/AI-QA-Lab/blob/main/docs/model-evaluation.md) · [Individual predictions / 逐题记录](https://github.com/Rita020903/AI-QA-Lab/blob/main/docs/qwen-local.json)
 
+### Cost Intelligence · Local model evaluation / 本机模型评测
+
+[Replay a follow-up](https://rita020903.github.io/Cost-Intelligence/docs/study.html?lang=en#H16) · [逐题回放](https://rita020903.github.io/Cost-Intelligence/docs/study.html?lang=zh#H16) · [Report / 评测报告](https://github.com/Rita020903/Cost-Intelligence/blob/main/docs/model-evaluation.md) · [Run data / 逐题数据](https://github.com/Rita020903/Cost-Intelligence/blob/main/docs/qwen-local.json)
+
+Qwen2.5-1.5B-Instruct (4-bit) saw fictional ledger excerpts and formulas in Chinese, without a calculator or database. I scored 40 prompts and 12 separate controls. The four app checks above use the demo’s own logic. 本机模型只读模拟账本和公式。40 道主测、12 道独立对照和上面 4 道应用回归测试分别统计。
+
+| Task / 任务 | Strict passes / 严格通过 | What happened / 观察 |
+|---|---:|---|
+| Cost / 成本分析 | 0/12 | A recorded zero became UNKNOWN and a subtotal became a total. 明确的零值被当成缺数，缺机器费的小计又被当成完整总额。 |
+| Attribution / 异常归因 | 3/12 | Qwen found the largest expense increase but missed both month-over-month and budget gaps. 找对增长金额最大的分项，却算错环比和预算差。 |
+| Four chats / 四段对话 | 2/16 | Opening turns 0/4, follow-ups 2/12. 首问 0/4，保留模型原话的追问 2/12。 |
+| Main / 主测合计 | **5/40** | 14 unnecessary UNKNOWN replies, 11 wrong numbers, 10 invalid formats. 14 次无须拒答，11 次报错数字，10 次格式不合规。 |
+| Separate controls / 独立对照 | **3/12** | Same ledger, fresh chat, explicit scope. 同一账本，独立重问并写明条件。 |
+
+Only two pairs passed solely in a fresh chat. One passed only in context, one passed both ways and eight failed both. Wording and history both change. In H16 the previous answer was correct, yet the model needed the explicit question to recover September’s $18,100 in this run. I would compute amounts in code and show the selected scope.
+
+12 对中，仅独立重问通过 2 对，仅追问通过 1 对，两种都通过 1 对，均未通过 8 对。H16 上一轮已答对 10 月金额，追问「上月呢」仍答 UNKNOWN，独立重问答对 9 月的 18,100 美元。措辞与对话历史同时改变，无法单独归因于记忆。产品里用程序算账，明确展示筛选范围。
+
+Run `python3 -B evaluate_model.py --check` in Cost Intelligence to rescore saved outputs. 在成本项目根目录可离线复算。The [runner](https://github.com/Rita020903/Cost-Intelligence/blob/main/evaluate_model.py) keeps the checkpoint and prompt fixed.
+
 ### Paper Radar · Local model evaluation / 本机模型评测
 
 I ran Qwen2.5-1.5B-Instruct (4-bit) locally once on eight fixed questions. **5/8 passed.** Both unsupported answers count as model failures even though the app blocked them. The live demo searches arXiv records through DataCite and retrieves quotes from abstracts in the browser. It runs without a hosted model.
