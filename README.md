@@ -9,7 +9,7 @@ I study data science at Xi’an Jiaotong-Liverpool University. I build research 
 
 ## Flagship projects
 
-[**AI QA Lab**](https://rita020903.github.io/Rita020903/#ai-qa-lab)　I checked delivery totals for **about 117,000 cases** across **11 languages**. The team’s manual processing share fell by about **20 percentage points**. [Retry Spanish ↗](https://rita020903.github.io/AI-QA-Lab/?lang=en&tour=1) · [Code](https://github.com/Rita020903/AI-QA-Lab)
+[**AI QA Lab**](https://rita020903.github.io/Rita020903/#ai-qa-lab)　I checked delivery totals for **about 117,000 cases** across **11 languages**. The team’s manual processing share fell by about **20 percentage points**. [Review 144 Qwen decisions ↗](https://rita020903.github.io/AI-QA-Lab/docs/study.html?lang=en#ES-03-2-B) · [Retry Spanish ↗](https://rita020903.github.io/AI-QA-Lab/?lang=en&tour=1) · [Code](https://github.com/Rita020903/AI-QA-Lab)
 
 [**Delivery Flow**](https://rita020903.github.io/Rita020903/#delivery-flow)　I built two dashboards for a program with **2 suppliers** and about **300 annotators**. [Trace DF-0001 ↗](https://rita020903.github.io/Delivery-Flow/?lang=en&tour=1) · [Code](https://github.com/Rita020903/Delivery-Flow)
 
@@ -27,6 +27,8 @@ I rebuilt each demo using fictional data or public research. Internship figures 
 
 ## Evaluations & experiments
 
+**What can 90.2% agreement hide?** I ran Qwen2.5-1.5B-Instruct locally on synthetic translations in six languages. It matched 37 of 41 regular simulated reviews. Approving everything would match 35. On 72 pairs of faithful and altered translations, it missed **56 of 72 errors**, including every omission and changed condition. I’d keep human sign-off. [Inspect the evidence](https://rita020903.github.io/Rita020903/#evaluations/ai-qa-lab) · [Try blind review](https://rita020903.github.io/AI-QA-Lab/docs/study.html?lang=en&mode=blind)
+
 **When should a research agent say “I don’t know”?** I ran Qwen2.5-1.5B-Instruct locally on eight fixed questions. It passed five, including both follow-ups where I changed the prior turn. It tried to answer two budget questions the notes couldn’t support. The app blocked both answers. I scored both as model failures. [Explore all four test categories](https://rita020903.github.io/Rita020903/#evaluations/paper-radar)
 
 I also checked how the apps handle papers outside a date range and ambiguous references to a project’s cost. [See the before and after](https://rita020903.github.io/Rita020903/#evaluations/paper-radar/checks) · [Reproduce the checks](https://github.com/Rita020903/Rita020903/blob/main/EVALUATIONS.md)
@@ -36,11 +38,13 @@ I also checked how the apps handle papers outside a date range and ambiguous ref
 <details>
 <summary><strong>AI QA Lab</strong> · Would you ship a model with 89.7% reviewer agreement?</summary>
 
-I would pause a full release, complete the missing reviews and investigate both English regressions. A successful appeal can change delivery without rewriting the original model evaluation.
+**Local Qwen study.** A Spanish translation kept the ticket but dropped the passport. Qwen passed both versions. In a separate four-item English review, one reader and Qwen disagreed three times. The preset label sided with the model in two of those cases. I kept all three judgments visible. [Compare the four decisions](https://rita020903.github.io/AI-QA-Lab/docs/study.html?lang=en&mode=review) · [Model report](https://github.com/Rita020903/AI-QA-Lab/blob/main/docs/model-evaluation.md)
+
+**Simulated A/B release.** I would pause a full release, complete the missing reviews and investigate both English regressions. A successful appeal can change delivery without rewriting the original model evaluation.
 
 [![A six-language coverage grid with eight Spanish timeouts next to the Chinese and Spanish versions of a sign.](https://rita020903.github.io/AI-QA-Lab/docs/screenshots/demo-en.jpg)](https://rita020903.github.io/AI-QA-Lab/?lang=en&tour=1)
 
-Before retrying Spanish, B agrees with reviewers on 26 of 29 shared signs. The retry adds six comparable signs. B now matches 32 of 35, or 91.4%. The sample changed. On the same five English signs, A matches four and B matches three. Inspect EN-01 and EN-02 and record what you need to verify before releasing.
+Before retrying Spanish, B agrees with simulated reviewers on 26 of 29 shared signs. The retry adds six comparable signs. B now matches 32 of 35, or 91.4%. The sample changed. On the same five English signs, A matches four and B matches three. Inspect EN-01 and EN-02 and record what you need to verify before releasing.
 
 [Case study](https://rita020903.github.io/Rita020903/#ai-qa-lab) · [Experiment](https://rita020903.github.io/Rita020903/#evaluations/ai-qa-lab) · [Tests](https://github.com/Rita020903/AI-QA-Lab/blob/main/tests/test_release.py)
 
