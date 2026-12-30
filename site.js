@@ -272,7 +272,7 @@ function projectCard(p){
       <h3>${p.title} ${icon('next')}</h3>
     </a>
     <p>${say(p.highlight)}</p>
-    ${p.flagship?`<div class="cardFact">${p.id==='paper-radar'?arrow(say(workFacts[i]),'#evaluations/paper-radar'):say(workFacts[i])}</div>`:''}
+    ${p.flagship?`<div class="cardFact">${p.id==='cost-intelligence'?arrow(t('Qwen · 2/12 follow-ups passed','Qwen · 12 道追问通过 2 道'),'#evaluations/cost-intelligence'):p.id==='paper-radar'?arrow(say(workFacts[i]),'#evaluations/paper-radar'):say(workFacts[i])}</div>`:''}
     <div class="cardlinks"><a href="#${p.id}" aria-label="${p.title} · ${t('Case study','案例详解')}">${t('Case study','案例详解')}</a>
       ${p.id==='ai-qa-lab'?arrow(t('Inspect Qwen','看实测分歧'),qaStudy('#ES-03-2-B'),'tour'):demoLink(p,'','tour')}
     </div></article>`;
@@ -357,6 +357,41 @@ function qaResults(){
     <div class="cases">${arrow(t('Try blind review','试试盲审'),qaStudy('&mode=blind'))}${arrow(t('All translations','全部译文'),qaStudy())}${arrow(t('Model report','完整报告'),qaReport)}</div>
   </div>`;
 }
+const costStudy = (target='') => base+'Cost-Intelligence/docs/study.html'+t('?lang=en','?lang=zh')+target;
+const costReport = () => github+'Cost-Intelligence/blob/main/docs/model-evaluation.md'+t('','#中文');
+const costSlices = [
+  ['Cost analysis','成本分析','0/12','C01',
+   'The model reported $39,000, the invoice amount. The four cost components added up to $65,000. In a second case it reported a subtotal as complete despite a missing machine charge.',
+   '模型报了 39,000 美元，正好是结算单上的金额。四项成本实际合计 65,000 美元。换一笔缺机器费的账目，它又把小计当成了完整总额。'],
+  ['Attribution','异常归因','3/12','A09',
+   'For one project, the increase was $5,400 over September and $3,500 over forecast. Qwen gave $1,560 and $1,800. It did correctly flag that the ledger could not prove how much rush work cost.',
+   '同一项目比 9 月多花 5,400 美元，比当月预测多花 3,500 美元。模型分别答 1,560 和 1,800。另问加急费用时，它正确判断了证据不足。'],
+  ['Follow-ups','连续追问','2/12','H16',
+   'Qwen read October’s internal labor cost correctly at $23,500. Asked “And last month?”, it answered UNKNOWN. I started a fresh chat and named the project, month and expense. It returned the correct $18,100.',
+   '模型答对了晨星配音 10 月内部人力费 23,500 美元。追问「上月呢？」时，它答 UNKNOWN。在新对话里写明项目、月份和费用项，它答对了 18,100 美元。'],
+  ['Fresh chats','独立重问','3/12','H12',
+   'One follow-up returned October’s $36,000 for September’s $30,000. Only two pairs passed solely in a fresh chat. One passed only in context. Changing the wording and history together leaves the exact cause open.',
+   '有一轮沿用 9 月提问，模型却报了 10 月的 36,000 美元，9 月实际为 30,000 美元。12 对中，只有独立重问通过的有 2 对，只在原对话中通过的有 1 对。措辞和历史同时改变，无法单独确认原因。']
+];
+let costSlice=2;
+function costEvidence(){
+  const [,,,target,en,cn]=costSlices[costSlice];
+  return t(en,cn)+' '+arrow(t('Check the ledger','对照原始账目')+' · '+target,costStudy('#'+target),'blue');
+}
+function costResults(){
+  return `<div class="modelResults">
+    <div class="trialTop"><span class="eyebrow">${t('Cost Intelligence · Local Qwen evaluation','Cost Intelligence · Qwen 本机实测')}</span>
+      <span class="trialCount">${t('5/40 strict passes','严格通过 5/40')}</span></div>
+    <h3>${t('What gets lost in “And last month?”','一句「上月呢」，丢了什么？')}</h3>
+    <p>${t('I tested Qwen2.5-1.5B-Instruct on a synthetic ledger in Chinese. Of 40 responses, 14 said UNKNOWN when the answer was available, 11 gave a wrong number and 10 failed the format check. I keep calculations in code and show the selected project and month.', '我用模拟账本给 Qwen2.5-1.5B-Instruct 出了 40 道中文题。14 次有答案却说不知道，11 次报错数字，10 次格式不合规。我在看板里用程序计算，并显示本次回答沿用的项目和月份。')}</p>
+    <div class="modelScores" role="group" aria-label="${t('Select a cost result','选择成本评测结果')}">
+      ${costSlices.map(([en,cn,score],i)=>`<button type="button" data-cost-slice="${i}" aria-controls="trialEvidence" aria-pressed="${i===costSlice}">${t(en,cn)} <b>${score}</b></button>`).join('')}
+    </div>
+    <p id="trialEvidence" aria-live="polite" aria-atomic="true">${costEvidence()}</p>
+    <p class="trialNote">${t('The 40 prompts include four chat openers (0/4) and 12 follow-ups. The 12 fresh chats are separate controls. The model saw ledger excerpts and formulas without tools. The demo uses Python and SQLite.', '40 道主测含 4 次首问（0/4）和 12 次追问。12 次独立重问单独计分。模型只读账本摘录和公式，未接工具。演示版用 Python 和 SQLite 查账。')}</p>
+    <div class="cases">${arrow(t('Replay all 40','回放全部 40 题'),costStudy('#H16'))}${arrow(t('Failed cases','查看未通过的题'),costStudy('&result=failed'))}${arrow(t('Model report','完整报告'),costReport())}</div>
+  </div>`;
+}
 function evaluationPanel(){
   const list=(window.EVALUATIONS || []).filter(entry=>work.some(p=>p.id===entry.id));
   const requested=location.hash.split('/')[1];
@@ -368,7 +403,7 @@ function evaluationPanel(){
     return `<a href="#evaluations/${entry.id}" ${entry===trial?'aria-current="true"':''}>${project.title} ${icon('next')}</a>`;
   }).join('');
   const result=Array.isArray(trial.count)?`<span class="trialCount">${trial.count[0]} / ${trial.count[1]} ${t('checks passed','项检查通过')}</span>`:'';
-  const paper=item.id==='paper-radar', qa=item.id==='ai-qa-lab';
+  const paper=item.id==='paper-radar', qa=item.id==='ai-qa-lab', cost=item.id==='cost-intelligence';
   const replay=`<div class="trialTop"><span class="eyebrow">${paper?t('Sample library · App checks','示例库 · 应用回归测试'):qa?t('A/B simulation · App checks','A/B 模拟 · 应用回归测试'):item.title}</span>${result}</div>
     <h3>${say(trial.title)}</h3>
     <dl><div><dt>${t('Before','原先表现')}</dt><dd>${say(trial.before)}</dd></div>
@@ -382,7 +417,7 @@ function evaluationPanel(){
     <div class="lab">
       <div class="trialPicker" role="group" aria-label="${t('Select an experiment','选择实验')}">${pick}</div>
       <article class="experiment" data-case="${work.indexOf(item)}">
-        ${paper?paperResults()+`<details class="regression" ${location.hash==='#evaluations/paper-radar/checks'?'open':''}><summary>${t('Separate app checks · Date filters and missing evidence','单独查看应用回归测试 · 年份筛选与缺失证据')}</summary>${replay}</details>`:qa?qaResults()+`<details class="regression"><summary>${t('See the separate A/B release simulation','另看模拟 A/B 上线评审')}</summary>${replay}</details>`:replay}
+        ${paper?paperResults()+`<details class="regression" ${location.hash==='#evaluations/paper-radar/checks'?'open':''}><summary>${t('Separate app checks · Date filters and missing evidence','单独查看应用回归测试 · 年份筛选与缺失证据')}</summary>${replay}</details>`:qa?qaResults()+`<details class="regression"><summary>${t('See the separate A/B release simulation','另看模拟 A/B 上线评审')}</summary>${replay}</details>`:cost?costResults()+`<details class="regression"><summary>${t('Separate app checks · Project selection and clarification','另看应用回归测试 · 项目选择与澄清')}</summary>${replay}</details>`:replay}
       </article>
     </div>
   </section>`;
@@ -462,9 +497,10 @@ function casePage(p) {
   const i=work.indexOf(p), next=work[(i+1)%work.length];
   return `<article class="wrap narrow story" data-case="${i}"><div class="bar tools"><a href="#work">${icon('back')} ${t('All projects','全部作品')}</a><span>${p.flagship?t('Flagship project','旗舰项目'):t('More projects','更多作品')} · 0${i+1} / 06</span></div>
     <div class="caseIntro" data-world="${i}"><div><div class="kicker">${say(sectors[i])} · ${say(p.field)}</div><h1>${p.title}</h1><p class="lead">${say(work[i].practice)}</p>
-    <div class="buttons">${i===0?arrow(t('Inspect Qwen','看实测分歧'),qaStudy('#ES-03-2-B'),'primary')+demoLink(p,'','secondary'):demoLink(p,'','primary')}${i===0?'':p.id==='paper-radar'?arrow(t('Model report','评测报告'),modelReport,'secondary'):arrow(t('Start fresh','从头体验'),freshDemo(p),'secondary')}${arrow(t('Source code','源码与说明'),source(p),'plain')}</div>
+    <div class="buttons">${i===0?arrow(t('Inspect Qwen','看实测分歧'),qaStudy('#ES-03-2-B'),'primary')+demoLink(p,'','secondary'):demoLink(p,'','primary')}${i===0?'':p.id==='cost-intelligence'?arrow(t('Replay Qwen','回放 Qwen 评测'),costStudy('#H16'),'secondary'):p.id==='paper-radar'?arrow(t('Model report','评测报告'),modelReport,'secondary'):arrow(t('Start fresh','从头体验'),freshDemo(p),'secondary')}${arrow(t('Source code','源码与说明'),source(p),'plain')}</div>
     </div>${projectScene(i,true)}</div>
     ${i===0?`<section class="experiment" data-case="0" aria-label="${t('Local model results','本机评测结果')}">${qaResults()}</section>`:''}
+    ${p.id==='cost-intelligence'?`<section class="experiment" data-case="${i}" aria-label="${t('Local model results','本机评测结果')}">${costResults()}</section>`:''}
     ${p.id==='paper-radar'?`<section class="modelStudy">${paperResults(true)}</section>`:caseImpact(i)}
     <section class="chapter"><h2>${t('My contribution','我负责的工作')}</h2><p>${say(p.role)}</p></section>
     <section class="chapter"><h2>${t('Product decision','产品取舍')}</h2><p>${say(p.decision)}</p></section>
@@ -511,6 +547,12 @@ document.addEventListener('click',e=>{
       else if(paths.some(([key])=>link.hash==='#'+key)) $('work')?.scrollIntoView();
       else if(link.hash.startsWith('#evaluations')) $('evaluations')?.scrollIntoView();
     }
+    return;
+  }
+  if(el.hasAttribute('data-cost-slice')){
+    costSlice=Number(el.dataset.costSlice);
+    document.querySelectorAll('[data-cost-slice]').forEach(b=>b.setAttribute('aria-pressed',String(b===el)));
+    $('trialEvidence').innerHTML=costEvidence();
     return;
   }
   if(el.hasAttribute('data-qa-slice')){
