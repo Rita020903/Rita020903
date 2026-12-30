@@ -60,7 +60,7 @@ function layout() {
   $('head').innerHTML = `<div class="wrap nav">
     <a class="brand" href="#home"><img src="mark.svg" alt="" width="32" height="32">Rita Guo</a>
     <nav aria-label="${t('Main navigation','主导航')}">
-      <a href="#work">${t('Work','作品')}</a><a href="#evaluations">${t('Evaluations','评测')}</a>
+      <a href="#work">${t('Work','作品')}</a><a href="#evaluations${work[activeStudy] && location.hash.split('/')[0]==='#'+work[activeStudy].id?'/'+work[activeStudy].id:''}">${t('Evaluations','评测')}</a>
       <a href="#experience">${t('Experience','经历')}</a><a href="#resume">${t('Summary','概览')}</a>
     </nav>
     <div class="lang" role="group" aria-label="Language / 语言"><button type="button" data-l="en" aria-pressed="${!zh}">EN</button><button type="button" data-l="zh" aria-pressed="${zh}">中文</button></div></div>`;
@@ -178,7 +178,7 @@ function hero() {
   return `<section class="hero" data-world="${activeStudy}"><div class="wrap inner">
     <div class="intro"><div class="kicker">${t('AI & Data Products','AI 与数据产品')}</div>
     <h1>Rita Guo<span>.</span></h1>
-    <p>${t('I build research agents and data products, from defining the problem to writing the code. I test what happens when evidence is missing or the numbers disagree.', '我做研究 Agent 和数据产品，从梳理业务问题到独立开发应用。证据不足时该怎么回答？数字对不上时该从哪查起？我把这些问题做成可复测的案例。')}</p>
+    <p>${t('I build tools that help teams decide what needs review, which costs to investigate and whether a delivery is at risk. Each decision leads back to a source record.', '我做 AI 和数据产品，帮团队判断哪些样本要复核、哪笔费用要追查、哪一批可能延期。每个判断都能追溯到原始记录。')}</p>
     <div class="buttons"><a href="#ai-products" class="primary">${t('AI products','AI 产品')} ${icon('down')}</a><a href="#data-products" class="secondary">${t('Data products','数据产品')} ${icon('down')}</a></div>
     </div>
     ${projectScene(activeStudy)}
@@ -187,7 +187,7 @@ function hero() {
 function caseImpact(i) {
   const entry=impactData[i];
   if(!entry) return '';
-  return `<section class="impact"><h2>${t('Internship results','实习项目成果')}</h2>
+  return `<section class="impact"><h2>${i===0?t('Internship · Team outcome and scope','实习 · 团队结果与核对范围'):t('Internship · Scope of my work','实习 · 我的工作范围')}</h2>
   <div class="stats">${entry.metrics.map(([v,z,name,cn])=>`<div><strong>${t(v,z)}</strong><span>${t(name,cn)}</span></div>`).join('')}</div>
   <p>${say(entry.impact)}</p></section>`;
 }
@@ -256,32 +256,52 @@ function handleScene(el) {
   }
   return false;
 }
-const workFacts=[
-  ['Team result · Manual share fell by about 20 percentage points','团队人工处理占比下降约 20 个百分点'],
-  ['Qwen · 2 missed warnings, 10 false alarms','Qwen 实测 · 漏报 2 次，误报 10 次'],
-  ['Qwen · 2/12 follow-ups passed','Qwen · 12 道追问通过 2 道'],
-  ['Local Qwen evaluation · 5/8 passed','本机评测 Qwen · 8 题通过 5 题']
+// Public application checks. Internship figures and model runs have separate sections.
+const comparisons = [
+  {"task": ["Can the QA lead pilot a model when both versions reject the same valid translation?", "两版模型把同一条合格译文都判错了，质检负责人能提名试点吗？"], "own": ["I checked delivery volumes for about 117,000 cases in 11 languages and traced disagreements to individual translations.", "我核对了 11 个语种约 11.7 万条案例的交付量，并逐条追查人机分歧。"], "test": ["Pilot decisions meeting the review policy rose from 3/8 to 8/8. One shared example can no longer qualify Portuguese. A pilot still needs human sign-off.", "符合评审条件的试点判断从 3/8 提高到 8/8。葡语只有一条共同样本时不能提名，试点仍需人工复核。"], "limit": ["With 32 simulated reviews, prioritizing risky cases cut missed conditions and omissions from 9 to 4. Four more errors slipped through elsewhere. Total misses fell from 39 to 38.", "固定复核 32 条并假设人工能纠错，优先查高风险句让条件和遗漏类漏错从 9 条降到 4 条。其他类型多漏 4 条，总漏错从 39 条降到 38 条。"], "try": ["In Targeted review, select Portuguese and open the decision panel.", "选「专项复核」和葡萄牙语，打开「记录决策」。"]},
+  {"task": ["If a supplier gets two more days on the first batch, can the delivery lead still promise the second deadline?", "只给供应商的首批多两天，交付负责人还能承诺第二批如期交付吗？"], "own": ["I built the collection and annotation dashboards and traced stalled items across two suppliers.", "我独立搭建采集和标注看板，追踪两家供应商的单条数据流转。"], "test": ["In a fixed replay, B-02 was 32 clips short. Giving only B-01 two extra days left the same gap. Moving every deadline cut it to 8.", "固定场景下，第二批原本缺 32 条。只延首批两天仍缺 32 条，所有批次一起顺延才降到 8 条。"], "limit": ["Over 60 simulated weeks, both pace rules caught 37 of 38 delays. Updating the pace daily raised four false alarms against three with a fixed pace.", "模拟 60 周，两种速率策略都发现了 38 次延期中的 37 次。滚动速率误报 4 次，固定速率误报 3 次。"], "try": ["At client acceptance, compare a two-day change for B-01 with moving every batch. Live gaps depend on the date.", "在客户验收节点试算两天，对比只延 B-01 和全部顺延。在线缺口会随日期变化。"]},
+  {"task": ["Should a budget owner report savings if one expected project is missing?", "少报一个项目，预算负责人能把账面结余当成节省吗？"], "own": ["I built v0–v2 of a cost dashboard for 20 projects and reconciled 35 totals against source records.", "我独立开发了覆盖 20 个项目的成本看板 v0 至 v2，并核对了 35 组汇总数。"], "test": ["The app passed 7/16 checks before the change and 16/16 after. Clarification retains the requested metric. An absent row now blocks a full-month conclusion.", "中英文追问和账本检查从 7/16 提高到 16/16。澄清项目后保留待问指标，应报未到时暂停整月结论。"], "limit": ["Removing P01 turns an $8,300 overrun into apparent savings of $6,700. The check depends on an independent roster of expected reports.", "去掉 P01，超支 8,300 美元就会变成看似节省 6,700 美元。识别整行缺失需要一份独立的应报清单。"], "try": ["Open the missing-row example for October, then trace P01 to the ledger.", "在 10 月总览展开缺行示例，追查 P01 的底表记录。"]},
+  {"task": ["Can a researcher find a useful paper first and follow every answer back to a sentence in the abstract?", "研究者能先看到需要的论文，再连续追问并找到摘要原句吗？"], "own": ["I built a research agent that ranks arXiv papers using reader preferences and feedback.", "我开发了论文 Agent，结合读者偏好和反馈重排 arXiv 推荐。"], "test": ["Complete three-turn conversations went from 0/4 to 4/4. The reader withheld an answer on 8/8 unsupported questions, up from 6/8.", "三轮都找对对象和原句的对话从 0/4 提高到 4/4。缺证时正确拒答从 6/8 提高到 8/8。"], "limit": ["Across rotations of eight fictional abstracts, relevant first picks rose from 4/16 without preferences to 8/16 with a topic and 16/16 after a scripted vote. The vote added no relevant papers to the top three. Relevance used preset labels.", "轮换同一批 8 篇模拟摘要，首篇命中从无偏好的 4/16 到订阅后的 8/16，再到脚本反馈后的 16/16。反馈没有增加前三篇的相关总数。相关性按预设标签判断，尚无真人盲评。"], "try": ["Search for robotics, give feedback and ask for the source of a number. A preview alone cannot support an answer.", "搜 robotics，反馈后追问一个数字的出处。摘要预览本身不能证明回答有据。"]},
+  {"task": ["Will a teacher hear the full sentence if a monologue contains a colon?", "独白里有冒号，老师试听时还能听到完整原句吗？"], "own": ["I designed a textbook workflow in Coze and rebuilt the editor with per-speaker audio controls.", "我用 Coze 搭建过教材处理流程，在公开重建版中加入了分角色试听和校对。"], "test": ["Across 36 fictional pages, incorrect automatic approvals fell from 5 to 0. Correct automatic approvals rose from 21 to 24.", "36 页模拟教材中，错误自动放行从 5 页降到 0 页，正确自动放行从 21 页增加到 24 页。"], "limit": ["Pages sent to an editor rose from 10 to 12. This checks lines, order and speakers. Listening quality needs a separate review.", "人工校对从 10 页增加到 12 页。这组检查覆盖台词、顺序和说话人，音质仍需另外试听。"], "try": ["Open H05 and repair the line that gave one speaker both sides of the dialogue.", "打开 H05，修复同一个角色自问自答的错配。"]},
+  {"task": ["Can a recruiter tell which tasks the applicant performed and which belonged to the warehouse?", "库存预警由仓库跟进，招聘人员写推荐理由时会误算到候选人头上吗？"], "own": ["I helped recruiters match résumés to roles. In the rebuild I linked each claim to its source sentence.", "我协助招聘人员做简历匹配，公开版将每一项岗位要求对应到简历原句。"], "test": ["Correct evidence decisions rose from 33/44 to 44/44 on the original examples. Fully supported manager briefs rose from 10/12 to 12/12.", "原题中职责证据判断从 33/44 提高到 44/44。逐条有据的推荐稿从 10/12 提高到 12/12。"], "limit": ["On 24 additional development examples, correct judgments rose from 15 to 21. Three documented duties were still missed. Recruiters review the original text.", "24 条扩展开发题从答对 15 条提高到 21 条，仍漏掉 3 条有据职责。保留原句供招聘人员复核。"], "try": ["Open J02, import the warehouse example and check E3 in the manager brief.", "选 J02，导入仓库分工示例，检查推荐稿如何处理 E3。"]}
 ];
-// The model evaluations use public examples and are separate from internship results.
+function comparison(p){
+  const row=comparisons[work.indexOf(p)];
+  const report=github+p.repo+'/blob/main/docs/product-evaluation.md'+(zh && p.id!=='ai-qa-lab'?'#中文':'');
+  const task=p.id==='listening-lab'?freshDemo(p)+'&case=H05':demo(p,false);
+  return `<div class="productComparison">
+    <div class="eyebrow">${t('Product comparison · Simulated tasks','产品对照 · 模拟任务')}</div>
+    <h3>${say(row.task)}</h3>
+    <dl><div><dt>${t('Result','实测结果')}</dt><dd>${say(row.test)}</dd></div>
+    <div><dt>${t('Trade-off','取舍与局限')}</dt><dd>${say(row.limit)}</dd></div>
+    <div><dt>${t('Try it','动手验证')}</dt><dd>${say(row.try)}</dd></div></dl>
+    <div class="cases">${arrow(t('Open task','进入任务'),task,'blue')}${arrow(t('Methods and data','方法与数据'),report,'blue')}</div>
+  </div>`;
+}
+function caseLink(p){
+  const track=paths.find(row=>row[0]===activePath)?.[3];
+  return '#'+p.id+(track?.includes(work.indexOf(p))?'/'+activePath:'');
+}
 function projectCard(p){
   const i=work.indexOf(p);
   return `<article class="card" data-card="${i}">
-    <a class="cover" href="#${p.id}">
+    <a class="cover" href="${caseLink(p)}">
       <div class="poster" data-world="${i}" aria-hidden="true"><canvas width="584" height="286" data-cover="${i}"></canvas></div>
       <div class="cardIndex">0${i+1} &nbsp; / &nbsp; ${say(p.focus)}</div>
       <h3>${p.title} ${icon('next')}</h3>
     </a>
-    <p>${say(p.highlight)}${p.flagship?'':' '+arrow(t('Qwen study','Qwen 实测'),'#evaluations/'+p.id,'blue')}</p>
-    ${p.flagship?`<div class="cardFact">${p.id==='ai-qa-lab'?say(workFacts[i]):arrow(say(workFacts[i]),'#evaluations/'+p.id)}</div>`:''}
-    <div class="cardlinks"><a href="#${p.id}" aria-label="${p.title} · ${t('Case study','案例详解')}">${t('Case study','案例详解')}</a>
-      ${p.id==='ai-qa-lab'?arrow(t('Inspect Qwen','看实测分歧'),qaStudy('#ES-03-2-B'),'tour'):demoLink(p,'','tour')}
+    <p>${say(comparisons[i].task)}</p>
+    <div class="cardFact">${say(comparisons[i].own)}</div>
+    <div class="cardlinks"><a href="${caseLink(p)}" aria-label="${p.title} · ${t('Case study','案例详解')}">${t('Case study','案例详解')}</a>
+      ${demoLink(p,'','tour')}
     </div></article>`;
 }
 const paths=[
   ['work','All six','全部作品'],
-  ['ai-products','AI products','AI 产品', [3,0]],
+  ['ai-products','AI products','AI 产品', [0,3]],
   ['data-products','Data products','数据产品', [2,1]]
 ];
+let activePath='work';
 function projects(route='work') {
   const selected=paths.find(row=>row[0]===route) || paths[0];
   const track=selected[3];
@@ -290,7 +310,7 @@ function projects(route='work') {
     <div class="gallery">${items.map(projectCard).join('')}</div></section>`;
   const picker=`<div class="pathPicker" role="group" aria-label="${t('Choose projects','按方向浏览')}">${paths.map(row=>`<a href="#${row[0]}" ${row===selected?'aria-current="true"':''}>${t(row[1],row[2])}</a>`).join('')}</div>`;
   const intro=route==='ai-products'
-    ? t('Rerank an arXiv shortlist and follow a claim back to its source. Then decide whether a model is ready for six languages.','用反馈调整论文推荐，追问到摘要原句。再判断一个模型能否在六个语种上线。')
+    ? t('Decide when to keep a human reviewer. Then rerank an arXiv shortlist and check the source behind a follow-up answer.','先判断哪些样本需要人工复核，再给论文推荐反馈，追问到摘要原句。')
     : t('Start with an unexpected cost, then use delivery rates to decide where to add capacity.','先还原一笔超支，再根据交付速率判断哪个环节需要补充产能。');
   const title=track?t(selected[1],selected[2]):t('Flagship projects','旗舰项目');
   const featured=track?track.map(i=>work[i]):work.filter(p=>p.flagship);
@@ -500,7 +520,8 @@ function listeningResults(){
 function evaluationPanel(){
   const list=(window.EVALUATIONS || []).filter(entry=>work.some(p=>p.id===entry.id));
   const requested=location.hash.split('/')[1];
-  const trial=list.find(entry=>entry.id===requested) || list.find(entry=>entry.id==='paper-radar') || list[0];
+  const first=paths.find(row=>row[0]===activePath)?.[3]?.[0] ?? 0;
+  const trial=list.find(entry=>entry.id===requested) || list.find(entry=>entry.id===work[first].id) || list[0];
   if(!trial) return `<div id="evaluations" class="wrap block">${arrow(t('Read the evaluation protocol','查看评测方法'),protocol,'blue')}</div>`;
   const item=work.find(p=>p.id===trial.id);
   const pick=list.map(entry=>{
@@ -526,13 +547,14 @@ function evaluationPanel(){
   const [study,summary]=studies[item.id]||[];
   const showChecks=location.hash==='#evaluations/'+item.id+'/checks';
   return `<section id="evaluations" class="wrap block" aria-labelledby="evaluationTitle">
-    <div class="sectionTitle"><h2 id="evaluationTitle">${t('Evaluations & experiments','评测与实验')}</h2>
+    <div class="sectionTitle"><h2 id="evaluationTitle">${t('Product comparisons','产品对照评测')}</h2>
       ${arrow(t('Methods & results','方法与结果'),protocol,'blue')}</div>
-    <p class="evalIntro">${t('Try an edge case in each public rebuild. These checks cover specific examples only. They do not measure accuracy in production.', '查看公开版如何处理边界情况。这里的结果仅适用于指定样例，不能用来推算实际业务准确率。')}</p>
+    <p class="evalIntro">${t('I replayed fixed tasks on each public build. The comparisons show how product decisions affect these examples. Local Qwen studies are reported separately.', '我在公开重建版上复跑固定任务，比较方案如何影响这些样例中的判断。本机 Qwen 实验单独列出。')}</p>
     <div class="lab">
       <div class="trialPicker" role="group" aria-label="${t('Select an experiment','选择实验')}">${pick}</div>
       <article class="experiment" data-case="${work.indexOf(item)}">
-        ${study?study()+`<details class="regression" ${showChecks?'open':''}><summary>${summary}</summary>${replay}</details>`:replay}
+        ${comparison(item)}
+        ${study?`<details class="regression"><summary>${t('Separate study · Local Qwen results','单独实验 · 本机 Qwen 实测')}</summary>${study()}</details><details class="regression" ${showChecks?'open':''}><summary>${summary}</summary>${replay}</details>`:replay}
       </article>
     </div>
   </section>`;
@@ -609,41 +631,49 @@ function experiencePage() {
     ${historyList()}<div class="team"><h3>${t('Team project','团队项目')}</h3>${teamRow()}</div></section>`;
 }
 function casePage(p) {
-  const i=work.indexOf(p), next=work[(i+1)%work.length];
-  const replayLink={
-    'listening-lab':()=>arrow(t('Replay Qwen','回放 Qwen 评测'),listeningStudy('H05'),'secondary'),
-    'talent-match':()=>arrow(t('Replay Qwen','回放 Qwen 评测'),talentStudy('#S08'),'secondary'),
-    'delivery-flow':()=>arrow(t('Replay Qwen','回放 Qwen 评测'),deliveryStudy('#R16'),'secondary'),
-    'cost-intelligence':()=>arrow(t('Replay Qwen','回放 Qwen 评测'),costStudy('#H16'),'secondary'),
-    'paper-radar':()=>arrow(t('Model report','评测报告'),modelReport,'secondary')
-  };
+  const i=work.indexOf(p);
+  const current=paths.find(row=>row[0]===activePath) || paths[0];
+  const sequence=current[3] || [0,3,2,1,4,5];
+  const next=work[sequence[sequence.indexOf(i)+1]];
+  const back=`<a href="#${current[0]}">${icon('back')} ${current[3]?t(current[1],current[2]):t('All projects','全部作品')}</a>`;
   const results={'ai-qa-lab':qaResults,'delivery-flow':deliveryResults,'cost-intelligence':costResults,'listening-lab':listeningResults,'talent-match':talentResults}[p.id];
-  return `<article class="wrap narrow story" data-case="${i}"><div class="bar tools"><a href="#work">${icon('back')} ${t('All projects','全部作品')}</a><span>${p.flagship?t('Flagship project','旗舰项目'):t('More projects','更多作品')} · 0${i+1} / 06</span></div>
-    <div class="caseIntro" data-world="${i}"><div><div class="kicker">${say(sectors[i])} · ${say(p.field)}</div><h1>${p.title}</h1><p class="lead">${say(work[i].practice)}</p>
-    <div class="buttons">${i===0?arrow(t('Inspect Qwen','看实测分歧'),qaStudy('#ES-03-2-B'),'primary')+demoLink(p,'','secondary'):demoLink(p,'','primary')}${i===0?'':replayLink[p.id]?.()||arrow(t('Start fresh','从头体验'),freshDemo(p),'secondary')}${arrow(t('Source code','源码与说明'),source(p),'plain')}</div>
+  return `<article class="wrap narrow story" data-case="${i}"><div class="bar tools">${back}<span>${p.flagship?t('Flagship project','旗舰项目'):t('More projects','更多作品')} · 0${i+1} / 06</span></div>
+    <div class="caseIntro" data-world="${i}"><div><div class="kicker">${say(sectors[i])} · ${say(p.field)}</div><h1>${p.title}</h1><p class="lead">${say(comparisons[i].task)}</p>
+    <div class="buttons">${demoLink(p,'','primary')}${arrow(t('Product comparison','产品对照'),'#evaluations/'+p.id,'secondary')}${arrow(t('Source code','源码与说明'),source(p),'plain')}</div>
     </div>${projectScene(i,true)}</div>
-    ${results?`<section class="experiment" data-case="${i}" aria-label="${t('Local model results','本机评测结果')}">${results()}</section>`:''}
-    ${p.id==='paper-radar'?`<section class="modelStudy">${paperResults(true)}</section>`:caseImpact(i)}
     <section class="chapter"><h2>${t('My contribution','我负责的工作')}</h2><p>${say(p.role)}</p></section>
+    ${caseImpact(i)}
     <section class="chapter"><h2>${t('Product decision','产品取舍')}</h2><p>${say(p.decision)}</p></section>
     ${p.id==='paper-radar'?researchExample():''}
     <section class="chapter"><h2>${t('How it evolved','迭代过程')}</h2><ol>${p.steps.map(s=>`<li><h3>${say(s)}</h3><p>${t(s[2],s[3])}</p></li>`).join('')}</ol></section>
     ${i===0?qcDiagram():''}
     ${walkthrough(p)}
-    <div class="bar next"><a href="#work">${icon('back')} ${t('All projects','全部作品')}</a><a class="blue" href="#${next.id}">${next.title} ${icon('next')}</a></div>
+    <section class="experiment" data-case="${i}" aria-label="${t('Public product evaluation','公开版产品评测')}">
+      ${comparison(p)}
+      <details class="regression"><summary>${t('Separate study · Local Qwen results','单独实验 · 本机 Qwen 实测')}</summary>
+        ${results?results():paperResults(true)}
+      </details>
+    </section>
+    <div class="bar next">${back}${next?`<a class="blue" href="${caseLink(next)}">${next.title} ${icon('next')}</a>`:`<a class="blue" href="#work">${t('All six projects','全部六个项目')} ${icon('next')}</a>`}</div>
   </article>`;
 }
 function render(preserve=false) {
   document.documentElement.lang=t('en','zh-CN');
   let page=location.hash.slice(1);
-  const project=work.find(p=>p.id===page);
+  const [sectionId,context]=page.split('/');
+  const project=work.find(p=>p.id===sectionId);
+  if(project) activePath=paths.find(row=>row[0]===context && row[3]?.includes(work.indexOf(project)))?.[0] || 'work';
+  else if(page==='home'||!page||page==='work') activePath='work';
+  else if(paths.some(row=>row[0]===page)) activePath=page;
+  const track=paths.find(row=>row[0]===activePath)?.[3];
+  if(track && !project) activeStudy=track[0];
   document.title=(project?project.title+' · ':page==='resume'?t('Project summary · ','项目概览 · '):'')+'Rita Guo · '+t('AI & Data Products','AI 与数据产品');
   if(project)activeStudy=work.indexOf(project);
   if(releasePosters){releasePosters();releasePosters=null}
   if(modelView){modelView.dispose();modelView=null}
   layout();
   const current=$('main');
-  current.innerHTML=project?casePage(project):page==='resume'?resumePage():hero()+projects(page)+evaluationPanel()+experiencePage();
+  current.innerHTML=project?casePage(project):page==='resume'?resumePage():hero()+projects(activePath)+evaluationPanel()+experiencePage();
   const shot=current.querySelector('.productShot img');
   if(shot)shot.addEventListener('error',()=>{shot.parentElement.hidden=true},{once:true});
   if($('object3d')){
