@@ -13,7 +13,7 @@ I study data science at Xi’an Jiaotong-Liverpool University. I build research 
 
 [**Delivery Flow**](https://rita020903.github.io/Rita020903/#delivery-flow)　I built two dashboards for a program with **2 suppliers** and about **300 annotators**. [Trace DF-0001 ↗](https://rita020903.github.io/Delivery-Flow/?lang=en&tour=1) · [Code](https://github.com/Rita020903/Delivery-Flow)
 
-[**Cost Intelligence**](https://rita020903.github.io/Rita020903/#cost-intelligence)　I built v0–v2 for **20 projects** and later reconciled **35 control totals**. [Trace costs ↗](https://rita020903.github.io/Cost-Intelligence/?lang=en&tour=1) · [Code](https://github.com/Rita020903/Cost-Intelligence)
+[**Cost Intelligence**](https://rita020903.github.io/Rita020903/#cost-intelligence)　I built v0–v2 for **20 projects** and later reconciled **35 control totals**. [Qwen study](https://rita020903.github.io/Rita020903/#evaluations/cost-intelligence) · [Trace costs ↗](https://rita020903.github.io/Cost-Intelligence/?lang=en&tour=1) · [Code](https://github.com/Rita020903/Cost-Intelligence)
 
 [**Paper Radar**](https://rita020903.github.io/Rita020903/#paper-radar)　I built a research agent that uses feedback to **personalize arXiv recommendations** and answers **follow-up questions** with quotes from the abstract. [Search arXiv ↗](https://rita020903.github.io/Paper-Radar/?lang=en&mission=live) · [Local Qwen evaluation · 5/8](https://github.com/Rita020903/Paper-Radar/blob/main/docs/model-evaluation.md) · [Code](https://github.com/Rita020903/Paper-Radar)
 
@@ -28,6 +28,8 @@ I rebuilt each demo using fictional data or public research. Internship figures 
 ## Evaluations & experiments
 
 **What can 90.2% agreement hide?** I ran Qwen2.5-1.5B-Instruct locally on synthetic translations in six languages. It matched 37 of 41 regular simulated reviews. Approving everything would match 35. On 72 pairs of faithful and altered translations, it missed **56 of 72 errors**, including every omission and changed condition. I’d keep human sign-off. [Inspect the evidence](https://rita020903.github.io/Rita020903/#evaluations/ai-qa-lab) · [Try blind review](https://rita020903.github.io/AI-QA-Lab/docs/study.html?lang=en&mode=blind)
+
+**“And last month?”** Qwen read October’s $23,500 correctly, then answered UNKNOWN. Naming the project and month in a fresh chat recovered $18,100. My local test on a synthetic ledger yielded **5/40** strict passes in Chinese, including **2/12** follow-ups. Standalone controls scored **3/12**. I keep calculations in code and display the active filters. [Replay the chat](https://rita020903.github.io/Cost-Intelligence/docs/study.html?lang=en#H16) · [Explore results](https://rita020903.github.io/Rita020903/#evaluations/cost-intelligence)
 
 **When should a research agent say “I don’t know”?** I ran Qwen2.5-1.5B-Instruct locally on eight fixed questions. It passed five, including both follow-ups where I changed the prior turn. It tried to answer two budget questions the notes couldn’t support. The app blocked both answers. I scored both as model failures. [Explore all four test categories](https://rita020903.github.io/Rita020903/#evaluations/paper-radar)
 
@@ -67,6 +69,8 @@ In DF-0001, the star is on the left, while the caption says “right”. Editing
 <summary><strong>Cost Intelligence</strong> · How can one project run $15,000 over when the month is only $8,300 over?</summary>
 
 I marked late bills as pending so the missing spend would not look like savings. After allocation, costs and headcount matched the original totals in every month I checked.
+
+**Local Qwen study.** Fourteen answers said UNKNOWN despite sufficient evidence, 11 gave the wrong number and 10 failed the format check. Qwen treated a recorded zero as missing, then reported a subtotal as complete when a machine charge was missing. [Check the missing charge](https://rita020903.github.io/Cost-Intelligence/docs/study.html?lang=en#C07) · [Model report](https://github.com/Rita020903/Cost-Intelligence/blob/main/docs/model-evaluation.md)
 
 [![A variance chart connects a $15,000 overrun and a $6,700 offset to the October total. A question opens the underlying ledger.](https://rita020903.github.io/Cost-Intelligence/docs/screenshots/demo-en.jpg)](https://rita020903.github.io/Cost-Intelligence/?lang=en&tour=1)
 
