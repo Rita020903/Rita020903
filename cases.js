@@ -76,7 +76,7 @@ const work = [
     id: 'listening-lab', repo: 'Listening-Lab', title: 'Listening Lab', test: 'test_pipeline', flagship: false,
     field: ['Voice studio', '听力配音工作室'],
     focus: ['Speaker routing', '多角色语音分流'],
-    highlight: ["Check whether a classroom instruction belongs in the dialogue. Switch editions and export audio, speaker tracks and subtitles.", "先辨认一句祈使句是课堂指令还是正文。切换同名课文的教材版本，导出整课录音、角色分轨和字幕。"],
+    highlight: ['Mia speaks to Leo. Qwen assigns her line to Leo, who then answers himself. Compare the script with the speaker tracks.', 'Mia 叫了 Leo 的名字，Qwen 却把这句分给了 Leo。他接着又回答了自己。对照教材原文和角色分轨。'],
     practice: ['I used Coze to process multiple textbook editions. In this public rebuild, I designed a voice studio that keeps the edition, script and speaker together from import to audio export.', '我用 Coze 处理多版本教材。公开重建时，我设计了配音工作室，让教材版本、台词和角色从导入到音频导出始终对应。'],
     action: ['Play a dialogue', '试听对白'],
     alt: ['Mia and Leo have separate tracks above the five-line script and per-speaker voice controls.', 'Mia 和 Leo 的分轨、五句台词和各自的声线设置。'],
