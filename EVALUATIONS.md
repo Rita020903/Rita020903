@@ -70,6 +70,27 @@ Only two pairs passed solely in a fresh chat. One passed only in context, one pa
 
 Run `python3 -B evaluate_model.py --check` in Cost Intelligence to rescore saved outputs. 在成本项目根目录可离线复算。The [runner](https://github.com/Rita020903/Cost-Intelligence/blob/main/evaluate_model.py) keeps the checkpoint and prompt fixed.
 
+### Listening Lab · Local model and audio evaluation / 本机模型与录音评测
+
+[Compare scripts](https://rita020903.github.io/Listening-Lab/docs/study.html?lang=en#H01) · [逐页回放](https://rita020903.github.io/Listening-Lab/docs/study.html?lang=zh#H01) · [Report / 评测报告](https://github.com/Rita020903/Listening-Lab/blob/main/docs/model-evaluation.md) · [Qwen replies / 原始回答](https://github.com/Rita020903/Listening-Lab/blob/main/docs/qwen-local.json) · [Audio checks / 音频记录](https://github.com/Rita020903/Listening-Lab/blob/main/docs/audio-local.json)
+
+I tested eight pages from each of three fictional English textbooks. Each edition includes a page with exercises but no script. I asked Qwen2.5-1.5B-Instruct (4-bit) to select lines by number and tested speaker assignment separately. This lets me check whether the model knew who spoke a line even if it skipped that line.
+
+Harbor 7、Meadow 7 和 Orbit 8 各有 8 页模拟教材，其中各 1 页只有练习、没有听力稿。我让本机 Qwen 按行号选句，再单独问每句该由谁读。这样即使某句漏选，仍能判断模型能否分对角色。
+
+| Check / 环节 | Result / 结果 | What went wrong / 错例 |
+|---|---:|---|
+| Intended lines selected / 应读台词提取 | 61/73 | 12 misses and 20 extras. [M04](https://rita020903.github.io/Listening-Lab/docs/study.html?lang=en#M04) kept only the final turn in a four-line conversation. 共漏选 12 句，另误收 20 句。这段四句对话只保留了最后一句。 |
+| Independent speaker test / 独立角色判断 | 65/73 | Three wrong names and five unusable replies. [H05](https://rita020903.github.io/Listening-Lab/docs/study.html?lang=zh#H05) 中，Mia 对 Leo 说话，模型却让 Leo 读了这句。角色判断共分错 3 句，另有 5 条无效回答。 |
+| Entire plan matched / 整页计划一致 | 5/24 | Four complete scripts and one correctly empty plan after filtering. [O08](https://rita020903.github.io/Listening-Lab/docs/study.html?lang=zh#O08) 没有听力稿，模型却把问题和答案都分给了 Nora。整页通过的 5 页包含 1 页过滤后正确留空的稿件。 |
+| Script and speakers matched in generated recordings / 录音的台词和角色一致 | 4/22 | A local speech engine rendered 22 model scripts. [O02](https://rita020903.github.io/Listening-Lab/docs/study.html?lang=en#O02) retained just “Listen again.” 两句独白的角色标签无效，三句台词最终只合成了一句。 |
+
+Of 73 intended lines, 54 reached the correct voice. All 21 reference and 22 model recordings passed file checks. On H05 the model recording was just 11 ms shorter, with one speaker track missing. I check speaker assignments before export. Pronunciation and naturalness need a listener.
+
+73 句应读台词里有 54 句进入正确声轨。21 份参考稿录音与 22 份模型稿录音都通过文件检查。H05 的模型稿录音只短了 11 毫秒，角色分轨却少了一条。导出前需要核对发言人，发音和自然度仍需人工试听。
+
+In Listening Lab, run `python3 -B evaluate_model.py --check` and `python3 -B study_audio.py --check` to verify the recorded results. 这两条命令复核已保存的模型回答与音频记录。文首两项听力应用回归测试单独统计。
+
 ### Talent Match · Local model evaluation / 本机模型评测
 
 [Inspect missed evidence](https://rita020903.github.io/Talent-Match/docs/study.html?lang=en&group=screen&result=reverse_missed) · [检查推荐稿](https://rita020903.github.io/Talent-Match/docs/study.html?lang=zh#G12) · [Full report / 完整报告](https://github.com/Rita020903/Talent-Match/blob/main/docs/model-evaluation.md) · [Raw outputs / 逐题原文](https://github.com/Rita020903/Talent-Match/blob/main/docs/qwen-local.json)
