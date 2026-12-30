@@ -271,7 +271,7 @@ function projectCard(p){
       <div class="cardIndex">0${i+1} &nbsp; / &nbsp; ${say(p.focus)}</div>
       <h3>${p.title} ${icon('next')}</h3>
     </a>
-    <p>${say(p.highlight)}</p>
+    <p>${say(p.highlight)}${p.id==='talent-match'?' '+arrow(t('Qwen study','Qwen 实测'),'#evaluations/talent-match','blue'):''}</p>
     ${p.flagship?`<div class="cardFact">${p.id==='ai-qa-lab'?say(workFacts[i]):arrow(say(workFacts[i]),'#evaluations/'+p.id)}</div>`:''}
     <div class="cardlinks"><a href="#${p.id}" aria-label="${p.title} · ${t('Case study','案例详解')}">${t('Case study','案例详解')}</a>
       ${p.id==='ai-qa-lab'?arrow(t('Inspect Qwen','看实测分歧'),qaStudy('#ES-03-2-B'),'tour'):demoLink(p,'','tour')}
@@ -427,6 +427,41 @@ function deliveryResults(){
     <div class="cases">${arrow(t('Replay all 48','回放全部 48 题'),deliveryStudy('#R16'))}${arrow(t('Missed warnings','漏报案例'),deliveryStudy('&group=risk&result=missed'))}${arrow(t('False alarms','误报案例'),deliveryStudy('&group=risk&result=false_alarm'))}${arrow(t('Model report','完整报告'),deliveryReport())}</div>
   </div>`;
 }
+const talentStudy = (target='') => base+'Talent-Match/docs/study.html'+t('?lang=en','?lang=zh')+target;
+const talentReport = () => github+'Talent-Match/blob/main/docs/model-evaluation.md'+t('','#中文');
+const talentSlices = [
+  ['First run','首轮判断','22/44','S02',
+    'One writer only styled charts while a colleague maintained the weekly SQL report. Qwen credited the writer with maintaining it.',
+    '有份简历写明「同事独立维护 SQL 周报，我只做图表美化」，模型仍把周报维护归给了本人。'],
+  ['Skill retest','筛选复测','21/24','S08',
+    'The writer independently maintained daily Excel reports and weekly SQL reports. On retest, Qwen and the demo rules both missed the weekly SQL work. Both also missed a sourcing role when a colleague handled scheduling. I would keep these lines visible for review.',
+    '「我独立维护 Excel 日报和 SQL 周报。」复测时，Qwen 和应用规则都漏掉了 SQL 周报。另一人负责人才寻访，同事负责排期，两种方法也都漏掉了寻访经历。我会保留这些原句，让招聘人员复核。'],
+  ['Role retest','匹配复测','19/20','M07',
+    'The writer ran promotions and checked spending in Excel. The warehouse team monitored stock alerts, a required duty. Qwen still marked every requirement as supported. Excel was a bonus.',
+    '这份简历写了上线折扣活动、用 Excel 核对两店消耗，但跟踪低库存预警的是仓库。模型仍判定所有必备项都有依据。Excel 只是加分项。'],
+  ['Drafts','推荐理由','0/12','G12',
+    'One draft gave the writer credit for a colleague’s SQL report. Across 12 drafts, two rationales had support and eight drafts included a usable follow-up. Some drafts repeated source wording, but none supplied the requested standalone verbatim quote.',
+    '一份推荐稿把同事维护 SQL 周报的经历写成了本人的。12 份稿件中，2 条理由有原文支撑，8 份有可用追问。部分正文复用了简历原话，但没有一份按要求单列逐字引文。']
+];
+let talentSlice=1;
+function talentEvidence(){
+  const [,,,target,en,cn]=talentSlices[talentSlice];
+  return t(en,cn)+' '+arrow(t('Read the résumé','对照简历原文')+' · '+target,talentStudy((talentSlice===1?'&group=screen&result=reverse_missed':talentSlice===2?'&group=match&result=reverse_overclaim':'')+'#'+target),'blue');
+}
+function talentResults(){
+  return `<div class="modelResults">
+    <div class="trialTop"><span class="eyebrow">${t('Talent Match · Local Qwen evaluation','Talent Match · Qwen 本机实测')}</span>
+      <span class="trialCount">${t('5 roles · Fictional résumés','5 个岗位 · 虚构简历')}</span></div>
+    <h3>${t('Whose experience did Qwen overlook?','Qwen 漏掉了哪些经历？')}</h3>
+    <p>${t('I tested Qwen2.5-1.5B-Instruct on 44 evidence checks in Chinese. It marked every claim as supported, including 22 that needed verification. I reworded the instructions to describe missing evidence first, putting VERIFY before SUPPORTED. On the same questions, it got 40/44 right, overstated two claims and missed two documented skills. I use VERIFY to prompt a follow-up.', '我在本机用 Qwen2.5-1.5B-Instruct 核对了 44 道中文简历题。首轮 44 题全判有证据，其中 22 题需要核实。我把提示词改成先说明证据不足时如何判断，将「待核实」写在「有证据」前面。同题复测答对 40/44，仍有 2 次过度认定，也漏掉了 2 条有依据的经历。「待核实」会提醒招聘人员追问。')}</p>
+    <div class="modelScores" role="group" aria-label="${t('Select a résumé result','选择简历评测结果')}">
+      ${talentSlices.map(([en,cn,score],i)=>`<button type="button" data-talent-slice="${i}" aria-controls="trialEvidence" aria-pressed="${i===talentSlice}">${t(en,cn)} <b>${score}</b></button>`).join('')}
+    </div>
+    <p id="trialEvidence" aria-live="polite" aria-atomic="true">${talentEvidence()}</p>
+    <p class="trialNote">${t('The exploratory retest reused the original examples. I assessed the 12 drafts separately for a verbatim quote, supported claims and a specific follow-up, with AI assistance. The study assesses evidence quality. Hiring decisions stay with recruiters.', '这次探索性复测复用了原题。12 份推荐稿单独评测，要求引文逐字一致、陈述有据、追问具体，内容由 AI 辅助核查。结果仅反映模拟材料的证据质量，不用于录用决策。')}</p>
+    <div class="cases">${arrow(t('Both missed skills','两条漏判'),talentStudy('&group=screen&result=reverse_missed'))}${arrow(t('First-run overclaims','首轮匹配误判'),talentStudy('&group=match&result=overclaim'))}${arrow(t('Read the drafts','查看推荐稿'),talentStudy('&group=reason'))}${arrow(t('Model report','完整报告'),talentReport())}</div>
+  </div>`;
+}
 function evaluationPanel(){
   const list=(window.EVALUATIONS || []).filter(entry=>work.some(p=>p.id===entry.id));
   const requested=location.hash.split('/')[1];
@@ -449,6 +484,7 @@ function evaluationPanel(){
     'paper-radar':[paperResults,t('Separate app checks · Date filters and missing evidence','单独查看应用回归测试 · 年份筛选与缺失证据')],
     'ai-qa-lab':[qaResults,t('See the separate A/B release simulation','另看模拟 A/B 上线评审')],
     'cost-intelligence':[costResults,t('Separate app checks · Project selection and clarification','另看应用回归测试 · 项目选择与澄清')],
+    'talent-match':[talentResults,t('Separate app checks · Who maintained the report?','另看应用回归测试 · 谁维护了周报？')],
     'delivery-flow':[deliveryResults,t('Separate app checks · Batch and shared capacity','另看应用回归测试 · 单批与共享产能')]
   };
   const [study,summary]=studies[item.id]||[];
@@ -539,11 +575,12 @@ function experiencePage() {
 function casePage(p) {
   const i=work.indexOf(p), next=work[(i+1)%work.length];
   const replayLink={
+    'talent-match':()=>arrow(t('Replay Qwen','回放 Qwen 评测'),talentStudy('#S08'),'secondary'),
     'delivery-flow':()=>arrow(t('Replay Qwen','回放 Qwen 评测'),deliveryStudy('#R16'),'secondary'),
     'cost-intelligence':()=>arrow(t('Replay Qwen','回放 Qwen 评测'),costStudy('#H16'),'secondary'),
     'paper-radar':()=>arrow(t('Model report','评测报告'),modelReport,'secondary')
   };
-  const results={'ai-qa-lab':qaResults,'delivery-flow':deliveryResults,'cost-intelligence':costResults}[p.id];
+  const results={'ai-qa-lab':qaResults,'delivery-flow':deliveryResults,'cost-intelligence':costResults,'talent-match':talentResults}[p.id];
   return `<article class="wrap narrow story" data-case="${i}"><div class="bar tools"><a href="#work">${icon('back')} ${t('All projects','全部作品')}</a><span>${p.flagship?t('Flagship project','旗舰项目'):t('More projects','更多作品')} · 0${i+1} / 06</span></div>
     <div class="caseIntro" data-world="${i}"><div><div class="kicker">${say(sectors[i])} · ${say(p.field)}</div><h1>${p.title}</h1><p class="lead">${say(work[i].practice)}</p>
     <div class="buttons">${i===0?arrow(t('Inspect Qwen','看实测分歧'),qaStudy('#ES-03-2-B'),'primary')+demoLink(p,'','secondary'):demoLink(p,'','primary')}${i===0?'':replayLink[p.id]?.()||arrow(t('Start fresh','从头体验'),freshDemo(p),'secondary')}${arrow(t('Source code','源码与说明'),source(p),'plain')}</div>
@@ -595,6 +632,12 @@ document.addEventListener('click',e=>{
       else if(paths.some(([key])=>link.hash==='#'+key)) $('work')?.scrollIntoView();
       else if(link.hash.startsWith('#evaluations')) $('evaluations')?.scrollIntoView();
     }
+    return;
+  }
+  if(el.hasAttribute('data-talent-slice')){
+    talentSlice=Number(el.dataset.talentSlice);
+    document.querySelectorAll('[data-talent-slice]').forEach(b=>b.setAttribute('aria-pressed',String(b===el)));
+    $('trialEvidence').innerHTML=talentEvidence();
     return;
   }
   if(el.hasAttribute('data-delivery-slice')){
