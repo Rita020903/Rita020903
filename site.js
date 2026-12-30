@@ -258,11 +258,11 @@ function handleScene(el) {
 }
 const workFacts=[
   ['Team result · Manual share fell by about 20 percentage points','团队人工处理占比下降约 20 个百分点'],
-  ['Two suppliers · About 300 annotators','两家供应商 · 约 300 名标注人员'],
-  ['20 projects · 35 control totals checked','覆盖 20 个项目 · 核对 35 组汇总数'],
+  ['Qwen · 2 missed warnings, 10 false alarms','Qwen 实测 · 漏报 2 次，误报 10 次'],
+  ['Qwen · 2/12 follow-ups passed','Qwen · 12 道追问通过 2 道'],
   ['Local Qwen evaluation · 5/8 passed','本机评测 Qwen · 8 题通过 5 题']
 ];
-// Paper Radar reports a public prototype test, separately from internship figures.
+// The model evaluations use public examples and are separate from internship results.
 function projectCard(p){
   const i=work.indexOf(p);
   return `<article class="card" data-card="${i}">
@@ -272,7 +272,7 @@ function projectCard(p){
       <h3>${p.title} ${icon('next')}</h3>
     </a>
     <p>${say(p.highlight)}</p>
-    ${p.flagship?`<div class="cardFact">${p.id==='cost-intelligence'?arrow(t('Qwen · 2/12 follow-ups passed','Qwen · 12 道追问通过 2 道'),'#evaluations/cost-intelligence'):p.id==='paper-radar'?arrow(say(workFacts[i]),'#evaluations/paper-radar'):say(workFacts[i])}</div>`:''}
+    ${p.flagship?`<div class="cardFact">${p.id==='ai-qa-lab'?say(workFacts[i]):arrow(say(workFacts[i]),'#evaluations/'+p.id)}</div>`:''}
     <div class="cardlinks"><a href="#${p.id}" aria-label="${p.title} · ${t('Case study','案例详解')}">${t('Case study','案例详解')}</a>
       ${p.id==='ai-qa-lab'?arrow(t('Inspect Qwen','看实测分歧'),qaStudy('#ES-03-2-B'),'tour'):demoLink(p,'','tour')}
     </div></article>`;
@@ -392,6 +392,41 @@ function costResults(){
     <div class="cases">${arrow(t('Replay all 40','回放全部 40 题'),costStudy('#H16'))}${arrow(t('Failed cases','查看未通过的题'),costStudy('&result=failed'))}${arrow(t('Model report','完整报告'),costReport())}</div>
   </div>`;
 }
+const deliveryStudy = (target='') => base+'Delivery-Flow/docs/study.html'+t('?lang=en','?lang=zh')+target;
+const deliveryReport = () => github+'Delivery-Flow/blob/main/docs/model-evaluation.md'+t('','#中文');
+const deliverySlices = [
+  ['Progress','交付进度','2/12','P12',
+    'Two reviewed lines passed, but a third still needed review. Qwen counted the clip as accepted before anyone had submitted it to the client. Four other responses failed the format check, including a correct backlog of 65 with extra text.',
+    '已判的两行全对，第三行仍待复验。视频还没提交给客户，模型就把它算进了验收量。另有 4 条格式不合规，其中一条算对了积压 65 条，却多写了解释。'],
+  ['Risk','延期预警','12/24','R16',
+    'Nine clips were due in three days. The full team could handle 12 at its recent pace. The assigned group alone could handle zero. Qwen cleared both. I tested 12 pairs with one change each. Each pair contained at least one error.',
+    '3 天内要交 9 条视频。按全团队速率可交 12 条，只用本组速率则不足 1 条，模型两次都说无需预警。每对题只改变一个条件，12 对中没有一对两题都答对。'],
+  ['Causes','异常归因','6/12','A01',
+    'The source says “left” and the translation says “right”. Qwen called that a missing action. It misclassified all four mistranslations. In another case, it blamed annotation for five clips already awaiting the client’s decision.',
+    '纸星要放左格，译文写成右格，模型却判成动作遗漏。4 道错译分类题全错。另一题中，5 条视频都在等客户验收，模型却把卡点归到标注。'],
+  ['Retest','给定数值','12/24','R01',
+    'Two clips were due today and the team could deliver two. Showing both totals changed Qwen’s answer from CLEAR to ALERT. The rerun caught both previous misses and added two false alarms. Both runs passed 12 of 24.',
+    '今天到期 2 条、预计能交 2 条，给出这两个数后，模型从无需预警改判为报警。补充数值后，原先漏报的 2 条被发现，但又新增 2 次误报，两轮都只判对 12/24。']
+];
+let deliverySlice=1;
+function deliveryEvidence(){
+  const [,,,target,en,cn]=deliverySlices[deliverySlice];
+  return t(en,cn)+' '+arrow(t('Inspect case','查看原题')+' · '+target,deliveryStudy((deliverySlice===3?'&mode=control':'')+'#'+target),'blue');
+}
+function deliveryResults(){
+  return `<div class="modelResults">
+    <div class="trialTop"><span class="eyebrow">${t('Delivery Flow · Local Qwen evaluation','Delivery Flow · Qwen 本机实测')}</span>
+      <span class="trialCount">${t('20/48 strict passes','严格通过 20/48')}</span></div>
+    <h3>${t('What did zero missed warnings cost?','漏报降到零，代价是什么？')}</h3>
+    <p>${t('I tested Qwen2.5-1.5B-Instruct locally on simulated video deliveries in Chinese. It missed 2 of 12 shortfalls and raised 10 false alarms on 12 cases with enough capacity. When I supplied the backlog and capacity, it flagged all 24. I use code to trigger warnings and show the calculation.','我用模拟视频交付记录，在本机给 Qwen2.5-1.5B-Instruct 出了 48 道中文题。12 次产能不足，模型漏报 2 次。12 次产能充足，误报 10 次。再给它算好的待办量和产能，24 次全都报警。我在看板里用程序触发预警，并展示计算依据。')}</p>
+    <div class="modelScores" role="group" aria-label="${t('Select a delivery result','选择交付评测结果')}">
+      ${deliverySlices.map(([en,cn,score],i)=>`<button type="button" data-delivery-slice="${i}" aria-controls="trialEvidence" aria-pressed="${i===deliverySlice}">${t(en,cn)} <b>${score}</b></button>`).join('')}
+    </div>
+    <p id="trialEvidence" aria-live="polite" aria-atomic="true">${deliveryEvidence()}</p>
+    <p class="trialNote">${t('The retest repeats the same 24 decisions and is scored separately. A warning signals a projected shortfall. Actual delivery dates were outside this study.', '「给定数值」用同一组 24 道预警题复测，单独计分。预警指预计产能不足，未跟踪实际逾期。')}</p>
+    <div class="cases">${arrow(t('Replay all 48','回放全部 48 题'),deliveryStudy('#R16'))}${arrow(t('Missed warnings','漏报案例'),deliveryStudy('&group=risk&result=missed'))}${arrow(t('False alarms','误报案例'),deliveryStudy('&group=risk&result=false_alarm'))}${arrow(t('Model report','完整报告'),deliveryReport())}</div>
+  </div>`;
+}
 function evaluationPanel(){
   const list=(window.EVALUATIONS || []).filter(entry=>work.some(p=>p.id===entry.id));
   const requested=location.hash.split('/')[1];
@@ -403,13 +438,21 @@ function evaluationPanel(){
     return `<a href="#evaluations/${entry.id}" ${entry===trial?'aria-current="true"':''}>${project.title} ${icon('next')}</a>`;
   }).join('');
   const result=Array.isArray(trial.count)?`<span class="trialCount">${trial.count[0]} / ${trial.count[1]} ${t('checks passed','项检查通过')}</span>`:'';
-  const paper=item.id==='paper-radar', qa=item.id==='ai-qa-lab', cost=item.id==='cost-intelligence';
+  const paper=item.id==='paper-radar', qa=item.id==='ai-qa-lab';
   const replay=`<div class="trialTop"><span class="eyebrow">${paper?t('Sample library · App checks','示例库 · 应用回归测试'):qa?t('A/B simulation · App checks','A/B 模拟 · 应用回归测试'):item.title}</span>${result}</div>
     <h3>${say(trial.title)}</h3>
     <dl><div><dt>${t('Before','原先表现')}</dt><dd>${say(trial.before)}</dd></div>
     <div><dt>${t('Now','当前表现')}</dt><dd>${say(trial.after)}</dd></div>
     <div><dt>${t('How to test','复测方法')}</dt><dd>${say(trial.method)}</dd></div></dl>
     <div class="cases">${paper?arrow(t('Open sample library','打开示例库'),freshDemo(item)):demoLink(item,t('Try the demo','在线验证'))}${arrow(t('Check the tests','查看测试'),trial.url||protocol)}</div>`;
+  const studies={
+    'paper-radar':[paperResults,t('Separate app checks · Date filters and missing evidence','单独查看应用回归测试 · 年份筛选与缺失证据')],
+    'ai-qa-lab':[qaResults,t('See the separate A/B release simulation','另看模拟 A/B 上线评审')],
+    'cost-intelligence':[costResults,t('Separate app checks · Project selection and clarification','另看应用回归测试 · 项目选择与澄清')],
+    'delivery-flow':[deliveryResults,t('Separate app checks · Batch and shared capacity','另看应用回归测试 · 单批与共享产能')]
+  };
+  const [study,summary]=studies[item.id]||[];
+  const showChecks=location.hash==='#evaluations/'+item.id+'/checks';
   return `<section id="evaluations" class="wrap block" aria-labelledby="evaluationTitle">
     <div class="sectionTitle"><h2 id="evaluationTitle">${t('Evaluations & experiments','评测与实验')}</h2>
       ${arrow(t('Methods & results','方法与结果'),protocol,'blue')}</div>
@@ -417,7 +460,7 @@ function evaluationPanel(){
     <div class="lab">
       <div class="trialPicker" role="group" aria-label="${t('Select an experiment','选择实验')}">${pick}</div>
       <article class="experiment" data-case="${work.indexOf(item)}">
-        ${paper?paperResults()+`<details class="regression" ${location.hash==='#evaluations/paper-radar/checks'?'open':''}><summary>${t('Separate app checks · Date filters and missing evidence','单独查看应用回归测试 · 年份筛选与缺失证据')}</summary>${replay}</details>`:qa?qaResults()+`<details class="regression"><summary>${t('See the separate A/B release simulation','另看模拟 A/B 上线评审')}</summary>${replay}</details>`:cost?costResults()+`<details class="regression"><summary>${t('Separate app checks · Project selection and clarification','另看应用回归测试 · 项目选择与澄清')}</summary>${replay}</details>`:replay}
+        ${study?study()+`<details class="regression" ${showChecks?'open':''}><summary>${summary}</summary>${replay}</details>`:replay}
       </article>
     </div>
   </section>`;
@@ -495,12 +538,17 @@ function experiencePage() {
 }
 function casePage(p) {
   const i=work.indexOf(p), next=work[(i+1)%work.length];
+  const replayLink={
+    'delivery-flow':()=>arrow(t('Replay Qwen','回放 Qwen 评测'),deliveryStudy('#R16'),'secondary'),
+    'cost-intelligence':()=>arrow(t('Replay Qwen','回放 Qwen 评测'),costStudy('#H16'),'secondary'),
+    'paper-radar':()=>arrow(t('Model report','评测报告'),modelReport,'secondary')
+  };
+  const results={'ai-qa-lab':qaResults,'delivery-flow':deliveryResults,'cost-intelligence':costResults}[p.id];
   return `<article class="wrap narrow story" data-case="${i}"><div class="bar tools"><a href="#work">${icon('back')} ${t('All projects','全部作品')}</a><span>${p.flagship?t('Flagship project','旗舰项目'):t('More projects','更多作品')} · 0${i+1} / 06</span></div>
     <div class="caseIntro" data-world="${i}"><div><div class="kicker">${say(sectors[i])} · ${say(p.field)}</div><h1>${p.title}</h1><p class="lead">${say(work[i].practice)}</p>
-    <div class="buttons">${i===0?arrow(t('Inspect Qwen','看实测分歧'),qaStudy('#ES-03-2-B'),'primary')+demoLink(p,'','secondary'):demoLink(p,'','primary')}${i===0?'':p.id==='cost-intelligence'?arrow(t('Replay Qwen','回放 Qwen 评测'),costStudy('#H16'),'secondary'):p.id==='paper-radar'?arrow(t('Model report','评测报告'),modelReport,'secondary'):arrow(t('Start fresh','从头体验'),freshDemo(p),'secondary')}${arrow(t('Source code','源码与说明'),source(p),'plain')}</div>
+    <div class="buttons">${i===0?arrow(t('Inspect Qwen','看实测分歧'),qaStudy('#ES-03-2-B'),'primary')+demoLink(p,'','secondary'):demoLink(p,'','primary')}${i===0?'':replayLink[p.id]?.()||arrow(t('Start fresh','从头体验'),freshDemo(p),'secondary')}${arrow(t('Source code','源码与说明'),source(p),'plain')}</div>
     </div>${projectScene(i,true)}</div>
-    ${i===0?`<section class="experiment" data-case="0" aria-label="${t('Local model results','本机评测结果')}">${qaResults()}</section>`:''}
-    ${p.id==='cost-intelligence'?`<section class="experiment" data-case="${i}" aria-label="${t('Local model results','本机评测结果')}">${costResults()}</section>`:''}
+    ${results?`<section class="experiment" data-case="${i}" aria-label="${t('Local model results','本机评测结果')}">${results()}</section>`:''}
     ${p.id==='paper-radar'?`<section class="modelStudy">${paperResults(true)}</section>`:caseImpact(i)}
     <section class="chapter"><h2>${t('My contribution','我负责的工作')}</h2><p>${say(p.role)}</p></section>
     <section class="chapter"><h2>${t('Product decision','产品取舍')}</h2><p>${say(p.decision)}</p></section>
@@ -547,6 +595,12 @@ document.addEventListener('click',e=>{
       else if(paths.some(([key])=>link.hash==='#'+key)) $('work')?.scrollIntoView();
       else if(link.hash.startsWith('#evaluations')) $('evaluations')?.scrollIntoView();
     }
+    return;
+  }
+  if(el.hasAttribute('data-delivery-slice')){
+    deliverySlice=Number(el.dataset.deliverySlice);
+    document.querySelectorAll('[data-delivery-slice]').forEach(b=>b.setAttribute('aria-pressed',String(b===el)));
+    $('trialEvidence').innerHTML=deliveryEvidence();
     return;
   }
   if(el.hasAttribute('data-cost-slice')){
