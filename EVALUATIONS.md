@@ -2,6 +2,27 @@
 
 [Interactive cases](https://rita020903.github.io/Rita020903/#evaluations) · [中文交互案例](https://rita020903.github.io/Rita020903/?lang=zh#evaluations) · [Run the checks](evaluate.py)
 
+## Six product decisions · 六项产品对照
+
+I replayed fixed inputs on the public apps. Each row has its own unit and baseline. The reports link to examples and runnable checks. The local Qwen results below come from earlier model runs. No model was retrained or rescored for these application comparisons.
+
+六项对照复用模拟案例或公开资料。每个项目单独定义基线和判断单位，结果只用于检查产品行为。扩展题也参与了开发，尚无独立用户盲测。各项目报告中保留了原题、复跑方法和已知局限。
+
+| Report · 报告 | Comparison · 对照 | What still matters · 代价或边界 |
+| --- | --- | --- |
+| [AI QA Lab](https://github.com/Rita020903/AI-QA-Lab/blob/main/docs/product-evaluation.md) | Pilot policy · 试点决策 3/8 → 8/8 | With 32 reviews, missed conditions and omissions fell from 9 to 4. 固定 32 个复核名额并假设人工能纠错，其他类型多漏 4 条，总漏错 39 → 38。 |
+| [Delivery Flow](https://github.com/Rita020903/Delivery-Flow/blob/main/docs/product-evaluation.md) | B-02 shortage · 第二批缺口 32 → 32 → 8 | Original, first batch +2 days, all batches +2 days. 60 个模拟周中，固定与滚动速率均漏报 1 次，分别误报 3 和 4 次。 |
+| [Cost Intelligence](https://github.com/Rita020903/Cost-Intelligence/blob/main/docs/product-evaluation.md) | Bilingual follow-ups and ledger checks · 双语追问及账本 7/16 → 16/16 | Missing rows require a separate roster. 少报一个项目，超支 8,300 美元会看似节省 6,700 美元。 |
+| [Paper Radar](https://github.com/Rita020903/Paper-Radar/blob/main/docs/product-evaluation.md) | Three-turn dialogues · 完整三轮追问 0/4 → 4/4 | Preferences and scripted feedback lifted first-pick relevance from 4/16 to 8/16 to 16/16. 轮换 8 篇模拟摘要，反馈未增加前三篇总命中。 |
+| [Listening Lab](https://github.com/Rita020903/Listening-Lab/blob/main/docs/product-evaluation.md) | Incorrect automatic approvals · 36 页错误放行 5 → 0 | Pages requiring review rose from 10 to 12. 校验台词、顺序和角色，音质另行试听。 |
+| [Talent Match](https://github.com/Rita020903/Talent-Match/blob/main/docs/product-evaluation.md) | Evidence decisions · 原题 33/44 → 44/44 | Additional development cases rose from 15/24 to 21/24. 仍有 3 条有据职责未识别，须核对原文。 |
+
+Run `python3 -B evaluate_product.py` from an individual repository to reproduce its check. See each report for the baseline source. Some checks read a saved earlier run, while others execute both policies. No API key is required.
+
+在各仓库根目录执行 `python3 -B evaluate_product.py`。部分对照使用已保存的旧版输出，另一些直接运行两种策略。下面保留早期跨项目回归和独立模型研究的口径。
+
+## Earlier cross-project checks · 早期跨项目回归
+
 **What changed?** I replayed 14 fixed inputs against the public rebuilds. Seven met the acceptance criteria before the fixes, and all 14 did afterward. Nine additional checks exercise the new QA and delivery decisions. These are targeted regressions with known expected outcomes. They do not estimate production accuracy, user satisfaction or internship impact. All records are fictional or based on public reading notes.
 
 **怎样读这些数字？** 同一组 14 个输入在修改前通过 7 个，修改后通过 14 个。质检和交付另有 9 项新增场景检查，没有可比的旧版成绩。样本是针对具体失效方式选取的，包含对照组和相近问法，未做随机抽样。以下结果只覆盖公开重建版。
