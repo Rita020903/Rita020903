@@ -21,7 +21,7 @@
 
 [**Listening Lab**](https://rita020903.github.io/Rita020903/?lang=zh#listening-lab)　核对漏读的台词，切换教材版本，按角色导出录音。 [试听对白 ↗](https://rita020903.github.io/Listening-Lab/?lang=zh&tour=1) · [源码](https://github.com/Rita020903/Listening-Lab/blob/main/README.zh-CN.md)
 
-[**Talent Match**](https://rita020903.github.io/Rita020903/?lang=zh#talent-match)　把候选人的实际贡献与同事的职责分开核对，再生成推荐理由。 [对照简历 ↗](https://rita020903.github.io/Talent-Match/?lang=zh&tour=1) · [源码](https://github.com/Rita020903/Talent-Match/blob/main/README.zh-CN.md)
+[**Talent Match**](https://rita020903.github.io/Rita020903/?lang=zh#talent-match)　把候选人的实际贡献与同事的职责分开核对，再生成推荐理由。 [Qwen 实测](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/talent-match) · [对照简历 ↗](https://rita020903.github.io/Talent-Match/?lang=zh&tour=1) · [源码](https://github.com/Rita020903/Talent-Match/blob/main/README.zh-CN.md)
 
 我用模拟数据或公开研究独立重建了六个演示。实习数字均已匿名汇总。每个项目可独立运行，支持中英文，刷新后在线样例会重置。
 
@@ -32,6 +32,8 @@
 **零漏报的代价是什么？** 我在本机给 Qwen 出了 24 道模拟交付预警题。模型漏掉 2 个预计缺口，还发出 10 次误报。把程序算好的待办和产能给它，24 题全部报警。两轮都只答对 **12/24**。看板用程序触发预警，让复核人检查具体卡点。[查看两次漏报](https://rita020903.github.io/Delivery-Flow/docs/study.html?lang=zh&group=risk&result=missed) · [对照实验](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/delivery-flow)
 
 **「上月呢？」** Qwen 答对了 10 月的 23,500 美元，追问上月却答 UNKNOWN。开新对话写明项目和月份后，它答对了 18,100。我用模拟账本在本机测了 40 道中文题，严格通过 **5/40**，其中追问 **2/12**。独立重问单计 **3/12**。看板用程序计算并显示查账范围。[回放这段对话](https://rita020903.github.io/Cost-Intelligence/docs/study.html?lang=zh#H16) · [查看评分](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/cost-intelligence)
+
+**谁在维护 SQL 周报？** 本机 Qwen 首轮把 44 条虚构履历判断全部标为有据，答对 **22/44**。改写提示后，同题复测答对 **40/44**，却漏掉两条有据经历，其中一条把 Excel 日报和 SQL 周报写在一起。我会把待核实的原句留给招聘人员追问。[查看两条漏判](https://rita020903.github.io/Talent-Match/docs/study.html?lang=zh&group=screen&result=reverse_missed) · [对比两轮结果](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/talent-match)
 
 **研究助手什么时候该说「不知道」？** 我在本机用 8 道固定题评测 Qwen2.5-1.5B-Instruct，模型通过 5 道。两道切换上文的追问都答对了。我又用中英文各问了一次导读中没写的标注预算。模型两次都尝试作答，应用均拦截，两题都记为模型未通过。[查看四类题的结果](https://rita020903.github.io/Rita020903/?lang=zh#evaluations/paper-radar)
 
@@ -116,6 +118,8 @@ DF-0001 的纸星在左格，译文却写了右格。修订后该行待复验，
 <summary><strong>Talent Match</strong> · 写着「协助同事维护 SQL 周报」，就代表能独立维护 SQL 报表吗？</summary>
 
 我曾协助招聘团队做岗位匹配。公开版用虚构履历测试证据强度，并把不确定的经历变成追问。由招聘人员做最终判断。
+
+**模型推荐稿。** 一份简历写明本人只做图表美化，模型却说本人独立维护 SQL 周报。12 份稿件中，2 份理由有据，8 份至少有一个可用追问，没有一份按要求单列逐字引文。引文由脚本核对，语义由 AI 辅助复核。[回看原话](https://rita020903.github.io/Talent-Match/docs/study.html?lang=zh#G12) · [评分方法](https://github.com/Rita020903/Talent-Match/blob/main/docs/model-evaluation.md#中文)
 
 [![三份模拟简历并排显示原句、高亮动词、证据状态和面试追问。](https://rita020903.github.io/Talent-Match/docs/screenshots/demo-zh-CN.jpg)](https://rita020903.github.io/Talent-Match/?lang=zh&tour=1)
 
