@@ -70,6 +70,26 @@ Only two pairs passed solely in a fresh chat. One passed only in context, one pa
 
 Run `python3 -B evaluate_model.py --check` in Cost Intelligence to rescore saved outputs. 在成本项目根目录可离线复算。The [runner](https://github.com/Rita020903/Cost-Intelligence/blob/main/evaluate_model.py) keeps the checkpoint and prompt fixed.
 
+### Talent Match · Local model evaluation / 本机模型评测
+
+[Inspect missed evidence](https://rita020903.github.io/Talent-Match/docs/study.html?lang=en&group=screen&result=reverse_missed) · [检查推荐稿](https://rita020903.github.io/Talent-Match/docs/study.html?lang=zh#G12) · [Full report / 完整报告](https://github.com/Rita020903/Talent-Match/blob/main/docs/model-evaluation.md) · [Raw outputs / 逐题原文](https://github.com/Rita020903/Talent-Match/blob/main/docs/qwen-local.json)
+
+I tested Qwen2.5-1.5B-Instruct (4-bit) locally on five fictional roles. It answered SUPPORTED on every Chinese evidence check. I then described VERIFY first and rephrased the conditions. The retest reused the same examples. The rule comparison treats a requirement as supported only when the app returns direct evidence.
+
+| Method / 方法 | Single duty / 单项筛选 | All required duties / 全岗匹配 | Missed / 有据却判待核实 | Overclaimed / 无充分证据却认定 |
+|---|---:|---:|---:|---:|
+| First prompt / 首轮 | 12/24 | 10/20 | 0/22 | 22/22 |
+| Reworded / 同题改写复测 | 21/24 | 19/20 | 2/22 | 2/22 |
+| App rule mapping / 应用规则映射 | 19/24 | 14/20 | 9/22 | 2/22 |
+
+The rewrite missed weekly SQL maintenance listed next to daily Excel reporting, and sourcing listed next to a colleague’s scheduling work. It credited a future plan and a warehouse team’s monitoring to the writer. VERIFY is a reason to follow up. The synthetic results cannot validate actual hiring decisions.
+
+首轮 44 题全部判有据。探索性复测先写待核实条件，同时改写措辞，纠正 20 次过度认定，但漏掉并列描述的 SQL 周报和本人负责的人才寻访。仍误认了计划中的工作和仓库负责的库存监控。复测沿用原题，无法推算新样本表现。「待核实」保留给招聘人员追问。
+
+I evaluated 12 separate drafts. A script checked the requested excerpt field (0/12). AI-assisted review found two supported rationales and eight drafts with at least one usable follow-up. No draft passed all three. Some prose contained source wording. 另测 12 份推荐稿。单列逐字引文 0/12、理由有据 2/12、含可用追问 8/12，三项全过 0/12。部分正文包含原话。语义采用 AI 辅助复核，未经真人招聘人员盲评。
+
+Run `python3 -B evaluate_model.py --check` in Talent Match to recompute the scores using the recorded replies and annotations. 可在 Talent Match 仓库根目录离线复核。The application regression cases above are separate.
+
 ### Paper Radar · Local model evaluation / 本机模型评测
 
 I ran Qwen2.5-1.5B-Instruct (4-bit) locally once on eight fixed questions. **5/8 passed.** Both unsupported answers count as model failures even though the app blocked them. The live demo searches arXiv records through DataCite and retrieves quotes from abstracts in the browser. It runs without a hosted model.
